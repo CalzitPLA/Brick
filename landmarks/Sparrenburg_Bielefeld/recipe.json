@@ -1,0 +1,217 @@
+{
+ "slug": "Sparrenburg_Bielefeld",
+ "name": "Sparrenburg",
+ "place": "Bielefeld",
+ "region": "Teutoburger Wald",
+ "kind": "burg",
+ "lat": 52.01495,
+ "lon": 8.52671,
+ "built": "2026-11-26",
+ "parts": 113561,
+ "scale": "1:125",
+ "size": "176 × 138 × 67 cm",
+ "stud_m": 1.0,
+ "grid": {
+  "frame": {
+   "x0": 467519.5,
+   "y0": 5762804.0,
+   "theta_deg": 137.5
+  },
+  "xa": -106.0,
+  "ya": -82.0,
+  "nx": 216,
+  "ny": 160,
+  "z0": 136.0,
+  "nz": 222
+ },
+ "data": {
+  "dgm1": [
+   "dgm1_32_467_5762_1_nw_2022.tif"
+  ],
+  "lod2": [
+   "LoD2_32_467_5762_1_NW.gml"
+  ],
+  "lidar": [
+   "3dm_32_467_5762_1_nw.laz"
+  ],
+  "osm": {
+   "castle.json": "750edbcec48c89d674e9d54db365e6b3d3eabaa94352bebcc0f46650db121abf",
+   "castle_nodes.json": "993146d78c0df0e2179f1c6ac5451d0ee68a9c9390d7229abed4ffd492d7cdb2",
+   "paths.json": "cac4811c0fcedba60bdbd8feafd36ec1c5f304719c7ef12788fbbc86b500b0b5"
+  }
+ },
+ "stages": [
+  {
+   "name": "lidar_crop",
+   "cmd": "$PY pipeline/lidar_crop.py pipeline/config.json work/lidar_crop.npy 12 data/lidar/3dm_32_467_5762_1_nw.laz"
+  },
+  {
+   "name": "mesh",
+   "cmd": "$PY pipeline/fetch_mesh.py data/mesh 467377 5762666 467662 5762947 && $PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 467377 5762666 467662 5762947 49"
+  },
+  {
+   "name": "voxelize",
+   "cmd": "$PY pipeline/voxelize.py pipeline/config.json work/vox.npz"
+  },
+  {
+   "name": "lod2",
+   "cmd": "$PY pipeline/lod2_raster.py pipeline/config.json work/lod2.npz"
+  },
+  {
+   "name": "stylize",
+   "cmd": "$PY pipeline/stylize.py pipeline/config.json work/vox.npz work/model.npz"
+  },
+  {
+   "name": "bricks",
+   "cmd": "$PY pipeline/bricks.py work/model.npz output"
+  },
+  {
+   "name": "render",
+   "cmd": "$BLENDER -b --python pipeline/render_blender.py -- output hero,tower,overview,top,rondell,courtyard,west 192 2400 1350"
+  },
+  {
+   "name": "guide",
+   "cmd": "$PY pipeline/layer_guide.py output output/renders/render_hero.png"
+  },
+  {
+   "name": "site",
+   "cmd": "$PY pipeline/make_site.py output && rm -rf output/Sparrenburg_Bielefeld && mv output/website output/Sparrenburg_Bielefeld"
+  }
+ ],
+ "pipeline": {
+  "bricks.py": {
+   "sha256": "94c3ae390b3afcadb74e198c86118db5140f1db81f530fc716942e998a82d606",
+   "from": "landmark"
+  },
+  "config.json": {
+   "sha256": "428c27b1b2d0a6052af101bac837b8d85fb96b3be72aab2940d69eeee1b452a0",
+   "from": "landmark"
+  },
+  "fetch_mesh.py": {
+   "sha256": "e0fbef5a08d93632898c91ca2e21bca74ca778d1b3a56d8304870bf47980082e",
+   "from": "landmark"
+  },
+  "frame.py": {
+   "sha256": "80cd76afee239a621dc1d6ae0c706ce113fb669e0287aab7971370d53b8af484",
+   "from": "core"
+  },
+  "layer_guide.py": {
+   "sha256": "d19b9688e5dc59757e7e8b71b48b3df3d4868f15ef29e3a6ba0c887fb185d820",
+   "from": "landmark"
+  },
+  "ldraw_lib.py": {
+   "sha256": "63da19490d2bc7f66a8927d2bdf86be94eec509dfa8947798b92f6a3e65f4873",
+   "from": "core"
+  },
+  "lidar_crop.py": {
+   "sha256": "c2981bf0bcf004ec094a0f7b5607ef95ed8e4ff968df23ab5e6815284d755b75",
+   "from": "landmark"
+  },
+  "lod2.py": {
+   "sha256": "fa09233ca47ef78e90bc67911809b96c2b7469502dc959b3b42257737c45cc9a",
+   "from": "core"
+  },
+  "lod2_raster.py": {
+   "sha256": "2310e4ea4e492aa229bc70ed183772c49026a9497c8a524ad193ee0738b566d5",
+   "from": "landmark"
+  },
+  "make_site.py": {
+   "sha256": "a25bd1df4db93338b53f9cd13be15e73ac1adb18a3f458d285b65eeac601dc6e",
+   "from": "landmark"
+  },
+  "make_web.py": {
+   "sha256": "b955cae495c3d2b26db2b14a1ab588e0acd26fdcf04121b043a3fca81cef072a",
+   "from": "core"
+  },
+  "mesh_to_points.py": {
+   "sha256": "7884b3823688b67c50233d73cc0ed7361dcbc6bef3ad237568b3f732ad87e29c",
+   "from": "core"
+  },
+  "names_de.py": {
+   "sha256": "785d5a92d727e6d04af5138a50b167e62580f92fdb2b44ae946fdc3f1e66fb96",
+   "from": "landmark"
+  },
+  "overview.py": {
+   "sha256": "144c611a79840631994a51eb044bd2b22533e3859a02e26e14e52cc1c7ffa86d",
+   "from": "core"
+  },
+  "palette.py": {
+   "sha256": "20f356c672499a296782badeb21b2af3a56e53640fdb7f1b33bcfad5a0caa5c3",
+   "from": "landmark"
+  },
+  "peek_model.py": {
+   "sha256": "2a4950188abe8aec6de9d20c1cf75d5323e2346b960cefa9b8fb5f45fc9d9653",
+   "from": "core"
+  },
+  "preview.py": {
+   "sha256": "e9a41b84401b807422deb5bd9fd071f3217b44a79be19462b516246526aa31c1",
+   "from": "core"
+  },
+  "render_blender.py": {
+   "sha256": "87a5ef399e7c5abc7c64b92ec3e7918eb1c681fdca52492efd1458aa1d1128c6",
+   "from": "landmark"
+  },
+  "site_config.json": {
+   "sha256": "16fd167286264172ae819a833f40f04fb2cad7bce8d04fed9484821a951b4c04",
+   "from": "landmark"
+  },
+  "site_template.html": {
+   "sha256": "d48ee38b840b7a2f8fa01d08c254783567375c198a691702c376c8fbca69f5a6",
+   "from": "landmark"
+  },
+  "stylize.py": {
+   "sha256": "11ada7cf8977c4021428ec9a95882a1bb4971764b30dec231a6e99e5b8ce55b7",
+   "from": "landmark"
+  },
+  "voxelize.py": {
+   "sha256": "544df6b6e5418fc5854c72f09b93d4f1bcaf1cd2e99c075aacdad7422d470f06",
+   "from": "landmark"
+  },
+  "web_template.html": {
+   "sha256": "402f92d6e0a2279285039add557fe53dd435fb93b3f78e4a3101e49a2fde772a",
+   "from": "core"
+  }
+ },
+ "reference": {
+  "model.npz": {
+   "code": "06891a66e8ce09afb4b592010f066013f86b64d70169a80fe999c080caf80ea9:int16:[220, 172, 216]",
+   "foot": "85cca91738f6a9cdd440c95cf5b991cea9352d809fc7e126dc4369fe58f1114f:bool:[216, 160]",
+   "kind": "95790d0f75915569d91ff4014bf5a5633077754a6390f20bb33b44d1555792de:uint8:[220, 172, 216]",
+   "mat": "d77c2b79daa20725b2074e97b9806db534b756ddf3f74c3e79d61d9a5da24c66:uint8:[220, 172, 216]",
+   "origin": "0c357455faf0f3dcedf1f02645b52bf74a950f40b0582bc696002377c5e72916:int64:[3]",
+   "plinth": "23d7f42b1cdc1f0d492ebd756ed0fe8003995dda554d99418d47a81813650207:int64:[]",
+   "seg": "125e0c4fc3c5898b0ec638157dd697f9af65f9bdd8bcf966e98e25b0f06de3ec:int32:[216, 160]",
+   "z_cut": "1c20ca6f97c39e78e365ea9878ea41ba4320a03e2657eac6c7631c284c2de4e2:float64:[]"
+  },
+  "output/sparrenburg_bielefeld.ldr": "77ea4fde052ae802df53336b5b5c9eda852603bb76c990d2ecda309c13d2ec24",
+  "output/parts_list.csv": "b32a7781f90d0a64b8628c4eb6cabc8545d5f981b76b8da3b18dfe8c54e67891"
+ },
+ "ldr": "sparrenburg_bielefeld.ldr",
+ "renders": [
+  "courtyard",
+  "hero",
+  "overview",
+  "rondell",
+  "top",
+  "tower",
+  "west"
+ ],
+ "note": "The original layer guide used a cropped hero render (work/hero_cover.jpg) as its cover.",
+ "environment": {
+  "name": "laptop",
+  "requirements": "env/laptop.txt",
+  "python": "3.13.5",
+  "blender": "4.3.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "verified": {
+  "date": "2026-11-28",
+  "stages": [
+   "stylize",
+   "bricks"
+  ],
+  "result": "byte-identical: every model array, the LDraw file and the parts list"
+ },
+ "web": "https://hexascan.de/Sparrenburg_Bielefeld/"
+}

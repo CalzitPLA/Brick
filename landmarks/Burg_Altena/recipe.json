@@ -1,0 +1,206 @@
+{
+ "slug": "Burg_Altena",
+ "name": "Burg Altena",
+ "place": "Altena",
+ "region": "Sauerland",
+ "kind": "burg",
+ "lat": 51.2995,
+ "lon": 7.6751,
+ "built": "2026-11-25",
+ "parts": 79298,
+ "scale": "1:125",
+ "size": "86 × 182 × 60 cm",
+ "stud_m": 1.0,
+ "grid": {
+  "xa": 407585.0,
+  "ya": 5683858.0,
+  "nx": 96,
+  "ny": 224,
+  "z0": 182.0,
+  "nz": 236
+ },
+ "data": {
+  "dgm1": [
+   "dgm1_32_407_5684_1_nw_2021.tif",
+   "dgm1_32_407_5683_1_nw_2021.tif"
+  ],
+  "lod2": [
+   "LoD2_32_407_5683_1_NW.gml",
+   "LoD2_32_407_5684_1_NW.gml"
+  ],
+  "lidar": [
+   "3dm_32_407_5683_1_nw.laz",
+   "3dm_32_407_5684_1_nw.laz"
+  ],
+  "osm": {
+   "castle.json": "90753e8901283084c5dbe3230ff5c31b1f6db0c7093791923b1451201eddee13",
+   "paths.json": "4347bc8902e6ba29bc3241cbcc6e2dc2cd3daaa4a31f66dae6b8fc3010059f89"
+  }
+ },
+ "stages": [
+  {
+   "name": "lidar_crop",
+   "cmd": null
+  },
+  {
+   "name": "mesh",
+   "cmd": null
+  },
+  {
+   "name": "voxelize",
+   "cmd": "$PY pipeline/voxelize.py pipeline/config.json work/vox.npz"
+  },
+  {
+   "name": "lod2",
+   "cmd": "$PY pipeline/lod2_raster.py pipeline/config.json work/lod2.npz"
+  },
+  {
+   "name": "stylize",
+   "cmd": "$PY pipeline/stylize.py pipeline/config.json work/vox.npz work/model.npz"
+  },
+  {
+   "name": "bricks",
+   "cmd": "$PY pipeline/bricks.py work/model.npz output"
+  },
+  {
+   "name": "render",
+   "cmd": "$BLENDER -b --python pipeline/render_blender.py -- output hero,overview,keep,gate,east,north,top 256 2400 1350"
+  },
+  {
+   "name": "guide",
+   "cmd": "$PY pipeline/layer_guide.py output output/renders/render_hero.png"
+  },
+  {
+   "name": "site",
+   "cmd": "$PY pipeline/make_site.py output && rm -rf output/Burg_Altena && mv output/website output/Burg_Altena"
+  }
+ ],
+ "pipeline": {
+  "bricks.py": {
+   "sha256": "78bf0c084fa3bbb5132e6f86f4f5f6b427c612aa83cd1d228e95be03abaedb9f",
+   "from": "landmark"
+  },
+  "config.json": {
+   "sha256": "101790972871bb4bb4b071c128ff3b19e968533bb5f46b7f005ddf8239ec8858",
+   "from": "landmark"
+  },
+  "fetch_mesh.py": {
+   "sha256": "857e05e32456d1ae627af4a62376835d873c43dd6a47116fe18021497870b095",
+   "from": "core"
+  },
+  "layer_guide.py": {
+   "sha256": "6574a8bbcda02cbc04667b9b7eace22b3237137b2b48db78e53098fcaa66fb6c",
+   "from": "landmark"
+  },
+  "ldraw_lib.py": {
+   "sha256": "63da19490d2bc7f66a8927d2bdf86be94eec509dfa8947798b92f6a3e65f4873",
+   "from": "core"
+  },
+  "lod2.py": {
+   "sha256": "fa09233ca47ef78e90bc67911809b96c2b7469502dc959b3b42257737c45cc9a",
+   "from": "core"
+  },
+  "lod2_raster.py": {
+   "sha256": "e35b0c9ebf64763d0ac3baf0a060ba67151e47693b7043ec03687b041b6ecacd",
+   "from": "landmark"
+  },
+  "make_site.py": {
+   "sha256": "13147aae5c384947399a351348f965fc7e748b16082269c35e322c21fb16558a",
+   "from": "landmark"
+  },
+  "make_web.py": {
+   "sha256": "b955cae495c3d2b26db2b14a1ab588e0acd26fdcf04121b043a3fca81cef072a",
+   "from": "core"
+  },
+  "mesh_to_points.py": {
+   "sha256": "7884b3823688b67c50233d73cc0ed7361dcbc6bef3ad237568b3f732ad87e29c",
+   "from": "core"
+  },
+  "names_de.py": {
+   "sha256": "785195b54a8d4980daae899581b9a7a291f2a18fadd50efe434f21249f5a0be1",
+   "from": "landmark"
+  },
+  "overview.py": {
+   "sha256": "144c611a79840631994a51eb044bd2b22533e3859a02e26e14e52cc1c7ffa86d",
+   "from": "core"
+  },
+  "palette.py": {
+   "sha256": "38419b7b212345f327a32872a368ab7555f95ceb463f1a6ec8b8b99866bb724e",
+   "from": "landmark"
+  },
+  "peek_model.py": {
+   "sha256": "2a4950188abe8aec6de9d20c1cf75d5323e2346b960cefa9b8fb5f45fc9d9653",
+   "from": "core"
+  },
+  "preview.py": {
+   "sha256": "e9a41b84401b807422deb5bd9fd071f3217b44a79be19462b516246526aa31c1",
+   "from": "core"
+  },
+  "render_blender.py": {
+   "sha256": "3e74ca94337d6ad6a44da82b08ff1f01303bb294876d84fe5d5cc6e6a0c6416c",
+   "from": "landmark"
+  },
+  "site_config.json": {
+   "sha256": "4440b39373323ce33608caa13ee068c8babf556d0d1a1aeefc68c0672ccda841",
+   "from": "landmark"
+  },
+  "site_template.html": {
+   "sha256": "585fc934dbba116200474d8866d52af7edf96630e1abfe6467f68f86d5993839",
+   "from": "landmark"
+  },
+  "stylize.py": {
+   "sha256": "8e315cc3492308050f32e011f754a058d86fef416fbc91b2bc5c196b397371c4",
+   "from": "landmark"
+  },
+  "voxelize.py": {
+   "sha256": "2dbf145f23d81c3f6d215f13903610ba6d61c50716ee376a9ec0955bacddf0eb",
+   "from": "landmark"
+  },
+  "web_template.html": {
+   "sha256": "402f92d6e0a2279285039add557fe53dd435fb93b3f78e4a3101e49a2fde772a",
+   "from": "core"
+  }
+ },
+ "reference": {
+  "model.npz": {
+   "code": "ff2166f3bac3f737922f09b0a68f630f2aab18f01d93fef7a0c1ffdf50bbdf53:int16:[108, 228, 197]",
+   "foot": "624f45fe5a9c280fec35714e1ed63696e6319a181118ba741eb2da2a8fe5b69b:bool:[96, 224]",
+   "kind": "bee9c242880d7116abfe5009293ddb8b7b61e2194bdb8c0e482a7f49c7cc9881:uint8:[108, 228, 197]",
+   "mat": "5dad8c3072d22e2a4d10739d2c434e78c2bc210c1141173cc79767724b2aebf8:uint8:[108, 228, 197]",
+   "origin": "4d2325f37a388982900943b514b74a9d17614860dbbd88269cff1138eb840d53:int64:[3]",
+   "plinth": "23d7f42b1cdc1f0d492ebd756ed0fe8003995dda554d99418d47a81813650207:int64:[]",
+   "seg": "3314fdd1d750b969b14a8992daa225ec766fb1599adbbe78fff6e6b8a4835e96:int32:[96, 224]",
+   "z_cut": "c30d5efd01ab79c7da031ce3f5237bd3e1de500d22bfbf0da3b79ea25256aacc:float64:[]"
+  },
+  "output/burg_altena.ldr": "91d2e0a36a663d657c859576607ba858fd5a481e53548af0700e91473bee68e1",
+  "output/parts_list.csv": "b645c0b96483383eaa7905804415e28d94e4fe98677dc1ad62cf0ea3cf1d4fbb"
+ },
+ "ldr": "burg_altena.ldr",
+ "renders": [
+  "east",
+  "gate",
+  "hero",
+  "keep",
+  "north",
+  "overview",
+  "top"
+ ],
+ "note": "The first model. The LiDAR crop and the mesh download were run by hand in the session; work/lidar_crop.npy and work/cloud.npz are the inputs from there on.",
+ "environment": {
+  "name": "laptop",
+  "requirements": "env/laptop.txt",
+  "python": "3.13.5",
+  "blender": "4.3.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "verified": {
+  "date": "2026-11-28",
+  "stages": [
+   "stylize",
+   "bricks"
+  ],
+  "result": "byte-identical: every model array, the LDraw file and the parts list"
+ },
+ "web": "https://hexascan.de/Burg_Altena/"
+}

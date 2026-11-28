@@ -1,0 +1,222 @@
+{
+ "slug": "ENC_Uni_Siegen",
+ "name": "Emmy-Noether-Campus",
+ "place": "Siegen",
+ "region": "Siegerland",
+ "kind": "campus",
+ "lat": 50.87382,
+ "lon": 8.00639,
+ "built": "2026-11-27",
+ "parts": 68990,
+ "scale": "1:190",
+ "size": "171 × 87 × 32 cm",
+ "stud_m": 1.5,
+ "grid": {
+  "frame": {
+   "x0": 430090.0,
+   "y0": 5636270.0,
+   "theta_deg": 0.0
+  },
+  "xa": -163.5,
+  "ya": -75.0,
+  "nx": 210,
+  "ny": 97,
+  "z0": 268.0,
+  "nz": 100
+ },
+ "data": {
+  "dgm1": [
+   "dgm1_32_429_5636_1_nw_2021.tif",
+   "dgm1_32_430_5636_1_nw_2021.tif"
+  ],
+  "lod2": [
+   "LoD2_32_429_5636_1_NW.gml",
+   "LoD2_32_430_5636_1_NW.gml"
+  ],
+  "lidar": [
+   "3dm_32_429_5636_1_nw.laz",
+   "3dm_32_430_5636_1_nw.laz"
+  ],
+  "osm": {
+   "area.json": "5ce46560bf469658331a0d425ab031262ff8e3e6fa21d35625b7a88245d3dcf2",
+   "campus.json": "3b642cfc8498e35388617aafe236515409899f93997a2e13a7d8279e6142f8b3"
+  }
+ },
+ "stages": [
+  {
+   "name": "lidar_crop",
+   "cmd": "$PY pipeline/crop_lidar.py data/lidar/3dm_32_429_5636_1_nw.laz,data/lidar/3dm_32_430_5636_1_nw.laz work/lidar_crop.npy 429900 5636170 430270 5636370"
+  },
+  {
+   "name": "mesh",
+   "cmd": "$PY pipeline/fetch_mesh.py data/mesh 429910 5636180 430260 5636360 && $PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 429910 5636180 430260 5636360 40"
+  },
+  {
+   "name": "voxelize",
+   "cmd": "$PY pipeline/voxelize.py pipeline/config.json work/vox.npz"
+  },
+  {
+   "name": "lod2",
+   "cmd": "$PY pipeline/lod2_raster.py pipeline/config.json work/lod2.npz"
+  },
+  {
+   "name": "stylize",
+   "cmd": "$PY pipeline/stylize.py pipeline/config.json work/vox.npz work/model.npz"
+  },
+  {
+   "name": "bricks",
+   "cmd": "$PY pipeline/bricks.py work/model.npz output"
+  },
+  {
+   "name": "render",
+   "cmd": "$BLENDER -b --python pipeline/render_blender.py -- output hero,ostpavillon,westpavillon,suedhang,nord,overview,top 160 2400 1350"
+  },
+  {
+   "name": "guide",
+   "cmd": "$PY pipeline/layer_guide.py output output/renders/render_hero.png"
+  },
+  {
+   "name": "site",
+   "cmd": "$PY pipeline/make_site.py output && rm -rf output/ENC_Uni_Siegen && mv output/website output/ENC_Uni_Siegen"
+  }
+ ],
+ "pipeline": {
+  "bricks.py": {
+   "sha256": "da69350c034839eb54194d6ccae4286d848c6fd688aec15fea9ba3a8b848cd7b",
+   "from": "core"
+  },
+  "config.json": {
+   "sha256": "1d63d6390e1a4c087339b1cf10d04719d4049d356af755a0f143b54ae6237ef9",
+   "from": "landmark"
+  },
+  "crop_lidar.py": {
+   "sha256": "db878cc9b08ee0ffbdda15ea20466982b648928892283722a98ff45a6ed21a84",
+   "from": "core"
+  },
+  "fetch_mesh.py": {
+   "sha256": "857e05e32456d1ae627af4a62376835d873c43dd6a47116fe18021497870b095",
+   "from": "core"
+  },
+  "frame.py": {
+   "sha256": "80cd76afee239a621dc1d6ae0c706ce113fb669e0287aab7971370d53b8af484",
+   "from": "core"
+  },
+  "layer_guide.py": {
+   "sha256": "e180875fa9da7b758448091ba04074e9c35f2eb371045a4cff6ffcf652f15c03",
+   "from": "core"
+  },
+  "ldraw_lib.py": {
+   "sha256": "63da19490d2bc7f66a8927d2bdf86be94eec509dfa8947798b92f6a3e65f4873",
+   "from": "core"
+  },
+  "lod2.py": {
+   "sha256": "fa09233ca47ef78e90bc67911809b96c2b7469502dc959b3b42257737c45cc9a",
+   "from": "core"
+  },
+  "lod2_raster.py": {
+   "sha256": "d645dacac00190642222c8b79090d104f1fe1cc7ebcaca7f5bc5549ce66cc401",
+   "from": "core"
+  },
+  "make_site.py": {
+   "sha256": "4f5d157b15103dc73e20f37eaecb17715df92c63608457e6964edc3d97439a32",
+   "from": "landmark"
+  },
+  "make_web.py": {
+   "sha256": "b955cae495c3d2b26db2b14a1ab588e0acd26fdcf04121b043a3fca81cef072a",
+   "from": "core"
+  },
+  "mesh_to_points.py": {
+   "sha256": "7884b3823688b67c50233d73cc0ed7361dcbc6bef3ad237568b3f732ad87e29c",
+   "from": "core"
+  },
+  "names_de.py": {
+   "sha256": "785d5a92d727e6d04af5138a50b167e62580f92fdb2b44ae946fdc3f1e66fb96",
+   "from": "landmark"
+  },
+  "overview.py": {
+   "sha256": "144c611a79840631994a51eb044bd2b22533e3859a02e26e14e52cc1c7ffa86d",
+   "from": "core"
+  },
+  "palette.py": {
+   "sha256": "20f356c672499a296782badeb21b2af3a56e53640fdb7f1b33bcfad5a0caa5c3",
+   "from": "landmark"
+  },
+  "peek_model.py": {
+   "sha256": "2a4950188abe8aec6de9d20c1cf75d5323e2346b960cefa9b8fb5f45fc9d9653",
+   "from": "core"
+  },
+  "preview.py": {
+   "sha256": "e9a41b84401b807422deb5bd9fd071f3217b44a79be19462b516246526aa31c1",
+   "from": "core"
+  },
+  "render_blender.py": {
+   "sha256": "f2a36f9997d26e271d7d94b8582205ae15994a4c5ee37353c12c14b7192db023",
+   "from": "landmark"
+  },
+  "site_config.json": {
+   "sha256": "a14480970219fa9441ed4c82e0294318ecfffd653313123f7eb07a19ad619293",
+   "from": "landmark"
+  },
+  "site_template.html": {
+   "sha256": "84d1345b873280b48bc106b415c3edaf5a4bc311607a5f8c4df159606211fa37",
+   "from": "landmark"
+  },
+  "stylize.py": {
+   "sha256": "b9c89d517503a1a672ecd2ccc917c2e7ff7a5719c79940f70277e7b0538e4d74",
+   "from": "landmark"
+  },
+  "voxelize.py": {
+   "sha256": "eb62bed6d6dbfbfe8f9cb66cac7848dda844425bbf8262fc75bb833d95f8586a",
+   "from": "core"
+  },
+  "web_template.html": {
+   "sha256": "402f92d6e0a2279285039add557fe53dd435fb93b3f78e4a3101e49a2fde772a",
+   "from": "core"
+  }
+ },
+ "reference": {
+  "model.npz": {
+   "bm": "d951a8a2bdfac04b157d32aade173d44978df969aaeb1459eb7db22bc9d360f6:bool:[210, 97]",
+   "code": "0c6bac7de7d8b34fd9a91252972e1f73b896925640313aa9d77f1ff3b515e8ca:int16:[214, 109, 102]",
+   "foot": "6fa602e9308ee6e5c38e72ec88e1fac8c869ae8603e81ab65304b0acb0a38adf:bool:[210, 97]",
+   "house": "c401d01ea9492dff3e41629440279a40a675d3c90697981dcbbfa073fd9797fc:bool:[210, 97]",
+   "kind": "4995027cbdfcdb94798df05bd245335cc8888d6f7d1831b4551aaac914ec1771:uint8:[214, 109, 102]",
+   "mat": "13754464a961858667f6f99c2513ff433bc375966edfa8e3c02a0562191ab2ad:uint8:[214, 109, 102]",
+   "origin": "b7424aecead6f828a0f75d3030e32f7bc93a8ed5094c4561a09cbc41f979120c:int64:[3]",
+   "plinth": "23d7f42b1cdc1f0d492ebd756ed0fe8003995dda554d99418d47a81813650207:int64:[]",
+   "seg": "0533656f5bf77ea94def7b35effd2e3b5cdeb52e1eb8eb66718b0c0d00acd590:int32:[210, 97]",
+   "tlab": "61ce5b0fe88a234a5c8fb6739be0bd9493262f7f6f56b7f6b93e3592f11c87a2:int32:[210, 97]",
+   "z_cut": "96735c8473e2604d7ef6b8a1b8b4584b182924dfbae5ed176c93fcd41fba7146:float64:[]"
+  },
+  "output/enc_uni_siegen.ldr": "b2db470e994a9e2ff02612d79b770f9872d12ee0b84fbfb13e6bd6b4c1537319",
+  "output/parts_list.csv": "181357f33fe65d7c2a717724677cc7171bcad034c44d3635374984b7d8b12ced"
+ },
+ "ldr": "enc_uni_siegen.ldr",
+ "renders": [
+  "hero",
+  "nord",
+  "ostpavillon",
+  "overview",
+  "suedhang",
+  "top",
+  "westpavillon"
+ ],
+ "note": "",
+ "environment": {
+  "name": "cluster",
+  "requirements": "env/cluster.txt",
+  "python": "3.11.2",
+  "blender": "4.3.2",
+  "numpy": "1.26.4",
+  "scipy": "1.10.1"
+ },
+ "verified": {
+  "date": "2026-11-28",
+  "stages": [
+   "stylize",
+   "bricks"
+  ],
+  "result": "byte-identical: every model array, the LDraw file and the parts list"
+ },
+ "web": "https://hexascan.de/ENC_Uni_Siegen/"
+}

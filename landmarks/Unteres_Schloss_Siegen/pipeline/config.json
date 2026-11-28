@@ -1,0 +1,99 @@
+{
+ "name": "Unteres Schloss Siegen",
+ "title": "UNTERES SCHLOSS SIEGEN",
+ "slug": "unteres_schloss_siegen",
+ "frame": {
+  "x0": 431160.0,
+  "y0": 5636260.0,
+  "theta_deg": 32.0
+ },
+ "xa": -64.0,
+ "ya": -84.0,
+ "nx": 225,
+ "ny": 188,
+ "stud_m": 0.8,
+ "z0": 242.0,
+ "nz": 156,
+ "mesh_dir": "data/mesh",
+ "cloud": "work/cloud.npz",
+ "lidar": "work/lidar_crop.npy",
+ "dgm": [
+  "data/dgm1/dgm1_32_431_5636_1_nw_2021.tif"
+ ],
+ "dgm_origin": [
+  431000.0,
+  5637000.0
+ ],
+ "osm_castle": "data/osm/castle.json",
+ "osm_paths": "data/osm/area.json",
+ "castle_osm_id": 28822252,
+ "lod2": [
+  "data/lod2/LoD2_32_431_5636_1_NW.gml"
+ ],
+ "lod2_raster": "work/lod2.npz",
+ "z_cut": 245.0,
+ "palace": {
+  "z_square": 256.6,
+  "storey": 5.0,
+  "axis": 5,
+  "arcade_h": 4.0,
+  "arcade_v": [
+   -30.0,
+   45.0
+  ],
+  "corps_u_max": -30.0,
+  "risalit": {
+   "v": 7.1,
+   "half": 6,
+   "rise": 1.0
+  },
+  "square_ids": [
+   1584146293,
+   1584147415
+  ],
+  "usc_id": 1018520074,
+  "tower": {
+   "u": 34.66,
+   "v": 49.61,
+   "r": 6.4,
+   "eave": 276.0,
+   "hood_r": [
+    0,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5
+   ],
+   "hood_z": [
+    280.7,
+    280.7,
+    280.7,
+    280.6,
+    280.3,
+    279.9,
+    279.1,
+    277.8,
+    276.8,
+    276.2,
+    276.0
+   ],
+   "lantern_r": 2.1,
+   "lantern_base": 280.7,
+   "lantern_top": 284.3,
+   "cap_top": 287.0,
+   "tip": 289.0,
+   "win_z": [
+    259.0,
+    263.4,
+    267.8,
+    272.2
+   ]
+  }
+ }
+}

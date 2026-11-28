@@ -1,0 +1,501 @@
+[
+ {
+  "timestamp": "2026-11-25T09:28:35.227Z",
+  "session": "b13bbc22-c161-4b10-acb9-7e150f11fe41",
+  "root_session": "b13bbc22-c161-4b10-acb9-7e150f11fe41",
+  "source": "typed",
+  "text": "create a lego modell of the burg arnsberg use the digitaler zwilling data or if available more detailed data.",
+  "uuid": "d127ad25-537e-4b16-8e32-e1ea64d32dcb",
+  "prompt_index": 1
+ },
+ {
+  "timestamp": "2026-11-25T09:30:10.310Z",
+  "session": "b13bbc22-c161-4b10-acb9-7e150f11fe41",
+  "root_session": "b13bbc22-c161-4b10-acb9-7e150f11fe41",
+  "source": "answer",
+  "question": "Your project folder is named 'Burg_Altena', but you wrote 'Burg Arnsberg'. Which castle should I model? (Both are in NRW, so the same Geobasis NRW 'Digitaler Zwilling' data covers them: 3D mesh, LiDAR point cloud, LoD2 buildings, terrain.)",
+  "text": "Burg Altena",
+  "uuid": "91b0fa41-9998-485b-aaa4-d7e6b3345542",
+  "prompt_index": null
+ },
+ {
+  "timestamp": "2026-11-25T09:30:10.310Z",
+  "session": "b13bbc22-c161-4b10-acb9-7e150f11fe41",
+  "root_session": "b13bbc22-c161-4b10-acb9-7e150f11fe41",
+  "source": "answer",
+  "question": "How big should the LEGO model be? This sets the scale: a stud is 8 mm, and the castle complex is about 100–150 m across.",
+  "text": "make it really detailed and artsy. pricing is not in interest",
+  "uuid": "91b0fa41-9998-485b-aaa4-d7e6b3345542",
+  "prompt_index": null
+ },
+ {
+  "timestamp": "2026-11-25T14:18:00.458Z",
+  "session": "b13bbc22-c161-4b10-acb9-7e150f11fe41",
+  "root_session": "b13bbc22-c161-4b10-acb9-7e150f11fe41",
+  "source": "typed",
+  "text": "go on",
+  "uuid": "b3bac0a8-f07f-4db6-8f47-18b233749823",
+  "prompt_index": 3
+ },
+ {
+  "timestamp": "2026-11-25T14:38:32.530Z",
+  "session": "b13bbc22-c161-4b10-acb9-7e150f11fe41",
+  "root_session": "b13bbc22-c161-4b10-acb9-7e150f11fe41",
+  "source": "typed",
+  "text": "go omn",
+  "uuid": "0a164032-16cd-4cd3-a1b8-6871e581e51c",
+  "prompt_index": 4
+ },
+ {
+  "timestamp": "2026-11-25T14:53:58.950Z",
+  "session": "8b52e5e8-181d-4aae-9bf7-918c5cbeaa95",
+  "root_session": "8b52e5e8-181d-4aae-9bf7-918c5cbeaa95",
+  "source": "typed",
+  "text": "do the same as we did for the burg altena for the wiesenkirche_soest",
+  "uuid": "1ea956dd-55a0-460f-9c75-0cee1c0191e3",
+  "prompt_index": 1
+ },
+ {
+  "timestamp": "2026-11-25T20:12:28.202Z",
+  "session": "8b52e5e8-181d-4aae-9bf7-918c5cbeaa95",
+  "root_session": "8b52e5e8-181d-4aae-9bf7-918c5cbeaa95",
+  "source": "typed",
+  "text": "go on",
+  "uuid": "e760ef0a-7831-4174-a51d-245cdcb704d1",
+  "prompt_index": 4
+ },
+ {
+  "timestamp": "2026-11-26T02:32:47.677Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "create a list of buildings (which not already have a lego model) of citys in nrw on which twinbrick-it/legolize-it could be used, then use multiple agents to create high quality models, set up webpages in html […]. orient on the yesterday created projects.",
+  "uuid": "530bc617-15dd-4133-9596-3add8288d8d0",
+  "prompt_index": 1
+ },
+ {
+  "timestamp": "2026-11-26T08:56:38.916Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "suggestion_accepted",
+  "text": "go on",
+  "uuid": "61430919-84a7-4a7f-a2cd-d134f2984b31",
+  "prompt_index": 2
+ },
+ {
+  "timestamp": "2026-11-26T08:58:51.078Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "add drachenfels and its popular zanhradbahn. add bruchhauser steine and schanze in winterberg. make it like a tourist attraction for NRW.",
+  "uuid": "d89e39ca-94f5-40a6-b610-283474b7ef87",
+  "prompt_index": 3
+ },
+ {
+  "timestamp": "2026-11-27T07:46:23.600Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "only work one by one, i dont want to run into the usage liniter in 30 minutes",
+  "uuid": "7ca65c75-d6bb-438f-815a-744fa1721e1f",
+  "prompt_index": 4
+ },
+ {
+  "timestamp": "2026-11-27T07:52:23.588Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "next Schloss Burg",
+  "uuid": "6afd1f8d-df84-4d42-ab56-1efc56c3d392",
+  "prompt_index": 5
+ },
+ {
+  "timestamp": "2026-11-27T08:03:38.587Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "go on with the next buildings […]",
+  "uuid": "9eecb652-258e-48e0-b7b8-0759c56dc452",
+  "prompt_index": 7
+ },
+ {
+  "timestamp": "2026-11-27T08:08:56.165Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "run the reconstructions on the cluster.",
+  "uuid": "267f9bd3-91a8-428a-a272-52b7fb043375",
+  "prompt_index": 8
+ },
+ {
+  "timestamp": "2026-11-27T13:17:22.600Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "go on",
+  "uuid": "88ab962b-0131-4447-8a04-1152a8bbb0b8",
+  "prompt_index": 10
+ },
+ {
+  "timestamp": "2026-11-27T13:32:31.485Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "store the data under /home/nemo/Documents/Me/Uni_Siegen",
+  "uuid": "8b0ef5de-3cac-4502-92c1-0bb442ec2af3",
+  "prompt_index": 12
+ },
+ {
+  "timestamp": "2026-11-27T13:36:29.589Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "ok work on further with unter schloss and oberes schloss",
+  "uuid": "d9fe58c2-a044-44f5-ad32-2671719a186f",
+  "prompt_index": 13
+ },
+ {
+  "timestamp": "2026-11-27T13:46:44.829Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "i have to change location now, ensure it still runs, while this session is offline",
+  "uuid": "7b91732a-aa4b-48b0-bde3-0763427c6c1b",
+  "prompt_index": 14
+ },
+ {
+  "timestamp": "2026-11-27T14:13:50.269Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "suggestion_accepted",
+  "text": "go on",
+  "uuid": "1859243e-f995-4ce6-9148-e2d6919a5cc7",
+  "prompt_index": 15
+ },
+ {
+  "timestamp": "2026-11-27T14:15:46.874Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "suggestion_accepted",
+  "text": "go on",
+  "uuid": "43d96c46-24fe-4a77-8b5d-17b2800c5d8c",
+  "prompt_index": 16
+ },
+ {
+  "timestamp": "2026-11-27T14:59:54.569Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "how is the state ?",
+  "uuid": "09efc54a-449d-4169-8696-c22d468bd8b7",
+  "prompt_index": 17
+ },
+ {
+  "timestamp": "2026-11-28T05:57:24.294Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "go on",
+  "uuid": "a0573e25-7bbc-4672-a0a1-f0bb00ac52a7",
+  "prompt_index": 19
+ },
+ {
+  "timestamp": "2026-11-28T06:02:30.870Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "answer",
+  "question": "Oberes Schloss Siegen: the model is the weakest so far (lumpy grey-tan walls, rubble-like roofs, few visible windows, the tower shows only its lantern, and park trees cover most of the castle in the hero view). What should happen?",
+  "text": "show it to me",
+  "uuid": "fa9199fc-47e5-4da6-a121-f9763dbc2b22",
+  "prompt_index": null
+ },
+ {
+  "timestamp": "2026-11-28T06:03:00.039Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "polish.",
+  "uuid": "4b27ea59-6e45-4762-8e5f-f485d324d30d",
+  "prompt_index": 20
+ },
+ {
+  "timestamp": "2026-11-28T06:05:10.884Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "add to the build up function from […] to the new htmöl site",
+  "uuid": "25fc326d-a46b-4481-803f-d25291269a33",
+  "prompt_index": 21
+ },
+ {
+  "timestamp": "2026-11-28T06:32:31.633Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "go on",
+  "uuid": "2aea79c0-14f4-48ea-b702-86df93d6bda9",
+  "prompt_index": 22
+ },
+ {
+  "timestamp": "2026-11-28T06:36:25.510Z",
+  "session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "plan a standard building plattform, which ensures that the model is safe and is later easy to transport. design it inside freecad. for easy building lets use a beamer to project a grid and mark which stones belong where. write a full part-list and a html presentation about the station. for wiesenkirche soest even create the slices which needs to get projected.",
+  "uuid": "4de08dc2-e40a-486b-815c-3a9e6f2aa0d8",
+  "prompt_index": 1
+ },
+ {
+  "timestamp": "2026-11-28T06:37:51.425Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "ok",
+  "uuid": "28947c1c-78cc-4d2a-b227-59ed9a2e072e",
+  "prompt_index": 23
+ },
+ {
+  "timestamp": "2026-11-28T06:41:24.357Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "the baseplate of the  plattform should  be modular to hand out little projects to groups the big plattform should be with the beamer. use woodworking and 3d printing combined",
+  "uuid": "7e1c5ccd-5960-42b0-a446-12b59819daa9",
+  "prompt_index": 2
+ },
+ {
+  "timestamp": "2026-11-28T06:42:00.105Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "ok",
+  "uuid": "d36aa6c2-3f56-440b-8a76-e10e07f68e1b",
+  "prompt_index": 24
+ },
+ {
+  "timestamp": "2026-11-28T06:44:12.814Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "queued",
+  "text": "ok",
+  "uuid": "23a679e9-4acc-44ee-98cf-d809941ccb8e",
+  "prompt_index": 3
+ },
+ {
+  "timestamp": "2026-11-28T06:46:30.391Z",
+  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "go on",
+  "uuid": "828eb28d-de42-45ec-a3dc-7d69c2e99751",
+  "prompt_index": 25
+ },
+ {
+  "timestamp": "2026-11-28T07:16:43.406Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "queued",
+  "text": "go on",
+  "uuid": "5d2078f8-c706-4559-98df-66a61cd421d0",
+  "prompt_index": 4
+ },
+ {
+  "timestamp": "2026-11-28T07:16:56.281Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "how is the state",
+  "uuid": "8954714c-6487-4032-a90f-a8a15a8cc033",
+  "prompt_index": 26
+ },
+ {
+  "timestamp": "2026-11-28T07:20:11.500Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "queued",
+  "text": "ok",
+  "uuid": "c6aab406-15ce-4733-b8e2-bf6627254058",
+  "prompt_index": 5
+ },
+ {
+  "timestamp": "2026-11-28T07:25:46.372Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "Skip the nikolai kirche",
+  "uuid": "99e6e804-c8db-4722-bf52-b449e6dce35b",
+  "prompt_index": 27
+ },
+ {
+  "timestamp": "2026-11-28T07:25:46.373Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "#",
+  "uuid": "c3458c8a-82c9-44f2-9b3a-aaac08f1e1aa",
+  "prompt_index": 27
+ },
+ {
+  "timestamp": "2026-11-28T07:26:28.908Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "save it for later",
+  "uuid": "f0535191-0e10-43a2-ad42-952e4e803e1d",
+  "prompt_index": 28
+ },
+ {
+  "timestamp": "2026-11-28T07:26:43.814Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "save it for later",
+  "uuid": "f09038f7-d0bd-4142-b418-54747ff8c77c",
+  "prompt_index": 29
+ },
+ {
+  "timestamp": "2026-11-28T07:26:51.217Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "go on",
+  "uuid": "13099d0a-2ef6-4e14-875c-7171bb4044b7",
+  "prompt_index": 6
+ },
+ {
+  "timestamp": "2026-11-28T07:36:32.867Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "queued",
+  "text": "write everything wit Latex or in html files.",
+  "uuid": "a3784600-a4e7-4549-93eb-ed0d764de9ce",
+  "prompt_index": 7
+ },
+ {
+  "timestamp": "2026-11-28T07:38:04.938Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "move it up",
+  "uuid": "4e6dd404-95bd-4cbd-9e72-636c8ddefa13",
+  "prompt_index": 31
+ },
+ {
+  "timestamp": "2026-11-28T07:39:04.402Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "answer",
+  "question": "You also told me to move a Bonn build up. Which do you want?",
+  "text": "build it after we hit our limit. i want to run it fully",
+  "uuid": "54080328-10a6-4ba3-935c-0bfd614b9b05",
+  "prompt_index": null
+ },
+ {
+  "timestamp": "2026-11-28T07:39:17.114Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "after the reset",
+  "uuid": "b9cc9f16-0f25-4a8a-b139-79f4c0920ecf",
+  "prompt_index": 32
+ },
+ {
+  "timestamp": "2026-11-28T07:53:21.410Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "resume",
+  "uuid": "ad859836-ba18-4340-8925-7995eccc2d43",
+  "prompt_index": 8
+ },
+ {
+  "timestamp": "2026-11-28T07:53:34.902Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "queued",
+  "text": "use multiple agents",
+  "uuid": "5d78d1d1-7408-448d-95a0-8263aed79d32",
+  "prompt_index": 9
+ },
+ {
+  "timestamp": "2026-11-28T07:59:04.216Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "slash-command",
+  "text": "/upgrade",
+  "uuid": "4e4f7640-1393-432f-9960-11f908b50bb3",
+  "prompt_index": null
+ },
+ {
+  "timestamp": "2026-11-28T07:59:04.291Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "run as many agents as needed",
+  "uuid": "0f6344a7-479a-4882-95b1-bc8db9dd2d19",
+  "prompt_index": 33
+ },
+ {
+  "timestamp": "2026-11-28T07:59:08.595Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "run as many agents as needed",
+  "uuid": "0b7da6ee-679f-4440-8c24-4863c89983fe",
+  "prompt_index": 34
+ },
+ {
+  "timestamp": "2026-11-28T07:59:25.779Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "ok",
+  "uuid": "2bf69807-7454-48a4-aba8-228994d5342b",
+  "prompt_index": 35
+ },
+ {
+  "timestamp": "2026-11-28T07:59:37.942Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "use multiple agents",
+  "uuid": "35f6a6b7-220e-4a27-a62e-73bf6c30fc33",
+  "prompt_index": 10
+ },
+ {
+  "timestamp": "2026-11-28T08:00:06.648Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "queued",
+  "text": "reconstruct on parallel",
+  "uuid": "9c771c83-bc00-4300-8e2e-b1c8b8649287",
+  "prompt_index": 36
+ },
+ {
+  "timestamp": "2026-11-28T08:05:46.772Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "source": "typed",
+  "text": "run the nikolaikirche in parallel too. review with an agent what causes problems and create a troubleshooting and evolve the problem based onn that   knoiwledge",
+  "uuid": "9e2bbec6-9fa2-4cb9-9ae2-f279e57fb71b",
+  "prompt_index": 37
+ },
+ {
+  "timestamp": "2026-11-28T08:27:32.191Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "how is the state",
+  "uuid": "537606e2-ebe2-4edb-b0e4-5fa458699889",
+  "prompt_index": 11
+ },
+ {
+  "timestamp": "2026-11-28T08:38:19.198Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "suggestion_accepted",
+  "text": "ok go on",
+  "uuid": "c0f3d1cb-9eaa-43bc-919c-ba094430251c",
+  "prompt_index": 12
+ }
+]

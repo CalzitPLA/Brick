@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wiesenkirche Soest · Stein auf Stein</title>
+<meta name="description" content="Die Wiesenkirche St. Maria zur Wiese in Soest als Modell aus __PARTS_DE__ LEGO®-Teilen, berechnet aus dem Digitalen Zwilling NRW. Interaktives 3D-Modell, Bilder, Bauanleitung und Teileliste.">
+<meta property="og:title" content="Wiesenkirche Soest · Stein auf Stein">
+<meta property="og:description" content="Die Soester Wiesenkirche mit ihren zwei durchbrochenen Turmhelmen als Modell aus __PARTS_DE__ Steinen – berechnet aus offenen Geodaten des Landes NRW.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="__OG_IMAGE__">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+/* Layout: a museum plinth. Name plate up top, the live model on a stage, then the making-of, parts and downloads. */
+:root {
+  --bg: #ECEEEC; --surface: #F8F9F7; --fg: #1B2A34; --muted: #56636A; --line: #CBD1CF;
+  --accent: #8C6420; --accent-soft: #AA7F2E; --stage: #D9DCD8; --plinth: #1B2A34; --plinth-fg: #E6E3E0;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --r: 6px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11181D; --surface: #18232B; --fg: #E6E3E0; --muted: #9AA6AB; --line: #2A3943;
+    --accent: #D6AA55; --accent-soft: #C79A45; --stage: #0D1317; --plinth: #0A0F12; --plinth-fg: #E6E3E0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11181D; --surface: #18232B; --fg: #E6E3E0; --muted: #9AA6AB; --line: #2A3943;
+  --accent: #D6AA55; --accent-soft: #C79A45; --stage: #0D1317; --plinth: #0A0F12; --plinth-fg: #E6E3E0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.topbar { display: flex; justify-content: flex-end; padding-block: 12px 0; }
+header.plate { padding-block: 10px 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: end; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 6vw, 64px); line-height: 0.98; letter-spacing: -0.02em; margin: 6px 0 0; text-wrap: balance; }
+h1 .gold { color: var(--accent); }
+.lede { max-width: 64ch; color: var(--muted); margin: 12px 0 0; }
+.specs { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 6px 22px; font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; margin: 0; }
+.specs dt { color: var(--muted); }
+.specs dd { margin: 0; text-align: right; font-weight: 500; }
+.stage { position: relative; background: var(--stage); border-radius: var(--r); overflow: hidden; aspect-ratio: 16 / 9; max-height: 78vh; width: 100%; }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.stage .status { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-mono); font-size: 13px; color: var(--muted); pointer-events: none; padding: 16px; text-align: center; }
+.hud { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+  background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; }
+.hud .grow { flex: 1 1 260px; min-width: 0; display: flex; align-items: center; gap: 10px; }
+.hud label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.hud output { font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+input[type=range] { flex: 1; min-width: 80px; accent-color: var(--accent-soft); }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; }
+button.chip { font: 500 12.5px var(--font-body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+button.chip:hover { border-color: var(--accent-soft); }
+button.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+.hint { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+section { padding-block: 44px 8px; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.01em; margin: 0 0 6px; text-wrap: balance; }
+h3 { font: 600 15px var(--font-body); margin: 26px 0 4px; }
+.sub { color: var(--muted); margin: 0 0 22px; max-width: 70ch; }
+.gallery { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
+.gallery figure { margin: 0; grid-column: span 6; min-width: 0; }
+.gallery figure.wide { grid-column: span 12; }
+.gallery a { display: block; }
+.gallery img { width: 100%; height: auto; display: block; border-radius: var(--r); background: var(--stage); aspect-ratio: 16 / 9; object-fit: cover; }
+.gallery figcaption { font-size: 13px; color: var(--muted); padding-top: 6px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 40px; }
+ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 16px; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; }
+ol.steps li::before { content: counter(s); font: 700 15px var(--font-display); width: 28px; height: 28px; border-radius: 4px; display: grid; place-items: center; background: var(--plinth); color: var(--accent-soft); }
+ol.steps h4 { font: 600 15px var(--font-body); margin: 2px 0 2px; }
+ol.steps p { margin: 0; color: var(--muted); font-size: 14px; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+td.n, th.n { text-align: right; }
+td.n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+td code { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); }
+.bars { display: grid; gap: 5px; margin-top: 8px; }
+.bar { display: grid; grid-template-columns: 170px minmax(0, 1fr) 64px; gap: 10px; align-items: center; font-size: 13px; }
+.bar .track { height: 14px; background: color-mix(in srgb, var(--line) 50%, transparent); border-radius: 3px; overflow: hidden; }
+.bar .fill { height: 100%; border-right: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); }
+.bar .v { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.files { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+a.file { display: block; border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; background: var(--surface); min-width: 0; color: var(--fg); text-decoration: none; }
+a.file:hover { border-color: var(--accent-soft); }
+a.file strong { display: block; font-weight: 600; }
+a.file .meta { font-family: var(--font-mono); font-size: 12px; color: var(--accent); word-break: break-all; }
+a.file p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+footer { padding-block: 40px 48px; color: var(--muted); font-size: 13px; }
+footer a, .sub a { color: var(--accent); }
+footer p { max-width: 90ch; }
+.nameplate { display: inline-block; background: var(--plinth); color: var(--accent-soft); font: 500 12px var(--font-mono); letter-spacing: 0.3em; padding: 4px 10px; border-radius: 3px; }
+.legal { display: flex; gap: 16px; flex-wrap: wrap; }
+@media (max-width: 860px) {
+  header.plate { grid-template-columns: 1fr; }
+  .cols { grid-template-columns: 1fr; }
+  .gallery figure { grid-column: span 12; }
+  .stage { aspect-ratio: 4 / 5; }
+  .bar { grid-template-columns: 120px minmax(0, 1fr) 56px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><button class="chip" id="lang" aria-label="Switch language to English">English</button></div>
+  <header class="plate">
+    <div>
+      <div class="eyebrow" data-i18n="eyebrow">Soest · St. Maria zur Wiese · Maßstab ca. 1:63</div>
+      <h1>Wiesenkirche Soest <span class="gold" data-i18n="h1gold">Stein auf Stein</span></h1>
+      <p class="lede" data-i18n="lede">Die gotische Hallenkirche St. Maria zur Wiese als Modell aus LEGO®-Steinen, berechnet aus dem Digitalen Zwilling NRW: das amtliche 3D-Gebäudemodell für Mauern, Strebepfeiler und Dächer, der Laserscan für die Höhe der beiden Turmhelme und für jeden Baum, das texturierte 3D-Mesh für die Farben des Soester Grünsandsteins.</p>
+    </div>
+    <dl class="specs" id="specs"></dl>
+  </header>
+
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="Interaktives 3D-Modell der Wiesenkirche Soest aus LEGO-Steinen"></canvas>
+    <div class="status" id="status" data-i18n="loading">Modell wird geladen …</div>
+    <div class="hud">
+      <div class="grow">
+        <label for="layer" data-i18n="buildto">Aufbauen bis</label>
+        <input type="range" id="layer" min="1" max="200" value="200">
+        <output id="layerOut" for="layer"></output>
+      </div>
+      <div class="btns" role="group" aria-label="Ansichten">
+        <button class="chip" data-view="south" data-i18n="v_south">Südseite</button>
+        <button class="chip" data-view="west" data-i18n="v_west">Westfront</button>
+        <button class="chip" data-view="choir" data-i18n="v_choir">Chor</button>
+        <button class="chip" data-view="top" data-i18n="v_top">Von oben</button>
+      </div>
+      <div class="btns" role="group" aria-label="Anzeige">
+        <button class="chip" id="tTrees" aria-pressed="true" data-i18n="t_trees">Bäume</button>
+        <button class="chip" id="tSpin" aria-pressed="false" data-i18n="t_spin">Drehteller</button>
+      </div>
+    </div>
+  </div>
+  <p class="hint" data-i18n="hint">Ziehen zum Drehen, Mausrad oder zwei Finger zum Zoomen, rechte Maustaste zum Verschieben. Mit „Aufbauen bis“ lässt sich das Modell auf jeder Plattenlage aufschneiden.</p>
+
+  <section>
+    <h2 data-i18n="s_renders">Ansichten</h2>
+    <p class="sub" data-i18n="s_renders_sub">Gerendert in Blender mit der originalen LDraw-Geometrie jedes einzelnen Teils, im tiefen Licht einer Herbstsonne. Ein Klick öffnet das Bild in voller Größe.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="cols">
+    <div>
+      <h2 data-i18n="s_how">So entstand das Modell</h2>
+      <p class="sub" data-i18n="s_how_sub">Acht Schritte machen aus offenen Geodaten ein baubares Modell. Jeder Schritt ist ein Skript, das Ergebnis ist reproduzierbar.</p>
+      <ol class="steps">
+        <li><div><h4 data-i18n="st1h">Ein gedrehtes Raster</h4><p data-i18n="st1">Die Kirche steht 6,5° schräg zum Kartengitter. Damit lange Mauern nicht treppig werden, folgt das Noppenraster der Kirchenachse, und alle Geodaten werden in dieses Raster umgerechnet. 1 Noppe entspricht 50 cm.</p></div></li>
+        <li><div><h4 data-i18n="st2h">Die Kirche aus LoD2</h4><p data-i18n="st2">37 Bauteile des amtlichen 3D-Gebäudemodells bilden die Kirche: die Halle mit ihrem großen Satteldach, die Chorpolygone, jeder Strebepfeiler, die Treppentürmchen und die beiden Turmschäfte.</p></div></li>
+        <li><div><h4 data-i18n="st3h">Turmhelme</h4><p data-i18n="st3">Im Gebäudemodell enden die Helme schon bei 148 m über NN. Der Laserscan misst die Spitzen bei 164,6 und 164,7 m. Deshalb sind die achteckigen Helme neu aufgebaut, bis zur gemessenen Höhe und mit Reihen von Maßwerköffnungen wie am Original.</p></div></li>
+        <li><div><h4 data-i18n="st4h">Fenster, Portal, Fialen</h4><p data-i18n="st4">Das Luftbild löst die Fenster nicht auf. Jedes Joch zwischen zwei Strebepfeilern bekommt deshalb ein Spitzbogenfenster mit Maßwerkpfosten, die Chorpolygone schlanke Lanzetten, die Türme Schallöffnungen. Dazu kommen das Westportal, Fialen auf den Strebepfeilern und Ecktürmchen an den Turmhelmen.</p></div></li>
+        <li><div><h4 data-i18n="st5h">Bäume</h4><p data-i18n="st5">Der Laserscan (11 Punkte pro m²) liefert die Baumkronen rund um den Kirchplatz. Jeder Baum wird einzeln erkannt und bekommt Stamm, Äste und eine runde Krone in der Laubfarbe aus dem Luftbild.</p></div></li>
+        <li><div><h4 data-i18n="st6h">Farben</h4><p data-i18n="st6">Die Fotofarben werden je Fassadenrichtung von Schlagschatten befreit und auf LEGO-Farben abgebildet: Sandgrün für den Soester Grünsandstein, dunkles Grau für verwitterte Quader, Schiefer auf dem Dach, Kopfsteinpflaster aus vier Tönen, dunkelblaues und dunkelrotes Glas in den Fenstern.</p></div></li>
+        <li><div><h4 data-i18n="st7h">Steine</h4><p data-i18n="st7">Das Innere ist hohl, mit zwei Noppen starker Hülle über einem Stützenraster. Die Dachneigung passt genau zu 1×1-Schrägsteinen. Steine, Platten und Fliesen sind mit versetzten Fugen gepackt, und eine letzte Prüfung stellt sicher, dass jedes Teil festsitzt.</p></div></li>
+        <li><div><h4 data-i18n="st8h">Ergebnis</h4><p data-i18n="st8">Eine LDraw-Datei mit einem Bauschritt pro Plattenlage, eine Teileliste, eine Bauanleitung Lage für Lage und diese Bilder.</p></div></li>
+      </ol>
+    </div>
+    <div>
+      <h2 data-i18n="s_parts">Teile</h2>
+      <p class="sub" id="partsSub"></p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th data-i18n="th_part">Teil</th><th data-i18n="th_desc">Bezeichnung</th><th class="n" data-i18n="th_qty">Anzahl</th></tr></thead>
+          <tbody id="ptab"></tbody>
+        </table>
+      </div>
+      <h3 data-i18n="s_colors">Farben</h3>
+      <div class="bars" id="cbars"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="s_dl">Downloads</h2>
+    <p class="sub" data-i18n="s_dl_sub">Das LDraw-Modell lässt sich in BrickLink Studio oder LeoCAD öffnen. Dort kann man es erkunden, eigene Bauanleitungen erzeugen oder eine Bestellliste für BrickLink exportieren.</p>
+    <div class="files" id="files"></div>
+  </section>
+
+  <footer>
+    <span class="nameplate">WIESENKIRCHE SOEST</span>
+    <p data-i18n="f_data">Geodaten: <a href="https://www.bezreg-koeln.nrw.de/geobasis-nrw" rel="noopener">Geobasis NRW</a> (3D-Mesh, LoD2, DGM1, 3D-Messdaten), Lizenz <a href="https://www.govdata.de/dl-de/zero-2-0" rel="noopener">Datenlizenz Deutschland – Zero – 2.0</a>. Kirchenumriss, Nachbargebäude und Wege © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a>, ODbL. Teilegeometrie: <a href="https://library.ldraw.org" rel="noopener">LDraw Parts Library</a>, CC BY 4.0. 3D-Anzeige mit three.js (MIT). Schriften: Bricolage Grotesque, Inter, JetBrains Mono (SIL Open Font License).</p>
+    <p data-i18n="f_art">Künstlerische Freiheiten: Fenster, Maßwerk, Portal, Schallöffnungen, Fialen und die Öffnungen der Turmhelme sind nach dem Vorbild ergänzt, weil Luftbild und Gebäudemodell sie nicht auflösen. Die Nachbarhäuser und das Baugerüst an den Türmen sind weggelassen, damit die Kirche frei steht. Bäume sind stilisiert, die Gesteinsschichten am Sockelrand frei gestaltet.</p>
+    <p data-i18n="f_lego">LEGO® ist eine Marke der LEGO Gruppe, die dieses Projekt weder sponsert noch autorisiert oder unterstützt. Dies ist ein privates, nicht-kommerzielles Projekt.</p>
+    <p id="credit"></p>
+    <div class="legal" id="legal"></div>
+  </footer>
+</div>
+
+<script src="assets/three.min.js"></script>
+<script src="assets/OrbitControls.js"></script>
+<script src="data/parts.js"></script>
+<script>
+const M = __META__;
+const CFG = __CFG__;
+const S = M.stats;
+
+// ---------------------------------------------------------------- language
+const EN = {
+  eyebrow: "Soest · St. Maria zur Wiese · scale approx. 1:63",
+  h1gold: "Brick by Brick",
+  lede: "The Gothic hall church of St. Maria zur Wiese as a model in LEGO® bricks, computed from the Digitaler Zwilling NRW (the state's digital twin): the official 3D building model for walls, buttresses and roofs, the laser scan for the height of both spires and for every tree, and the textured 3D mesh for the colours of the Soest greensandstone.",
+  loading: "Loading the model …", buildto: "Build up to",
+  v_south: "South side", v_west: "West front", v_choir: "Choir", v_top: "From above", t_trees: "Trees", t_spin: "Turntable",
+  hint: "Drag to orbit, scroll or pinch to zoom, right-drag to pan. Slide “Build up to” to cut the model at any plate layer.",
+  s_renders: "Views", s_renders_sub: "Rendered in Blender with the original LDraw geometry of every single part, in low autumn sunlight. Click an image to open it in full size.",
+  s_how: "How the model was made", s_how_sub: "Eight steps turn open geodata into a buildable model. Every step is a script, and the result is reproducible.",
+  st1h: "A rotated grid", st1: "The church sits 6.5° off the map grid. To keep long walls free of jagged steps, the stud grid follows the church axis and all geodata are transformed into it. 1 stud equals 50 cm.",
+  st2h: "The church from LoD2", st2: "37 parts of the official 3D building model form the church: the hall with its great gable roof, the polygonal choirs, every buttress, the stair turrets and both tower shafts.",
+  st3h: "Spires", st3: "In the building model the spires stop at 148 m above sea level. The laser scan measures the tips at 164.6 and 164.7 m, so the octagonal spires are rebuilt to the measured height, with rows of tracery openings like the originals.",
+  st4h: "Windows, portal, pinnacles", st4: "The aerial imagery cannot resolve the windows. Every bay between two buttresses therefore gets a pointed-arch window with tracery mullions, the polygonal choirs slender lancets and the towers belfry openings. Added on top: the west portal, pinnacles on the buttresses and corner turrets at the spires.",
+  st5h: "Trees", st5: "The laser scan (11 points per m²) provides the canopy around the churchyard. Each tree is detected individually and gets a trunk, branches and a rounded crown in the foliage colour seen in the aerial photo.",
+  st6h: "Colours", st6: "Photo colours are freed from cast shadows per facade direction and mapped to LEGO colours: sand green for the Soest greensandstone, dark grey for weathered blocks, slate on the roof, cobbles in four tones, dark blue and dark red glass in the windows.",
+  st7h: "Bricks", st7: "The interior is hollow, with a two-stud shell over a grid of pillars. The roof pitch matches 1×1 slopes exactly. Bricks, plates and tiles are packed with staggered seams, and a final check makes sure every part is attached.",
+  st8h: "Result", st8: "One LDraw file with a building step per plate layer, a parts list, a layer-by-layer building guide and these images.",
+  s_parts: "Parts", th_part: "Part", th_desc: "Description", th_qty: "Qty", s_colors: "Colours",
+  s_dl: "Downloads", s_dl_sub: "Open the LDraw model in BrickLink Studio or LeoCAD to explore it, generate your own instructions or export a BrickLink wanted list.",
+  f_data: 'Geodata: <a href="https://www.bezreg-koeln.nrw.de/geobasis-nrw" rel="noopener">Geobasis NRW</a> (3D mesh, LoD2, DGM1, 3D laser data), licence <a href="https://www.govdata.de/dl-de/zero-2-0" rel="noopener">Datenlizenz Deutschland – Zero – 2.0</a>. Church outline, neighbouring buildings and paths © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, ODbL. Part geometry: <a href="https://library.ldraw.org" rel="noopener">LDraw Parts Library</a>, CC BY 4.0. 3D viewer built with three.js (MIT). Fonts: Bricolage Grotesque, Inter, JetBrains Mono (SIL Open Font License).',
+  f_art: "Artistic licence: windows, tracery, portal, belfry openings, pinnacles and the openings in the spires are added after the original, because neither the aerial imagery nor the building model resolves them. Neighbouring houses and the scaffolding on the towers are left out so the church stands free. Trees are stylised and the rock strata on the plinth edge are invented.",
+  f_lego: "LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this project. This is a private, non-commercial project."
+};
+const DE = {};
+document.querySelectorAll("[data-i18n]").forEach(el => { DE[el.dataset.i18n] = el.innerHTML; });
+let lang = "de";
+try { lang = localStorage.getItem("wiesenkirche-lang") || "de"; } catch (e) {}
+const T = {
+  de: { parts: "Teile", foot: "Grundfläche", size: "Größe", height: "Höhe", scale: "Maßstab", types: "Teilearten",
+        studs: "Noppen", plates: "Platten", stud: "1 Noppe = 50 cm", in: "in", colours: "Farben",
+        layer: (L, m, n) => `Lage ${L} / ${m} · ${n} Teile`,
+        partsSub: g => `${fmt(S.parts)} Teile: ${fmt(g.church)} in der Kirche, ${fmt(g.terrain)} im Kirchplatz, ${fmt(g.trees)} in Bäumen und Büschen, ${fmt(g.plinth)} im Sockel mit Namensschild.`,
+        err: m => "Das Modell konnte nicht geladen werden (" + m + ").", nogl: "Dieser Browser kann kein WebGL anzeigen. Die Bilder unten zeigen das Modell.",
+        credit: a => `Modell und Website: ${a}.`, imp: "Impressum", ds: "Datenschutz", lic: l => `Die Modelldateien und Bilder stehen unter ${l}.`,
+        switchTo: "English", switchLabel: "Switch language to English" },
+  en: { parts: "Parts", foot: "Footprint", size: "Size", height: "Height", scale: "Scale", types: "Part types",
+        studs: "studs", plates: "plates", stud: "1 stud = 0.5 m", in: "in", colours: "colours",
+        layer: (L, m, n) => `plate ${L} / ${m} · ${n} parts`,
+        partsSub: g => `${fmt(S.parts)} parts: ${fmt(g.church)} in the church, ${fmt(g.terrain)} in the churchyard, ${fmt(g.trees)} in trees and bushes, ${fmt(g.plinth)} in the plinth and name plate.`,
+        err: m => "Could not load the model (" + m + ").", nogl: "This browser cannot display WebGL. The images below show the model.",
+        credit: a => `Model and website: ${a}.`, imp: "Legal notice", ds: "Privacy", lic: l => `The model files and images are licensed under ${l}.`,
+        switchTo: "Deutsch", switchLabel: "Sprache auf Deutsch umstellen" }
+};
+const fmt = n => n.toLocaleString(lang === "de" ? "de-DE" : "en-GB");
+const CAP = {
+  hero: ["wide", "Von Südwesten: die Westfront mit den zwei durchbrochenen Turmhelmen, die Südseite mit ihren hohen Maßwerkfenstern und der Kirchplatz mit Kopfsteinpflaster.",
+         "From the south-west: the west front with its two openwork spires, the south side with its tall tracery windows and the cobbled churchyard."],
+  towers: ["", "Die Turmhelme reichen bis 164,7 m über NN, rund 75 m über den Kirchplatz. Auf den Spitzen sitzen goldene Kreuzblumen.",
+           "The spires reach 164.7 m above sea level, about 75 m above the churchyard, each crowned with a gold finial."],
+  portal: ["", "Die Westfront zwischen den Türmen: Portal, großes Westfenster und die Schallöffnungen der Glockenstuben.",
+           "The west front between the towers: portal, great west window and the belfry openings."],
+  choir: ["", "Die Chorseite im Osten: Chorpolygone mit schlanken Lanzettfenstern und die Wiese mit den großen Bäumen.",
+          "The choir end to the east: polygonal apses with slender lancet windows and the meadow with its tall trees."],
+  south: ["", "Die Südseite im Aufriss: Strebepfeiler mit Fialen, dazwischen die Fenster der Halle.",
+          "The south elevation: buttresses with pinnacles, the hall windows in between."],
+  north: ["", "Von Nordwesten über die Türme auf das Schieferdach.", "From the north-west across the towers to the slate roof."],
+  overview: ["", "Das ganze Modell auf dem schwarzen Sockel mit goldenem Namensschild.", "The whole model on its black plinth with the gold name plate."],
+  top: ["wide", "Senkrecht von oben: das Noppenraster folgt der Kirchenachse.", "Straight down from above: the stud grid follows the axis of the church."]
+};
+function renderText() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; el.innerHTML = (lang === "en" ? EN[k] : DE[k]) ?? DE[k]; });
+  const t = T[lang];
+  const specs = [[t.parts, fmt(S.parts)], [t.foot, `${S.nx} × ${S.ny} ${t.studs}`],
+    [t.size, `${S.width_cm.toLocaleString(lang === "de" ? "de-DE" : "en-GB")} × ${S.length_cm.toLocaleString(lang === "de" ? "de-DE" : "en-GB")} cm`],
+    [t.height, `${S.height_cm.toLocaleString(lang === "de" ? "de-DE" : "en-GB")} cm · ${S.layers} ${t.plates}`],
+    [t.scale, t.stud], [t.types, `${S.types} ${t.in} ${S.ncolors} ${t.colours}`]];
+  document.getElementById("specs").innerHTML = specs.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  const ci = lang === "en" ? 2 : 1;
+  document.getElementById("gallery").innerHTML = M.shots.map(n =>
+    `<figure class="${CAP[n] ? CAP[n][0] : ""}"><a href="img/full/${n}.jpg"><img src="img/${n}.jpg" alt="${CAP[n] ? CAP[n][ci] : n}" loading="lazy" width="1800" height="1013"></a><figcaption>${CAP[n] ? CAP[n][ci] : n}</figcaption></figure>`).join("");
+  document.getElementById("partsSub").textContent = t.partsSub(S.groups);
+  document.getElementById("ptab").innerHTML = S.top_parts.map(([id, d, n]) =>
+    `<tr><td><code>${id}</code></td><td>${(lang === "de" ? d[1] : d[0])}</td><td class="n">${fmt(n)}</td></tr>`).join("");
+  const cmax = S.colors[0][3];
+  document.getElementById("cbars").innerHTML = S.colors.map(([en, de, hex, n]) =>
+    `<div class="bar"><span>${lang === "de" ? de : en}</span><div class="track"><div class="fill" style="width:${(100 * n / cmax).toFixed(2)}%;background:${hex}"></div></div><span class="v">${fmt(n)}</span></div>`).join("");
+  document.getElementById("files").innerHTML = M.files.map(f =>
+    `<a class="file" href="${f.href}"><strong>${lang === "de" ? f.de : f.en}</strong><span class="meta">${f.href.split("/").pop()} · ${f.size}</span><p>${lang === "de" ? f.de_sub : f.en_sub}</p></a>`).join("");
+  const cr = document.getElementById("credit"); cr.textContent = "";
+  if (CFG.author) cr.textContent += t.credit(CFG.author) + " ";
+  if (CFG.license) cr.textContent += t.lic(CFG.license);
+  const lg = document.getElementById("legal"); lg.innerHTML = "";
+  if (CFG.impressum_url) lg.innerHTML += `<a href="${CFG.impressum_url}">${t.imp}</a>`;
+  if (CFG.datenschutz_url) lg.innerHTML += `<a href="${CFG.datenschutz_url}">${t.ds}</a>`;
+  const lb = document.getElementById("lang"); lb.textContent = t.switchTo; lb.setAttribute("aria-label", t.switchLabel);
+  if (window.updateLayerLabel) updateLayerLabel();
+}
+document.getElementById("lang").addEventListener("click", () => {
+  lang = lang === "de" ? "en" : "de";
+  try { localStorage.setItem("wiesenkirche-lang", lang); } catch (e) {}
+  renderText();
+});
+renderText();
+
+// ---------------------------------------------------------------- 3D viewer
+const stage = document.getElementById("stage"), canvas = document.getElementById("c"), status = document.getElementById("status");
+let dirty = true, maxLayer = 1, treesOn = true;
+const meshes = [];
+function hasGL() { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch (e) { return false; } }
+if (!window.THREE || !hasGL()) {
+  status.textContent = T[lang].nogl;
+} else {
+  const small = Math.min(window.innerWidth, window.innerHeight) < 700;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1 : 1.5));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = !small;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 16 / 9, 1, 3000);
+  const controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = Math.PI * 0.495;
+  controls.minDistance = 25; controls.maxDistance = 1100; controls.autoRotateSpeed = 0.6;
+  scene.add(new THREE.HemisphereLight(0xe8eef2, 0x5b5242, 0.75));
+  const sun = new THREE.DirectionalLight(0xfff0dc, 1.05);
+  sun.position.set(-170, 260, 150); sun.castShadow = true;
+  sun.shadow.mapSize.set(4096, 4096);
+  Object.assign(sun.shadow.camera, { left: -175, right: 175, top: 175, bottom: -175, near: 10, far: 900 });
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05;
+  scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xcfdcff, 0.25); fill.position.set(150, 80, -120); scene.add(fill);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.02; ground.receiveShadow = true; scene.add(ground);
+
+  const PH = 0.4, GAP = 0.012, SR = 0.3, SH = 0.2, SEG = small ? 6 : 10;
+  function Geo() { this.p = []; this.n = []; }
+  Geo.prototype.tri = function (a, b, c, nrm) {
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    const cx = uy * vz - uz * vy, cy = uz * vx - ux * vz, cz = ux * vy - uy * vx;
+    if (cx * nrm[0] + cy * nrm[1] + cz * nrm[2] < 0) { const t = b; b = c; c = t; }
+    this.p.push(...a, ...b, ...c); for (let i = 0; i < 3; i++) this.n.push(...nrm);
+  };
+  Geo.prototype.quad = function (a, b, c, d, nrm) { this.tri(a, b, c, nrm); this.tri(a, c, d, nrm); };
+  Geo.prototype.box = function (x0, x1, y0, y1, z0, z1) {
+    const q = (a, b, c, d, n) => this.quad(a, b, c, d, n);
+    q([x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1], [0, 1, 0]);
+    q([x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1], [1, 0, 0]);
+    q([x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1], [-1, 0, 0]);
+    q([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], [0, 0, 1]);
+    q([x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [0, 0, -1]);
+  };
+  Geo.prototype.cyl = function (cx, cz, r, y0, y1, seg) {
+    for (let s = 0; s < seg; s++) {
+      const a0 = 2 * Math.PI * s / seg, a1 = 2 * Math.PI * (s + 1) / seg, am = (a0 + a1) / 2;
+      const p0 = [cx + r * Math.cos(a0), cz + r * Math.sin(a0)], p1 = [cx + r * Math.cos(a1), cz + r * Math.sin(a1)];
+      this.quad([p0[0], y0, p0[1]], [p1[0], y0, p1[1]], [p1[0], y1, p1[1]], [p0[0], y1, p0[1]], [Math.cos(am), 0, Math.sin(am)]);
+      this.tri([cx, y1, cz], [p0[0], y1, p0[1]], [p1[0], y1, p1[1]], [0, 1, 0]);
+    }
+  };
+  Geo.prototype.studs = function (L, W, y) {
+    for (let a = 0; a < L; a++) for (let b = 0; b < W; b++) this.cyl(a - L / 2 + 0.5, b - W / 2 + 0.5, SR, y, y + SH, SEG);
+  };
+  Geo.prototype.build = function () {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(this.p, 3));
+    g.setAttribute("normal", new THREE.Float32BufferAttribute(this.n, 3));
+    return g;
+  };
+  function partGeometry(t) {
+    const g = new Geo(), L = t.long, W = t.short, h = t.h * PH;
+    const x0 = -L / 2 + GAP, x1 = L / 2 - GAP, z0 = -W / 2 + GAP, z1 = W / 2 - GAP;
+    if (t.kind === "cheese") {
+      const lo = 0.2, hi = 0.8;
+      g.quad([x0, lo, z0], [x1, lo, z0], [x1, hi, z1], [x0, hi, z1], [0, 0.8, -0.6]);
+      g.quad([x0, 0, z1], [x1, 0, z1], [x1, hi, z1], [x0, hi, z1], [0, 0, 1]);
+      g.quad([x0, 0, z0], [x1, 0, z0], [x1, lo, z0], [x0, lo, z0], [0, 0, -1]);
+      g.quad([x1, 0, z0], [x1, lo, z0], [x1, hi, z1], [x1, 0, z1], [1, 0, 0]);
+      g.quad([x0, 0, z0], [x0, lo, z0], [x0, hi, z1], [x0, 0, z1], [-1, 0, 0]);
+    } else if (t.kind === "cone") {
+      for (let s2 = 0; s2 < SEG + 4; s2++) {
+        const a0 = 2 * Math.PI * s2 / (SEG + 4), a1 = 2 * Math.PI * (s2 + 1) / (SEG + 4), am = (a0 + a1) / 2, r0 = 0.5 - GAP, r1 = 0.12;
+        g.quad([r0 * Math.cos(a0), 0, r0 * Math.sin(a0)], [r0 * Math.cos(a1), 0, r0 * Math.sin(a1)],
+               [r1 * Math.cos(a1), h - 0.02, r1 * Math.sin(a1)], [r1 * Math.cos(a0), h - 0.02, r1 * Math.sin(a0)], [Math.cos(am), 0.35, Math.sin(am)]);
+      }
+    } else if (t.kind === "rplate" || t.kind === "rbrick") {
+      g.cyl(0, 0, 0.5 - GAP, 0, h - 0.02, SEG + 4); g.cyl(0, 0, SR, h - 0.02, h + SH - 0.02, SEG);
+    } else {
+      g.box(x0, x1, 0, h - 0.004, z0, z1);
+      if (t.kind !== "tile") g.studs(L, W, h - 0.004);
+    }
+    return g.build();
+  }
+  function b64ToInt16(b64) {
+    const bin = atob(b64), n = bin.length, u8 = new Uint8Array(n);
+    for (let i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+    return new Int16Array(u8.buffer);
+  }
+  const NX = M.dims[0], NY = M.dims[1];
+  function upper(ks, k) { let lo = 0, hi = ks.length; while (lo < hi) { const m = (lo + hi) >> 1; if (ks[m] < k) lo = m + 1; else hi = m; } return lo; }
+  let curLayer = 1, shownParts = 0;
+  window.updateLayerLabel = () => { document.getElementById("layerOut").textContent = T[lang].layer(curLayer, maxLayer, fmt(shownParts)); };
+  function setLayer(L) {
+    curLayer = L; shownParts = 0;
+    for (const m of meshes) {
+      const c = upper(m.ks, L);
+      m.mesh.count = c; m.mesh.visible = c > 0 && (treesOn || m.grp !== 3);
+      if (m.mesh.visible) shownParts += c;
+    }
+    updateLayerLabel(); dirty = true;
+  }
+  try {
+    const A = b64ToInt16(window.PARTS_B64), N = A.length / 10;
+    const colors = M.colors.map(c => new THREE.Color(c[2]).convertSRGBToLinear());
+    const buckets = new Map();
+    for (let n = 0; n < N; n++) {
+      const o = n * 10, key = A[o] * 4 + A[o + 9];
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(n);
+      maxLayer = Math.max(maxLayer, A[o + 4] + A[o + 7]);
+    }
+    const mat = new THREE.MeshStandardMaterial({ roughness: 0.42, metalness: 0.0 });
+    const geos = M.ptypes.map(partGeometry);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), pos = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), up = new THREE.Vector3(0, 1, 0);
+    for (const [key, list] of buckets) {
+      const pt = Math.floor(key / 4), grp = key % 4;
+      list.sort((a, b) => A[a * 10 + 4] - A[b * 10 + 4]);
+      const mesh = new THREE.InstancedMesh(geos[pt], mat, list.length);
+      const ks = new Int16Array(list.length);
+      list.forEach((n, idx) => {
+        const o = n * 10, i = A[o + 2], j = A[o + 3], k = A[o + 4], w = A[o + 5], d = A[o + 6], rot = A[o + 8];
+        pos.set(i + w / 2 - NX / 2, k * PH, -(j + d / 2) + NY / 2);
+        q.setFromAxisAngle(up, rot * Math.PI / 2);
+        m4.compose(pos, q, one); mesh.setMatrixAt(idx, m4);
+        mesh.setColorAt(idx, colors[A[o + 1]]);
+        ks[idx] = k;
+      });
+      mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.castShadow = true; mesh.receiveShadow = true; mesh.frustumCulled = false;
+      scene.add(mesh); meshes.push({ mesh, ks, grp });
+    }
+    const slider = document.getElementById("layer");
+    slider.max = maxLayer; slider.value = maxLayer;
+    setLayer(maxLayer);
+    status.hidden = true;
+  } catch (e) { status.textContent = T[lang].err(e.message); }
+
+  document.getElementById("layer").addEventListener("input", e => setLayer(+e.target.value));
+  document.getElementById("tTrees").addEventListener("click", e => {
+    treesOn = !treesOn; e.currentTarget.setAttribute("aria-pressed", String(treesOn)); setLayer(curLayer);
+  });
+  document.getElementById("tSpin").addEventListener("click", e => {
+    controls.autoRotate = !controls.autoRotate; e.currentTarget.setAttribute("aria-pressed", String(controls.autoRotate)); dirty = true;
+  });
+  const VIEWS = {
+    south:  { p: [-215, 120, 300], t: [-6, 58, 0] },
+    west:   { p: [-330, 95, 60], t: [-40, 70, 0] },
+    choir:  { p: [285, 125, -170], t: [12, 42, 0] },
+    top:    { p: [0.1, 470, 0.1], t: [0, 0, 0] }
+  };
+  let tween = null;
+  function setView(name, instant) {
+    const v = VIEWS[name];
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (instant || reduce) { camera.position.set(...v.p); controls.target.set(...v.t); controls.update(); dirty = true; return; }
+    tween = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: new THREE.Vector3(...v.p), q1: new THREE.Vector3(...v.t) };
+  }
+  document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+  setView("south", true);
+  controls.addEventListener("change", () => { dirty = true; });
+  function resize() {
+    const r = stage.getBoundingClientRect();
+    renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); dirty = true;
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+  function loop(now) {
+    if (tween) {
+      const u = Math.min(1, (now - tween.t0) / 900), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.q0, tween.q1, e);
+      dirty = true; if (u >= 1) tween = null;
+    }
+    controls.update();
+    if (dirty) { renderer.render(scene, camera); dirty = false; }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

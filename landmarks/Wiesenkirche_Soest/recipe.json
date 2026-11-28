@@ -1,0 +1,213 @@
+{
+ "slug": "Wiesenkirche_Soest",
+ "name": "Wiesenkirche",
+ "place": "Soest",
+ "region": "Börde",
+ "kind": "kirche",
+ "lat": 51.575,
+ "lon": 8.1094,
+ "built": "2026-11-25",
+ "parts": 56945,
+ "scale": "1:63",
+ "size": "123 × 93 × 123 cm",
+ "stud_m": 0.5,
+ "grid": {
+  "frame": {
+   "x0": 438282.0,
+   "y0": 5714144.0,
+   "theta_deg": 6.487
+  },
+  "xa": -37.0,
+  "ya": -26.0,
+  "nx": 150,
+  "ny": 104,
+  "z0": 88.0,
+  "nz": 390
+ },
+ "data": {
+  "dgm1": [
+   "dgm1_32_438_5714_1_nw_2024.tif"
+  ],
+  "lod2": [
+   "LoD2_32_438_5714_1_NW.gml"
+  ],
+  "lidar": [
+   "3dm_32_438_5714_1_nw.laz"
+  ],
+  "osm": {
+   "church.json": "0622fcf8f191189877039237dc91734a8c586a7ab09c4ef22213882768db0042",
+   "paths.json": "89dcba20f1a9b62728a469249539899073a77daeab7d495372709939f8894d36"
+  }
+ },
+ "stages": [
+  {
+   "name": "lidar_crop",
+   "cmd": null
+  },
+  {
+   "name": "mesh",
+   "cmd": "$PY pipeline/fetch_mesh.py data/mesh 438200 5714070 438360 5714220 && $PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 438200 5714070 438360 5714220 100"
+  },
+  {
+   "name": "voxelize",
+   "cmd": "$PY pipeline/voxelize.py pipeline/config.json work/vox.npz"
+  },
+  {
+   "name": "lod2",
+   "cmd": "$PY pipeline/lod2_raster.py pipeline/config.json work/lod2.npz"
+  },
+  {
+   "name": "stylize",
+   "cmd": "$PY pipeline/stylize.py pipeline/config.json work/vox.npz work/model.npz"
+  },
+  {
+   "name": "bricks",
+   "cmd": "$PY pipeline/bricks.py work/model.npz output"
+  },
+  {
+   "name": "render",
+   "cmd": "$BLENDER -b --python pipeline/render_blender.py -- output hero,overview,portal,choir,north,south,towers,top 256 2400 1350"
+  },
+  {
+   "name": "guide",
+   "cmd": "$PY pipeline/layer_guide.py output output/renders/render_hero.png"
+  },
+  {
+   "name": "site",
+   "cmd": "$PY pipeline/make_site.py output && rm -rf output/Wiesenkiche_Soest && mv output/website output/Wiesenkiche_Soest"
+  }
+ ],
+ "pipeline": {
+  "bricks.py": {
+   "sha256": "da69350c034839eb54194d6ccae4286d848c6fd688aec15fea9ba3a8b848cd7b",
+   "from": "core"
+  },
+  "config.json": {
+   "sha256": "e8730c490cba5d5063b462946f86efa1a66fcc7d61da41f797b5a62e5c62f730",
+   "from": "landmark"
+  },
+  "fetch_mesh.py": {
+   "sha256": "857e05e32456d1ae627af4a62376835d873c43dd6a47116fe18021497870b095",
+   "from": "core"
+  },
+  "frame.py": {
+   "sha256": "80cd76afee239a621dc1d6ae0c706ce113fb669e0287aab7971370d53b8af484",
+   "from": "core"
+  },
+  "layer_guide.py": {
+   "sha256": "d577852352c12424f0b741f737e6f485f52a5b666b2a7405dad028e7526c887d",
+   "from": "landmark"
+  },
+  "ldraw_lib.py": {
+   "sha256": "63da19490d2bc7f66a8927d2bdf86be94eec509dfa8947798b92f6a3e65f4873",
+   "from": "core"
+  },
+  "lod2.py": {
+   "sha256": "fa09233ca47ef78e90bc67911809b96c2b7469502dc959b3b42257737c45cc9a",
+   "from": "core"
+  },
+  "lod2_raster.py": {
+   "sha256": "efe5c8ee1263bc83ad3fb52182282d07c9be777618584b6e8332a724f9744ad0",
+   "from": "landmark"
+  },
+  "make_site.py": {
+   "sha256": "fd43256f40f471ff87086e10a7b4f8532308f06b18e097171e90a468ffc0062b",
+   "from": "landmark"
+  },
+  "make_web.py": {
+   "sha256": "b955cae495c3d2b26db2b14a1ab588e0acd26fdcf04121b043a3fca81cef072a",
+   "from": "core"
+  },
+  "mesh_to_points.py": {
+   "sha256": "7884b3823688b67c50233d73cc0ed7361dcbc6bef3ad237568b3f732ad87e29c",
+   "from": "core"
+  },
+  "names_de.py": {
+   "sha256": "785d5a92d727e6d04af5138a50b167e62580f92fdb2b44ae946fdc3f1e66fb96",
+   "from": "landmark"
+  },
+  "overview.py": {
+   "sha256": "144c611a79840631994a51eb044bd2b22533e3859a02e26e14e52cc1c7ffa86d",
+   "from": "core"
+  },
+  "palette.py": {
+   "sha256": "20f356c672499a296782badeb21b2af3a56e53640fdb7f1b33bcfad5a0caa5c3",
+   "from": "landmark"
+  },
+  "peek_model.py": {
+   "sha256": "2a4950188abe8aec6de9d20c1cf75d5323e2346b960cefa9b8fb5f45fc9d9653",
+   "from": "core"
+  },
+  "preview.py": {
+   "sha256": "e9a41b84401b807422deb5bd9fd071f3217b44a79be19462b516246526aa31c1",
+   "from": "core"
+  },
+  "render_blender.py": {
+   "sha256": "8a8633bf703eeffc943525b48a711a97dc1fae365c9403f68592ed28d8be6a72",
+   "from": "landmark"
+  },
+  "site_config.json": {
+   "sha256": "4440b39373323ce33608caa13ee068c8babf556d0d1a1aeefc68c0672ccda841",
+   "from": "landmark"
+  },
+  "site_template.html": {
+   "sha256": "e156bb1c4976dc26b32d96fc9c65783fb722c32d52a7de6f391f7d1addfec6fa",
+   "from": "landmark"
+  },
+  "stylize.py": {
+   "sha256": "c6b1fad5a0107d1baf4ca2ded8161a5b121ba7ca7925b43c36366f0a72a065c1",
+   "from": "landmark"
+  },
+  "voxelize.py": {
+   "sha256": "544df6b6e5418fc5854c72f09b93d4f1bcaf1cd2e99c075aacdad7422d470f06",
+   "from": "landmark"
+  },
+  "web_template.html": {
+   "sha256": "402f92d6e0a2279285039add557fe53dd435fb93b3f78e4a3101e49a2fde772a",
+   "from": "core"
+  }
+ },
+ "reference": {
+  "model.npz": {
+   "code": "6b29bb29e11c4d3fd0de36a6bcfa1bc7bc233babc83fca334be805dc27e2cd88:int16:[154, 116, 392]",
+   "foot": "e862f4811ad5096e066191f8976ce37deb91af39c1ec4774d469c91b11c301a8:bool:[150, 104]",
+   "kind": "86bc2442a7fcb6a58ef9c2fb9fac3539281e7d8f54e7fd5837197266df8cddbe:uint8:[154, 116, 392]",
+   "mat": "6275a2e42a7f2d8e1fe9075d95265a336f531af7e242778273256b265f9a8cb0:uint8:[154, 116, 392]",
+   "origin": "b7424aecead6f828a0f75d3030e32f7bc93a8ed5094c4561a09cbc41f979120c:int64:[3]",
+   "plinth": "23d7f42b1cdc1f0d492ebd756ed0fe8003995dda554d99418d47a81813650207:int64:[]",
+   "seg": "7cee13b22af206762f454e313061fe774a353d53acadc2031f8249ec0a0c6ec7:int32:[150, 104]",
+   "z_cut": "32a58026c2cc0019f1b550407041988686f653a099a2616b2e71a50f9b3844a7:float64:[]"
+  },
+  "output/wiesenkirche_soest.ldr": "a8c10615f2d4fca2fef3b7006f83bc223b80b90644d6aabba4e8ab264376e626",
+  "output/parts_list.csv": "61ebabff07c62bcd1a6f37c01b64885e9ae94571db6d47b517ec7c98d53449f5"
+ },
+ "ldr": "wiesenkirche_soest.ldr",
+ "renders": [
+  "choir",
+  "hero",
+  "north",
+  "overview",
+  "portal",
+  "south",
+  "top",
+  "towers"
+ ],
+ "note": "The LiDAR crop was run by hand in the session; work/lidar_crop.npy is the input from there on.",
+ "environment": {
+  "name": "laptop",
+  "requirements": "env/laptop.txt",
+  "python": "3.13.5",
+  "blender": "4.3.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "verified": {
+  "date": "2026-11-28",
+  "stages": [
+   "stylize",
+   "bricks"
+  ],
+  "result": "byte-identical: every model array, the LDraw file and the parts list"
+ },
+ "web": "https://hexascan.de/Wiesenkiche_Soest/"
+}

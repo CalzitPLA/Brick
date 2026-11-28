@@ -1,0 +1,66 @@
+"""Rasterise LoD2 building parts into the voxel grid (4x4 sub-samples per stud).
+
+Outputs work/lod2.npz:
+  occ   (NX,NY,NZ) uint8 solid fraction 0..255 of LoD2 building volumes
+  part  (NX,NY) int   building part index at the column (-1 none), by majority
+  eave  (NX,NY) float eave height of that part, zg (NX,NY) ground height, roof (NX,NY) max roof z
+  rtype (NX,NY) int   roof type code (ALKIS: 1000 flat, 2100 shed, 3100 gable, 3200 hip, 4000 tower ...)
+"""
+import json, os, sys, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from matplotlib.path import Path
+import lod2
+
+cfg = json.load(open(sys.argv[1])); out = sys.argv[2]
+XA, YA, NX, NY, S = cfg["xa"], cfg["ya"], cfg["nx"], cfg["ny"], cfg["stud_m"]
+H = 0.4 * S; Z0, NZ = cfg["z0"], cfg["nz"]
+SUB = 4
+parts = lod2.read(cfg["lod2"], (XA, YA, XA + NX * S, YA + NY * S))
+print("LoD2 parts", len(parts))
+NA, NB = NX * SUB, NY * SUB
+zr = np.full((NA, NB), -np.inf); pid = np.full((NA, NB), -1, np.int32)
+ua = XA + (np.arange(NA) + 0.5) * S / SUB; vb = YA + (np.arange(NB) + 0.5) * S / SUB
+for n, p in enumerate(parts):
+    for poly in p["roofs"]:
+        if len(poly) < 3:
+            continue
+        # plane through the polygon (least squares)
+        c = poly.mean(0); u_, s_, vt = np.linalg.svd(poly - c); nrm = vt[2]
+        if abs(nrm[2]) < 1e-3:
+            continue                                   # vertical roof part: ignore
+        a0 = max(0, int(np.floor((poly[:, 0].min() - XA) / S * SUB))); a1 = min(NA, int(np.ceil((poly[:, 0].max() - XA) / S * SUB)) + 1)
+        b0 = max(0, int(np.floor((poly[:, 1].min() - YA) / S * SUB))); b1 = min(NB, int(np.ceil((poly[:, 1].max() - YA) / S * SUB)) + 1)
+        if a1 <= a0 or b1 <= b0:
+            continue
+        AA, BB = np.meshgrid(ua[a0:a1], vb[b0:b1], indexing="ij")
+        pts = np.stack([AA.ravel(), BB.ravel()], 1)
+        inside = Path(poly[:, :2]).contains_points(pts, radius=1e-6).reshape(AA.shape)
+        z = c[2] - (nrm[0] * (AA - c[0]) + nrm[1] * (BB - c[1])) / nrm[2]
+        z = np.clip(z, poly[:, 2].min(), poly[:, 2].max())
+        blk = zr[a0:a1, b0:b1]; pb = pid[a0:a1, b0:b1]
+        upd = inside & (z > blk)
+        blk[upd] = z[upd]; pb[upd] = n
+zg_s = np.where(pid >= 0, np.array([p["zg"] for p in parts] + [0.0])[pid], np.inf)
+# voxel fractions
+zc = Z0 + (np.arange(NZ) + 0.5) * H
+occ = np.zeros((NX, NY, NZ), np.float32)
+for da in range(SUB):
+    for db in range(SUB):
+        zt = zr[da::SUB, db::SUB][..., None]; zb = zg_s[da::SUB, db::SUB][..., None]
+        occ += (zc[None, None, :] <= zt) & (zc[None, None, :] >= zb)
+occ = np.round(occ / (SUB * SUB) * 255).astype(np.uint8)
+# per-column attributes by majority of sub-samples
+pc = pid.reshape(NX, SUB, NY, SUB).transpose(0, 2, 1, 3).reshape(NX, NY, SUB * SUB)
+part = np.full((NX, NY), -1, np.int32)
+for i in range(NX):
+    for j in range(NY):
+        v = pc[i, j][pc[i, j] >= 0]
+        if len(v) >= SUB * SUB // 3:
+            part[i, j] = np.bincount(v).argmax()
+arr = lambda key, d: np.where(part >= 0, np.array([p[key] for p in parts] + [d])[part], d)
+rt = np.where(part >= 0, np.array([int(p["roof_type"] or 0) for p in parts] + [0])[part], 0)
+roof = zr.reshape(NX, SUB, NY, SUB).max(axis=(1, 3))
+np.savez_compressed(out, occ=occ, part=part, eave=arr("eave", np.nan), zg=arr("zg", np.nan),
+                    ridge=arr("ridge", np.nan), roof=roof, rtype=rt)
+print("columns with LoD2", (part >= 0).sum(), "voxels >=50%", (occ >= 128).sum(),
+      "roof types", dict(zip(*np.unique(rt[part >= 0], return_counts=True))))

@@ -1,0 +1,220 @@
+{
+ "slug": "Burg_Schnellenberg_Attendorn",
+ "name": "Burg Schnellenberg",
+ "place": "Attendorn",
+ "region": "Sauerland",
+ "kind": "burg",
+ "lat": 51.1239,
+ "lon": 7.9259,
+ "built": "2026-11-26",
+ "parts": 95316,
+ "scale": "1:125",
+ "size": "178 × 106 × 52 cm",
+ "stud_m": 1.0,
+ "grid": {
+  "frame": {
+   "x0": 424800.0,
+   "y0": 5664150.0,
+   "theta_deg": 38.86
+  },
+  "xa": -118.0,
+  "ya": -64.0,
+  "nx": 218,
+  "ny": 120,
+  "z0": 288.0,
+  "nz": 185
+ },
+ "data": {
+  "dgm1": [
+   "dgm1_32_424_5664_1_nw_2021.tif",
+   "dgm1_32_424_5663_1_nw_2021.tif"
+  ],
+  "lod2": [
+   "LoD2_32_424_5664_1_NW.gml"
+  ],
+  "lidar": [
+   "3dm_32_424_5664_1_nw.laz"
+  ],
+  "osm": {
+   "castle.json": "0e4c5ce11e448a80f0f8b4eeb8615d5ab9df8cbeb13e82304c44ae78edd97795",
+   "paths.json": "9178f939fdc4ed2e7dfea74e2af733fb3109fe18ff24c6bf19b9971b1406013c"
+  }
+ },
+ "stages": [
+  {
+   "name": "lidar_crop",
+   "cmd": "$PY pipeline/crop_lidar_schnellenberg.py data/lidar/3dm_32_424_5664_1_nw.laz work/lidar_crop.npy 424600 5664000 425000 5664330"
+  },
+  {
+   "name": "mesh",
+   "cmd": "$PY pipeline/fetch_mesh.py data/mesh 424640 5664000 424960 5664310 && $PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 424640 5664000 424960 5664310 40"
+  },
+  {
+   "name": "voxelize",
+   "cmd": "$PY pipeline/voxelize.py pipeline/config.json work/vox.npz"
+  },
+  {
+   "name": "lod2",
+   "cmd": "$PY pipeline/lod2_raster.py pipeline/config.json work/lod2.npz"
+  },
+  {
+   "name": "stylize",
+   "cmd": "$PY pipeline/stylize.py pipeline/config.json work/vox.npz work/model.npz"
+  },
+  {
+   "name": "bricks",
+   "cmd": "$PY pipeline/bricks.py work/model.npz output"
+  },
+  {
+   "name": "render",
+   "cmd": "$BLENDER -b --python pipeline/render_blender.py -- output hero,oberburg,vorburg,overview,top,ridge,forest 160 2400 1350"
+  },
+  {
+   "name": "guide",
+   "cmd": "$PY pipeline/layer_guide.py output output/renders/render_hero.png"
+  },
+  {
+   "name": "site",
+   "cmd": "$PY pipeline/make_site.py output && rm -rf output/Burg_Schnellenberg_Attendorn && mv output/website output/Burg_Schnellenberg_Attendorn"
+  }
+ ],
+ "pipeline": {
+  "bricks.py": {
+   "sha256": "da69350c034839eb54194d6ccae4286d848c6fd688aec15fea9ba3a8b848cd7b",
+   "from": "core"
+  },
+  "config.json": {
+   "sha256": "3a0aba3b3909504b5fe6d701e4021b7b9b4806e13f3e90f582a9d0a6f82ed120",
+   "from": "landmark"
+  },
+  "fetch_mesh.py": {
+   "sha256": "857e05e32456d1ae627af4a62376835d873c43dd6a47116fe18021497870b095",
+   "from": "core"
+  },
+  "frame.py": {
+   "sha256": "80cd76afee239a621dc1d6ae0c706ce113fb669e0287aab7971370d53b8af484",
+   "from": "core"
+  },
+  "layer_guide.py": {
+   "sha256": "9f2f265d08c1ffc71e9a07cdf384e33f1ff849252872800de79ce4499a7d869c",
+   "from": "landmark"
+  },
+  "ldraw_lib.py": {
+   "sha256": "63da19490d2bc7f66a8927d2bdf86be94eec509dfa8947798b92f6a3e65f4873",
+   "from": "core"
+  },
+  "lod2.py": {
+   "sha256": "fa09233ca47ef78e90bc67911809b96c2b7469502dc959b3b42257737c45cc9a",
+   "from": "core"
+  },
+  "lod2_raster.py": {
+   "sha256": "d645dacac00190642222c8b79090d104f1fe1cc7ebcaca7f5bc5549ce66cc401",
+   "from": "core"
+  },
+  "make_site.py": {
+   "sha256": "2be91027948dc9a40eb785e922321911afd81ac274cab50c4e2b2575c50f4658",
+   "from": "landmark"
+  },
+  "make_web.py": {
+   "sha256": "b955cae495c3d2b26db2b14a1ab588e0acd26fdcf04121b043a3fca81cef072a",
+   "from": "core"
+  },
+  "mesh_to_points.py": {
+   "sha256": "7884b3823688b67c50233d73cc0ed7361dcbc6bef3ad237568b3f732ad87e29c",
+   "from": "core"
+  },
+  "names_de.py": {
+   "sha256": "785d5a92d727e6d04af5138a50b167e62580f92fdb2b44ae946fdc3f1e66fb96",
+   "from": "landmark"
+  },
+  "overview.py": {
+   "sha256": "144c611a79840631994a51eb044bd2b22533e3859a02e26e14e52cc1c7ffa86d",
+   "from": "core"
+  },
+  "palette.py": {
+   "sha256": "20f356c672499a296782badeb21b2af3a56e53640fdb7f1b33bcfad5a0caa5c3",
+   "from": "landmark"
+  },
+  "peek_model.py": {
+   "sha256": "2a4950188abe8aec6de9d20c1cf75d5323e2346b960cefa9b8fb5f45fc9d9653",
+   "from": "core"
+  },
+  "preview.py": {
+   "sha256": "e9a41b84401b807422deb5bd9fd071f3217b44a79be19462b516246526aa31c1",
+   "from": "core"
+  },
+  "render_blender.py": {
+   "sha256": "54487657cf6695b5341d87be83afc6db07ac7ef2a49f7939beac4c0d0d32c504",
+   "from": "landmark"
+  },
+  "site_config.json": {
+   "sha256": "7ccc7dd52814c7b1123b6732ac2087a5150576b55324f86c5390ba678eb9ea30",
+   "from": "landmark"
+  },
+  "site_template.html": {
+   "sha256": "ef6b76762b9b8309d7020e2da270ccdaccd8821b009a5e5923b972521a8737a0",
+   "from": "landmark"
+  },
+  "stylize.py": {
+   "sha256": "8780f298e0fd7f3e0fe81434bc83bbdf4e8df987758f0d9e2b8b3f8625638caf",
+   "from": "landmark"
+  },
+  "voxelize.py": {
+   "sha256": "544df6b6e5418fc5854c72f09b93d4f1bcaf1cd2e99c075aacdad7422d470f06",
+   "from": "landmark"
+  },
+  "web_template.html": {
+   "sha256": "402f92d6e0a2279285039add557fe53dd435fb93b3f78e4a3101e49a2fde772a",
+   "from": "core"
+  },
+  "crop_lidar_schnellenberg.py": {
+   "sha256": "0fd698c5d32632d025aefe66ee88c643262d8ad33f89b3d5f497176b2fe16e6b",
+   "from": "landmark"
+  }
+ },
+ "reference": {
+  "model.npz": {
+   "bm": "64211e07774e81be7a1384ec3e2c27446e3be23bd17247281729eeda87b453c6:bool:[218, 120]",
+   "code": "183ed37a83a1e2310017dcd8b2b35acb17feb6101734a8dc6f71dd5491bee27f:int16:[222, 132, 169]",
+   "foot": "8e7c2492fa607637f8b9449a4312e0fe750ce837ba7e6919e363e3b9adfdbf73:bool:[218, 120]",
+   "house": "b5c385104e289cabb963e9f20e45da862e4f76191d4515bd73baf9b3c9259a49:bool:[218, 120]",
+   "kind": "c780815018e4f667935f0bb3976d88868dea181b03fa09e116d65a38481fcc0b:uint8:[222, 132, 169]",
+   "mat": "f452cfd3aeaacc0267b23a64881c11890bb84c0cd37f376c544137223d5d1e00:uint8:[222, 132, 169]",
+   "origin": "59c69c04c7e86161c6f6d0df8bb60d525c25704def54b04f17ce328553c5e6a1:int64:[3]",
+   "plinth": "23d7f42b1cdc1f0d492ebd756ed0fe8003995dda554d99418d47a81813650207:int64:[]",
+   "seg": "f5bc1293aa09ac7044284a95423569697c0c8d5d5139002ff5b845f373ad95e7:int32:[218, 120]",
+   "tlab": "30bd4f30cdeec467701b0f07bb5c467e3e31ae1441c3c083e914d2dd54a11f0a:int32:[218, 120]",
+   "z_cut": "75d169d6acece12c3278605cd0c148caa8839a1ce38eea574b7aff11ed22bc0a:float64:[]"
+  },
+  "output/burg_schnellenberg_attendorn.ldr": "fb600eb25180a5ef5b54fb3f52cdc2f2f1c19a9de6ca90e2c787a4cfffb6bfc1",
+  "output/parts_list.csv": "140b88adf9ebfdb9e39d09c5de45ab92b12b5c16934f89334c10ddc6e3fee639"
+ },
+ "ldr": "burg_schnellenberg_attendorn.ldr",
+ "renders": [
+  "forest",
+  "hero",
+  "oberburg",
+  "overview",
+  "ridge",
+  "top",
+  "vorburg"
+ ],
+ "note": "",
+ "environment": {
+  "name": "laptop",
+  "requirements": "env/laptop.txt",
+  "python": "3.13.5",
+  "blender": "4.3.2",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "verified": {
+  "date": "2026-11-28",
+  "stages": [
+   "stylize",
+   "bricks"
+  ],
+  "result": "byte-identical: every model array, the LDraw file and the parts list"
+ },
+ "web": "https://hexascan.de/Burg_Schnellenberg_Attendorn/"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Burg Schnellenberg",
+  "title": "BURG SCHNELLENBERG",
+  "slug": "burg_schnellenberg_attendorn",
+  "frame": {
+    "x0": 424800.0,
+    "y0": 5664150.0,
+    "theta_deg": 38.86
+  },
+  "xa": -118.0,
+  "ya": -64.0,
+  "nx": 218,
+  "ny": 120,
+  "stud_m": 1.0,
+  "z0": 288.0,
+  "nz": 185,
+  "mesh_dir": "data/mesh",
+  "cloud": "work/cloud.npz",
+  "lidar": "work/lidar_crop.npy",
+  "dgm": [
+    "data/dgm1/dgm1_32_424_5664_1_nw_2021.tif",
+    "data/dgm1/dgm1_32_424_5663_1_nw_2021.tif"
+  ],
+  "dgm_origin": [
+    424000.0,
+    5665000.0
+  ],
+  "osm_castle": "data/osm/castle.json",
+  "osm_paths": "data/osm/paths.json",
+  "castle_osm_id": 330282802,
+  "lod2": [
+    "data/lod2/LoD2_32_424_5664_1_NW.gml"
+  ],
+  "lod2_raster": "work/lod2.npz",
+  "z_cut": 297.0
+}

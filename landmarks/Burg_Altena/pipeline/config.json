@@ -1,0 +1,28 @@
+{
+  "name": "Burg Altena",
+  "xa": 407585.0,
+  "ya": 5683858.0,
+  "nx": 96,
+  "ny": 224,
+  "stud_m": 1.0,
+  "z0": 182.0,
+  "nz": 236,
+  "mesh_dir": "data/mesh",
+  "cloud": "work/cloud.npz",
+  "lidar": "work/lidar_crop.npy",
+  "dgm": [
+    "data/dgm1/dgm1_32_407_5684_1_nw_2021.tif",
+    "data/dgm1/dgm1_32_407_5683_1_nw_2021.tif"
+  ],
+  "dgm_origin": [
+    407000.0,
+    5685000.0
+  ],
+  "osm_castle": "data/osm/castle.json",
+  "osm_paths": "data/osm/paths.json",
+  "lod2": [
+    "data/lod2/LoD2_32_407_5683_1_NW.gml",
+    "data/lod2/LoD2_32_407_5684_1_NW.gml"
+  ],
+  "z_cut": 200.0
+}

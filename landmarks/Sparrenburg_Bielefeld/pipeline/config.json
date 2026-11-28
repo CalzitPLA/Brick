@@ -1,0 +1,62 @@
+{
+  "name": "Sparrenburg Bielefeld",
+  "title": "SPARRENBURG BIELEFELD",
+  "slug": "sparrenburg_bielefeld",
+  "frame": {
+    "x0": 467519.5,
+    "y0": 5762804.0,
+    "theta_deg": 137.5
+  },
+  "xa": -106.0,
+  "ya": -82.0,
+  "nx": 216,
+  "ny": 160,
+  "stud_m": 1.0,
+  "z0": 136.0,
+  "nz": 222,
+  "mesh_dir": "data/mesh",
+  "cloud": "work/cloud.npz",
+  "lidar": "work/lidar_crop.npy",
+  "dgm": [
+    "data/dgm1/dgm1_32_467_5762_1_nw_2022.tif"
+  ],
+  "dgm_origin": [
+    467000.0,
+    5763000.0
+  ],
+  "osm_castle": "data/osm/castle.json",
+  "osm_paths": "data/osm/paths.json",
+  "castle_osm_id": 19789175,
+  "lod2": [
+    "data/lod2/LoD2_32_467_5762_1_NW.gml"
+  ],
+  "lod2_raster": "work/lod2.npz",
+  "z_cut": 141.0,
+  "lod2_skip": [
+    "720f7dacc6bc",
+    "1335d42862c6",
+    "2f693288c12f",
+    "AT01D0006xbC",
+    "13AL0000r2Mk"
+  ],
+  "tower": {
+    "lod2_id": "13AL0000r2Ml",
+    "r_shaft": 4.7,
+    "r_base": 6.6,
+    "z_base_top": 188.5,
+    "z_platform": 206.0,
+    "z_parapet": 207.8,
+    "pole_uv": [
+      -1.1,
+      -7.0
+    ],
+    "pole_tip": 221.65,
+    "flag_top": 219.5,
+    "flag_bottom": 215.9,
+    "flag_dir": [
+      0,
+      -1
+    ]
+  },
+  "statue_osm_node": 2276168916
+}
