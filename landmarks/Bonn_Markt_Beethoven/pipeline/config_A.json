@@ -1,0 +1,51 @@
+{
+ "stud_m": 0.8,
+ "mesh_dir": "data/mesh",
+ "cloud": "work/cloud.npz",
+ "lidar": "work/lidar_crop.npy",
+ "dgm": [
+  "data/dgm1/dgm1_32_365_5622_1_nw_2021.tif",
+  "data/dgm1/dgm1_32_366_5622_1_nw_2021.tif"
+ ],
+ "dgm_hstack": true,
+ "dgm_origin": [
+  365000.0,
+  5623000.0
+ ],
+ "osm_paths": "data/osm/area.json",
+ "lod2": [
+  "data/lod2/LoD2_32_365_5622_1_NW.gml",
+  "data/lod2/LoD2_32_366_5622_1_NW.gml"
+ ],
+ "part": "A",
+ "name": "Markt mit Altem Rathaus",
+ "frame": {
+  "x0": 366142.0,
+  "y0": 5622080.0,
+  "theta_deg": -29.8
+ },
+ "xa": -152.0,
+ "ya": -48.0,
+ "nx": 225,
+ "ny": 120,
+ "z0": 57.0,
+ "nz": 116,
+ "z_cut": 57.4,
+ "lod2_raster": "work/lod2_A.npz",
+ "features": {
+  "rathaus_id": 2005484,
+  "fountain_id": 566652810,
+  "flag_top": 92.9,
+  "flag_uv": [
+   -11.9,
+   -5.5
+  ],
+  "obelisk_uv": [
+   -77.7,
+   -2.3
+  ],
+  "obelisk_top": 71.6,
+  "z_street": 59.8,
+  "rathaus_eave": 73.6
+ }
+}

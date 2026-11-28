@@ -1,0 +1,116 @@
+{
+ "name": "Oberes Schloss Siegen",
+ "title": "OBERES SCHLOSS SIEGEN",
+ "slug": "oberes_schloss_siegen",
+ "frame": {
+  "x0": 431768.0,
+  "y0": 5636434.0,
+  "theta_deg": 14.0
+ },
+ "xa": -76.0,
+ "ya": -72.0,
+ "nx": 200,
+ "ny": 190,
+ "stud_m": 0.8,
+ "z0": 278.0,
+ "nz": 200,
+ "mesh_dir": "data/mesh",
+ "cloud": "work/cloud.npz",
+ "lidar": "work/lidar_crop.npy",
+ "dgm": [
+  "data/dgm1/dgm1_32_431_5636_1_nw_2021.tif"
+ ],
+ "dgm_origin": [
+  431000.0,
+  5637000.0
+ ],
+ "osm_castle": "data/osm/castle.json",
+ "osm_paths": "data/osm/area.json",
+ "castle_osm_id": 43223249,
+ "lod2": [
+  "data/lod2/LoD2_32_431_5636_1_NW.gml"
+ ],
+ "lod2_raster": "work/lod2.npz",
+ "z_cut": 283.0,
+ "castle": {
+  "stone_ids": [
+   43223249,
+   319031308,
+   319031309,
+   143484213
+  ],
+  "slate_ids": [
+   249176516
+  ],
+  "plaster_ids": [
+   249176499,
+   43223939
+  ],
+  "z_court": 308.0,
+  "tower": {
+   "x": 431748.62,
+   "y": 5636448.83,
+   "eave": 323.6,
+   "hood_r": [
+    0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0
+   ],
+   "hood_z": [
+    329.0,
+    329.0,
+    328.8,
+    328.3,
+    327.4,
+    326.3,
+    325.6,
+    324.9,
+    324.4,
+    323.9,
+    323.6
+   ],
+   "lantern_r": 1.4,
+   "lantern_base": 329.0,
+   "lantern_top": 332.0,
+   "cap_top": 334.0,
+   "tip": 338.2,
+   "half": 6.4,
+   "angle": 40.0
+  },
+  "storey": 3.6,
+  "court_ids": [
+   1584148509
+  ],
+  "roof_pitches": [
+   0.8,
+   1.2
+  ],
+  "axis": 4,
+  "tree_clear_m": 10.0,
+  "tree_clear_cones": [
+   [
+    226,
+    45,
+    45
+   ],
+   [
+    336,
+    30,
+    22
+   ],
+   [
+    76,
+    30,
+    20
+   ]
+  ]
+ }
+}

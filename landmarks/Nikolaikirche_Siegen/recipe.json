@@ -1,0 +1,235 @@
+{
+ "slug": "Nikolaikirche_Siegen",
+ "name": "Nikolaikirche mit Krönchen",
+ "place": "Siegen",
+ "region": "Siegerland",
+ "kind": "kirche",
+ "lat": 50.87483,
+ "lon": 8.02617,
+ "built": "2026-11-28",
+ "parts": 69245,
+ "scale": "1:50",
+ "size": "154 × 102 × 119 cm",
+ "stud_m": 0.4,
+ "grid": {
+  "frame": {
+   "x0": 431489.0,
+   "y0": 5636359.0,
+   "theta_deg": 13.85
+  },
+  "xa": -43.5,
+  "ya": -23.8,
+  "nx": 188,
+  "ny": 116,
+  "z0": 277.0,
+  "nz": 384
+ },
+ "data": {
+  "dgm1": [
+   "dgm1_32_431_5636_1_nw_2021.tif"
+  ],
+  "lod2": [
+   "LoD2_32_431_5636_1_NW.gml"
+  ],
+  "lidar": [],
+  "osm": {
+   "church.json": "489d9875074d27994a875359d733e09558cd57eac9a3b1d104132a0be1097710",
+   "paths.json": "c46cb2b70891b4025dcb2d170e63608c2f4509d6ed464127a4ae185ea338e190"
+  }
+ },
+ "stages": [
+  {
+   "name": "mesh",
+   "cmd": "$PY pipeline/fetch_mesh.py data/mesh 431400 5636270 431580 5636450"
+  },
+  {
+   "name": "mesh2",
+   "cmd": "$PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 431400 5636270 431580 5636450"
+  },
+  {
+   "name": "voxelize",
+   "cmd": "$PY pipeline/voxelize.py pipeline/config.json work/vox.npz"
+  },
+  {
+   "name": "step",
+   "cmd": "$PY pipeline/church_geom.py pipeline/config.json work/church.npz"
+  },
+  {
+   "name": "stylize",
+   "cmd": "$PY pipeline/stylize.py pipeline/config.json work/vox.npz work/model.npz"
+  },
+  {
+   "name": "bricks",
+   "cmd": "$PY pipeline/bricks.py work/model.npz output"
+  },
+  {
+   "name": "render",
+   "cmd": "$BLENDER -b --python pipeline/render_blender.py -- output hero,tower,portal,apse,north,overview,top 128 2400 1350"
+  },
+  {
+   "name": "render2",
+   "cmd": "BG=0.16,0.32,0.66 SKY=0.35 EXPOSURE=0.05 $BLENDER -b --python pipeline/render_blender.py -- output crown 128 2400 1350"
+  },
+  {
+   "name": "guide",
+   "cmd": "$PY pipeline/layer_guide.py output output/renders/render_hero.png"
+  },
+  {
+   "name": "site",
+   "cmd": "$PY pipeline/make_site.py output && rm -rf output/Nikolaikirche_Siegen && mv output/website output/Nikolaikirche_Siegen"
+  },
+  {
+   "name": "play",
+   "cmd": "$PY pipeline/add_buildup_play.py --apply ."
+  }
+ ],
+ "pipeline": {
+  "bricks.py": {
+   "sha256": "34988eef00c6f46a5becdaf75a743e4346fd403dbfb38fde46ba383da015ba42",
+   "from": "landmark"
+  },
+  "church_geom.py": {
+   "sha256": "92cce2dd71d9da0ac69fe47e660f90f07e1f1ecca7df4d42da1972d5eeefbd65",
+   "from": "landmark"
+  },
+  "config.json": {
+   "sha256": "5f615ecd9e1d80fecf63110da7f71dba5a196fb52baf9ccf7cb50aa1c4c9e9f7",
+   "from": "landmark"
+  },
+  "fetch_mesh.py": {
+   "sha256": "7066bb22ef50e33e71c0a6fc44aaafa735185abe548e84011ac0d6951e020866",
+   "from": "landmark"
+  },
+  "frame.py": {
+   "sha256": "80cd76afee239a621dc1d6ae0c706ce113fb669e0287aab7971370d53b8af484",
+   "from": "core"
+  },
+  "kroenchen.py": {
+   "sha256": "2f8d48736abdac6f0a5caaf6f9ba59bd2f676fde945c4b34da8eed6b95951939",
+   "from": "landmark"
+  },
+  "layer_guide.py": {
+   "sha256": "d11d3dc8c9ca2ce87ca7ac6943da5ba1457a1667167c1ca5bb210b3d57c9d57a",
+   "from": "landmark"
+  },
+  "ldraw_lib.py": {
+   "sha256": "63da19490d2bc7f66a8927d2bdf86be94eec509dfa8947798b92f6a3e65f4873",
+   "from": "core"
+  },
+  "lod2.py": {
+   "sha256": "fa09233ca47ef78e90bc67911809b96c2b7469502dc959b3b42257737c45cc9a",
+   "from": "core"
+  },
+  "lod2_raster.py": {
+   "sha256": "efe5c8ee1263bc83ad3fb52182282d07c9be777618584b6e8332a724f9744ad0",
+   "from": "landmark"
+  },
+  "make_site.py": {
+   "sha256": "fa91e63f9f0824b5827537983b3f43949f5bbacd3bc6d4213f13769f456d6022",
+   "from": "landmark"
+  },
+  "make_web.py": {
+   "sha256": "b955cae495c3d2b26db2b14a1ab588e0acd26fdcf04121b043a3fca81cef072a",
+   "from": "core"
+  },
+  "mesh_to_points.py": {
+   "sha256": "7884b3823688b67c50233d73cc0ed7361dcbc6bef3ad237568b3f732ad87e29c",
+   "from": "core"
+  },
+  "names_de.py": {
+   "sha256": "785d5a92d727e6d04af5138a50b167e62580f92fdb2b44ae946fdc3f1e66fb96",
+   "from": "landmark"
+  },
+  "overview.py": {
+   "sha256": "144c611a79840631994a51eb044bd2b22533e3859a02e26e14e52cc1c7ffa86d",
+   "from": "core"
+  },
+  "palette.py": {
+   "sha256": "20f356c672499a296782badeb21b2af3a56e53640fdb7f1b33bcfad5a0caa5c3",
+   "from": "landmark"
+  },
+  "peek_model.py": {
+   "sha256": "2a4950188abe8aec6de9d20c1cf75d5323e2346b960cefa9b8fb5f45fc9d9653",
+   "from": "core"
+  },
+  "preview.py": {
+   "sha256": "e9a41b84401b807422deb5bd9fd071f3217b44a79be19462b516246526aa31c1",
+   "from": "core"
+  },
+  "render_blender.py": {
+   "sha256": "f90601063522d35a31c8298a0737979d75a661344b526aeaf1ce46695f5fe5b7",
+   "from": "landmark"
+  },
+  "site_config.json": {
+   "sha256": "294ab317018fdc95753cff8c9d374973a57392cff85f0c7eda1a04cb664ebccd",
+   "from": "landmark"
+  },
+  "site_template.html": {
+   "sha256": "ce0089b7c980c83e9c37bd9b16ea951b6a5478f1db2a2a5c5458029be426cfed",
+   "from": "landmark"
+  },
+  "stylize.py": {
+   "sha256": "340396606e8d4ec0de6b583681cef412ea631fe149bbe5e92fb693fe3a87b7d9",
+   "from": "landmark"
+  },
+  "voxelize.py": {
+   "sha256": "544df6b6e5418fc5854c72f09b93d4f1bcaf1cd2e99c075aacdad7422d470f06",
+   "from": "landmark"
+  },
+  "web_template.html": {
+   "sha256": "402f92d6e0a2279285039add557fe53dd435fb93b3f78e4a3101e49a2fde772a",
+   "from": "core"
+  },
+  "add_buildup_play.py": {
+   "sha256": "86501411f2fe0d9acff6032c734d4d0a73cc25f36d1af3013d62e16da2ce4260",
+   "from": "landmark"
+  }
+ },
+ "reference": {
+  "model.npz": {
+   "code": "a27f3dc0da3225d0d4f8b84dc9ee0b4318be5f290ad98d845b227965bcb051b0:int16:[192, 128, 382]",
+   "foot": "ef81044625645784a64ebac8908117169c641c14cefdb47e07fc970b3b836d3f:bool:[188, 116]",
+   "kind": "4bfc7a8d1ced2f0574d7a96ad8bc8af7963734eb158228b7db9d86d946df9fc6:uint8:[192, 128, 382]",
+   "mat": "75e679e675a3251bb5bcbd4be54be61895e1fac2e91c35a23f8e9e88ccab54cc:uint8:[192, 128, 382]",
+   "origin": "be79b53f891ee9183f917bb2f2c0740a948871aa25907f036e21dfc07e3ad4cd:int64:[3]",
+   "plinth": "23d7f42b1cdc1f0d492ebd756ed0fe8003995dda554d99418d47a81813650207:int64:[]",
+   "seg": "8e122db6f226009a598c5ae5b1a8baace8018e7c488df4f99f6eccad2f54b085:int32:[188, 116]",
+   "z_cut": "3881dd5d6e05c5c0f972b96fda3c100c3dbcf35d864d4cf38c56ae582546151f:float64:[]"
+  },
+  "output/nikolaikirche_siegen.ldr": "0ef71a35f0448cb0e960d35bf58947f052ad869b75c6f02e85d81cd70e36d2ff",
+  "output/parts_list.csv": "e390b38b13def877666e5a4dbcde318c3c9acf77f30820e278c3fb0747c0e487"
+ },
+ "ldr": "nikolaikirche_siegen.ldr",
+ "renders": [
+  "apse",
+  "crown",
+  "hero",
+  "north",
+  "overview",
+  "portal",
+  "top",
+  "tower"
+ ],
+ "note": "",
+ "environment": {
+  "name": "cluster",
+  "requirements": "env/cluster.txt",
+  "python": "3.11.2",
+  "blender": "4.3.2",
+  "numpy": "1.26.4",
+  "scipy": "1.10.1"
+ },
+ "verify": [
+  "stylize",
+  "bricks"
+ ],
+ "verified": {
+  "date": "2026-11-28",
+  "stages": [
+   "stylize",
+   "bricks"
+  ],
+  "result": "byte-identical: every model array, the LDraw file and the parts list"
+ },
+ "web": "https://hexascan.de/Nikolaikirche_Siegen/"
+}

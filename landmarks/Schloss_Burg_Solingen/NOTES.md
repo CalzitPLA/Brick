@@ -4,7 +4,7 @@
 | Scale | 1 stud = 1 m, 1 plate = 0.4 m → **≈ 1:125**, true vertical proportions |
 | Footprint | 178 × 204 studs incl. plinth = 142 × 163 cm (166 m × 200 m of ground) |
 | Height | 183 plates ≈ 59 cm (block cut at 167 m a.s.l., keep roof 231 m) |
-| Parts | **118,397** (castle and houses, hill, trees, plinth – see the website for the split) |
+| Parts | **120,596** (castle and houses, hill, trees, plinth – see the website for the split; 118,397 before the buildability fix of 2026-11-28) |
 | Grid | rotated 13° to the axis of the Palas / chapel wing / keep (`pipeline/frame.py`, cfg `frame`) |
 | Centre | 51.13752 N, 7.15219 E (EPSG:25832 370728 / 5666741) |
 
@@ -38,13 +38,19 @@ Outputs in `output/`: `schloss_burg_solingen.ldr` (one step per plate layer), `p
   flowers, forest floor under trees; folded greywacke/slate strata on the cut faces; gold name plate SCHLOSS BURG on
   the west side.
 * **Trees**: individual crowns from the LiDAR canopy model (75 trees), trunks and branches, foliage colour from the mesh.
+* **Buildability** (`_tools/fix_connectivity.py`, 2026-11-28, log `work/fix_connectivity.log`, originals in
+  `work/connectivity_backup_20261128_101034/`): bricks.py only checks local contact, so 9,337 parts (7.9 %, largest
+  building island 119 parts) had no stud path to the base. The tool added hidden bridging plates and support columns
+  (inside the hill and buildings), trunks up into the crowns, and dropped 352 parts of foliage crumbs: 0 floating,
+  118,397 -> 120,596 parts. 25 added building parts are visible (1x1 supports in the facade colour under overhangs;
+  a higher `--visible-cost` finds no hidden alternative). Renders, layer guide and site were rebuilt afterwards.
 
 ## Artistic additions (listed on the website)
 Windows, quoins and lintels, the half-timber pattern and shutters, slate claddings, the keep's gallery, slits and flag,
 the simplified statue, turret cones, parking lines, cut-face strata, stylised trees. Cars and market stalls are left out.
 
 ## Limitations
-* **Part count 118k is above the ~90k guideline**: the castle complex with Vorburg, Burgfreiheit and the upper slopes
+* **Part count 121k is above the ~90k guideline**: the castle complex with Vorburg, Burgfreiheit and the upper slopes
   needs 166 × 200 m at 1 m/stud. The Wupper valley itself (≈ 100 m lower, > 200 m west) does not fit at this scale.
 * Which houses are half-timbered vs. slate-clad is estimated from facade brightness (the aerial photo cannot resolve
   timbers); some may be wrong. The timber pattern is a stylised Bergisch frame, not the real one.

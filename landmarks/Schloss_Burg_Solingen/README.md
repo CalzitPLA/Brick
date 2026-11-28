@@ -4,9 +4,9 @@
 
 | Parts | Scale | Size (W × D × H) | 1 stud | Region | Built |
 |---:|---|---|---|---|---|
-| **118,397** | 1:125 | 142 × 163 × 59 cm | 1.0 m | Bergisches Land | 2026-11-27 |
+| **120,596** | 1:125 | 142 × 163 × 59 cm | 1.0 m | Bergisches Land | 2026-11-28 |
 
-**Reproducible:** rebuilding from the recorded inputs gives the same model, byte for byte - byte-identical: every model array, the LDraw file and the parts list (verified 2026-11-28, laptop environment: Python 3.13.5, NumPy 2.5.5, SciPy 1.18.1; pins in [`env/laptop.txt`](../../env/laptop.txt)).
+**Reproducible:** rebuilding from the recorded inputs gives the same model, byte for byte - byte-identical: every model array, the LDraw file and the parts list (verified 2026-11-28, stages stylize, bricks, connect; laptop environment: Python 3.13.5, NumPy 2.5.5, SciPy 1.18.1; pins in [`env/laptop.txt`](../../env/laptop.txt)).
 
 ## Rebuild
 
@@ -14,8 +14,6 @@
 python -m brick show Schloss_Burg_Solingen
 python -m brick build Schloss_Burg_Solingen ~/brick/Schloss_Burg_Solingen        # tiles, mesh, LiDAR crop, model, renders, guide, web page
 ```
-
-> The original layer guide used a cropped hero render (work/hero_cover.jpg) as its cover.
 
 ## Renders
 
@@ -39,19 +37,21 @@ Geobasis NRW data: Datenlizenz Deutschland – Zero – 2.0.
 
 ## Pipeline
 
-23 files. Shared with [`brick/core`](../../brick/core): `bricks.py`, `fetch_mesh.py`, `frame.py`, `ldraw_lib.py`, `lod2.py`, `make_web.py`, `mesh_to_points.py`, `overview.py`, `peek_model.py`, `preview.py`, `web_template.html`.
-Its own, in [`pipeline/`](pipeline): `config.json`, `layer_guide.py`, `lidar_crop.py`, `lod2_raster.py`, `make_site.py`, `names_de.py`, `palette.py`, `render_blender.py`, `site_config.json`, `site_template.html`, `stylize.py`, `voxelize.py`.
+24 files. Shared with [`brick/core`](../../brick/core): `bricks.py`, `fetch_mesh.py`, `frame.py`, `ldraw_lib.py`, `lod2.py`, `make_web.py`, `mesh_to_points.py`, `overview.py`, `peek_model.py`, `preview.py`, `web_template.html`.
+Its own, in [`pipeline/`](pipeline): `config.json`, `layer_guide.py`, `lidar_crop.py`, `lod2_raster.py`, `make_site.py`, `names_de.py`, `palette.py`, `render_blender.py`, `site_config.json`, `site_template.html`, `stylize.py`, `voxelize.py`, `fix_connectivity.py`.
 
 | Stage | Command |
 |---|---|
-| mesh | `$PY pipeline/fetch_mesh.py data/mesh 370560 5666610 370850 5666890 && $PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 370560 5666610 370850 5666890 40` |
+| mesh | `$PY pipeline/fetch_mesh.py data/mesh 370560 5666610 370850 5666890` |
+| mesh2 | `$PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 370560 5666610 370850 5666890 40` |
 | lidar_crop | `$PY pipeline/lidar_crop.py work/lidar_crop.npy 370540 5666600 370860 5666900 data/lidar/3dm_32_370_5666_1_nw.laz` |
 | voxelize | `$PY pipeline/voxelize.py pipeline/config.json work/vox.npz` |
 | lod2 | `$PY pipeline/lod2_raster.py pipeline/config.json work/lod2.npz` |
 | stylize | `$PY pipeline/stylize.py pipeline/config.json work/vox.npz work/model.npz` |
 | bricks | `$PY pipeline/bricks.py work/model.npz output` |
+| connect | `$PY pipeline/fix_connectivity.py .` |
 | render | `$BLENDER -b --python pipeline/render_blender.py -- output hero,overview,top,palas,keep,gate,village 192 2400 1350` |
-| guide | `$PY pipeline/layer_guide.py output output/renders/render_hero.png` |
+| guide | `$PY pipeline/layer_guide.py output work/hero_cover.jpg` |
 | site | `$PY pipeline/make_site.py output` |
 
 ## How it is modelled
@@ -62,7 +62,7 @@ Its own, in [`pipeline/`](pipeline): `config.json`, `layer_guide.py`, `lidar_cro
 | Scale | 1 stud = 1 m, 1 plate = 0.4 m → **≈ 1:125**, true vertical proportions |
 | Footprint | 178 × 204 studs incl. plinth = 142 × 163 cm (166 m × 200 m of ground) |
 | Height | 183 plates ≈ 59 cm (block cut at 167 m a.s.l., keep roof 231 m) |
-| Parts | **118,397** (castle and houses, hill, trees, plinth – see the website for the split) |
+| Parts | **120,596** (castle and houses, hill, trees, plinth – see the website for the split; 118,397 before the buildability fix of 2026-11-28) |
 | Grid | rotated 13° to the axis of the Palas / chapel wing / keep (`pipeline/frame.py`, cfg `frame`) |
 | Centre | 51.13752 N, 7.15219 E (EPSG:25832 370728 / 5666741) |
 
@@ -96,13 +96,19 @@ Outputs in `output/`: `schloss_burg_solingen.ldr` (one step per plate layer), `p
   flowers, forest floor under trees; folded greywacke/slate strata on the cut faces; gold name plate SCHLOSS BURG on
   the west side.
 * **Trees**: individual crowns from the LiDAR canopy model (75 trees), trunks and branches, foliage colour from the mesh.
+* **Buildability** (`_tools/fix_connectivity.py`, 2026-11-28, log `work/fix_connectivity.log`, originals in
+  `work/connectivity_backup_20261128_101034/`): bricks.py only checks local contact, so 9,337 parts (7.9 %, largest
+  building island 119 parts) had no stud path to the base. The tool added hidden bridging plates and support columns
+  (inside the hill and buildings), trunks up into the crowns, and dropped 352 parts of foliage crumbs: 0 floating,
+  118,397 -> 120,596 parts. 25 added building parts are visible (1x1 supports in the facade colour under overhangs;
+  a higher `--visible-cost` finds no hidden alternative). Renders, layer guide and site were rebuilt afterwards.
 
 ### Artistic additions (listed on the website)
 Windows, quoins and lintels, the half-timber pattern and shutters, slate claddings, the keep's gallery, slits and flag,
 the simplified statue, turret cones, parking lines, cut-face strata, stylised trees. Cars and market stalls are left out.
 
 ### Limitations
-* **Part count 118k is above the ~90k guideline**: the castle complex with Vorburg, Burgfreiheit and the upper slopes
+* **Part count 121k is above the ~90k guideline**: the castle complex with Vorburg, Burgfreiheit and the upper slopes
   needs 166 × 200 m at 1 m/stud. The Wupper valley itself (≈ 100 m lower, > 200 m west) does not fit at this scale.
 * Which houses are half-timbered vs. slate-clad is estimated from facade brightness (the aerial photo cannot resolve
   timbers); some may be wrong. The timber pattern is a stylised Bergisch frame, not the real one.

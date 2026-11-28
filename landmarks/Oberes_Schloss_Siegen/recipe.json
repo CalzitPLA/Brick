@@ -1,0 +1,250 @@
+{
+ "slug": "Oberes_Schloss_Siegen",
+ "name": "Oberes Schloss",
+ "place": "Siegen",
+ "region": "Siegerland",
+ "kind": "schloss",
+ "lat": 50.87559,
+ "lon": 8.03025,
+ "built": "2026-11-28",
+ "parts": 95258,
+ "scale": "1:100",
+ "size": "163 × 162 × 58 cm",
+ "stud_m": 0.8,
+ "grid": {
+  "frame": {
+   "x0": 431768.0,
+   "y0": 5636434.0,
+   "theta_deg": 14.0
+  },
+  "xa": -76.0,
+  "ya": -72.0,
+  "nx": 200,
+  "ny": 190,
+  "z0": 278.0,
+  "nz": 200
+ },
+ "data": {
+  "dgm1": [
+   "dgm1_32_431_5636_1_nw_2021.tif"
+  ],
+  "lod2": [
+   "LoD2_32_431_5636_1_NW.gml"
+  ],
+  "lidar": [
+   "3dm_32_431_5636_1_nw.laz"
+  ],
+  "osm": {
+   "area.json": "dc246b7685cb5a67c8d17eacbb2bb54c384372fa61170c2592bb9800d79dc9ad",
+   "castle.json": "faf346eb0e584b274b7c385e09bd4fa8b00ec614c070e559c1852922b3db31d3"
+  }
+ },
+ "stages": [
+  {
+   "name": "lidar_crop",
+   "cmd": "$PY pipeline/crop_lidar.py data/lidar/3dm_32_431_5636_1_nw.laz work/lidar_crop.npy 431560 5636220 431940 5636580"
+  },
+  {
+   "name": "mesh",
+   "cmd": "$PY pipeline/fetch_mesh.py data/mesh 431560 5636220 431940 5636580"
+  },
+  {
+   "name": "mesh2",
+   "cmd": "$PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 431560 5636220 431940 5636580 40"
+  },
+  {
+   "name": "voxelize",
+   "cmd": "$PY pipeline/voxelize.py pipeline/config.json work/vox.npz"
+  },
+  {
+   "name": "lod2",
+   "cmd": "$PY pipeline/lod2_raster.py pipeline/config.json work/lod2.npz"
+  },
+  {
+   "name": "stylize",
+   "cmd": "$PY pipeline/stylize.py pipeline/config.json work/vox.npz work/model.npz"
+  },
+  {
+   "name": "bricks",
+   "cmd": "$PY pipeline/bricks.py work/model.npz output"
+  },
+  {
+   "name": "connect",
+   "cmd": "$PY pipeline/fix_connectivity.py ."
+  },
+  {
+   "name": "render",
+   "cmd": "EXPOSURE=-0.15 $BLENDER -b --python pipeline/render_blender.py -- output hero,schloss,turm,overview,top,ost,nord,west 128 2400 1350"
+  },
+  {
+   "name": "guide",
+   "cmd": "$PY pipeline/layer_guide.py output output/renders/render_hero.png"
+  },
+  {
+   "name": "site",
+   "cmd": "$PY pipeline/make_site.py output && rm -rf output/Oberes_Schloss_Siegen && mv output/website output/Oberes_Schloss_Siegen"
+  },
+  {
+   "name": "play",
+   "cmd": "$PY pipeline/add_buildup_play.py --apply ."
+  }
+ ],
+ "pipeline": {
+  "bricks.py": {
+   "sha256": "5b2432104bbc7a96084f0a33c3d68a010c782698f25d1829daee236feb662fc6",
+   "from": "landmark"
+  },
+  "config.json": {
+   "sha256": "92df9849e0d30c8cbe8efcb16e10f715b19fea306f360adb4ced3ba1c89f98e1",
+   "from": "landmark"
+  },
+  "crop_lidar.py": {
+   "sha256": "db878cc9b08ee0ffbdda15ea20466982b648928892283722a98ff45a6ed21a84",
+   "from": "core"
+  },
+  "fetch_mesh.py": {
+   "sha256": "857e05e32456d1ae627af4a62376835d873c43dd6a47116fe18021497870b095",
+   "from": "core"
+  },
+  "frame.py": {
+   "sha256": "80cd76afee239a621dc1d6ae0c706ce113fb669e0287aab7971370d53b8af484",
+   "from": "core"
+  },
+  "layer_guide.py": {
+   "sha256": "e180875fa9da7b758448091ba04074e9c35f2eb371045a4cff6ffcf652f15c03",
+   "from": "core"
+  },
+  "ldraw_lib.py": {
+   "sha256": "63da19490d2bc7f66a8927d2bdf86be94eec509dfa8947798b92f6a3e65f4873",
+   "from": "core"
+  },
+  "lod2.py": {
+   "sha256": "fa09233ca47ef78e90bc67911809b96c2b7469502dc959b3b42257737c45cc9a",
+   "from": "core"
+  },
+  "lod2_raster.py": {
+   "sha256": "d645dacac00190642222c8b79090d104f1fe1cc7ebcaca7f5bc5549ce66cc401",
+   "from": "core"
+  },
+  "make_site.py": {
+   "sha256": "7a667bbe81b6c89dfcaba82b89304f3c67a15b2205bb3fe9b0308424fcdfd674",
+   "from": "landmark"
+  },
+  "make_web.py": {
+   "sha256": "b955cae495c3d2b26db2b14a1ab588e0acd26fdcf04121b043a3fca81cef072a",
+   "from": "core"
+  },
+  "mesh_to_points.py": {
+   "sha256": "7884b3823688b67c50233d73cc0ed7361dcbc6bef3ad237568b3f732ad87e29c",
+   "from": "core"
+  },
+  "names_de.py": {
+   "sha256": "664932718d69f3f1e9b309461e7d03e8e3b0eaa422278d936daba93c08105b93",
+   "from": "core"
+  },
+  "overview.py": {
+   "sha256": "144c611a79840631994a51eb044bd2b22533e3859a02e26e14e52cc1c7ffa86d",
+   "from": "core"
+  },
+  "palette.py": {
+   "sha256": "d8dcc5257d8c5ede1357540620fccc33701496c891f25250f46060706a7bfab7",
+   "from": "core"
+  },
+  "peek_crop.py": {
+   "sha256": "67ab0f12ccc927c7a81a0979f45a08b25bf5d035aacd38815f157241eb84e7fd",
+   "from": "core"
+  },
+  "peek_model.py": {
+   "sha256": "2a4950188abe8aec6de9d20c1cf75d5323e2346b960cefa9b8fb5f45fc9d9653",
+   "from": "core"
+  },
+  "preview.py": {
+   "sha256": "e9a41b84401b807422deb5bd9fd071f3217b44a79be19462b516246526aa31c1",
+   "from": "core"
+  },
+  "render_blender.py": {
+   "sha256": "2f1b8b6b0e8aa67b4a3e007c8a5dbe4af4d00a8146cfaeae61794000cc8f70a4",
+   "from": "landmark"
+  },
+  "site_config.json": {
+   "sha256": "fbd213c5a93fcbf6224e50dd87698437a2a61ec6ec3f41bcdf152d087a06f085",
+   "from": "landmark"
+  },
+  "site_template.html": {
+   "sha256": "efe2da44e872bd835d053f616abc6954dac134ed932a3ea066543723444b9b22",
+   "from": "landmark"
+  },
+  "stylize.py": {
+   "sha256": "0a3c92430c86ab18e1ecc706ddc736f72676e29c1b15b987e5624b02a0dea3e6",
+   "from": "landmark"
+  },
+  "voxelize.py": {
+   "sha256": "eb62bed6d6dbfbfe8f9cb66cac7848dda844425bbf8262fc75bb833d95f8586a",
+   "from": "core"
+  },
+  "web_template.html": {
+   "sha256": "402f92d6e0a2279285039add557fe53dd435fb93b3f78e4a3101e49a2fde772a",
+   "from": "core"
+  },
+  "fix_connectivity.py": {
+   "sha256": "2c941b5a7884c1d3c1a4db7d2928a7fe70f7cf87410bfac2468b25824bc9231e",
+   "from": "landmark"
+  },
+  "add_buildup_play.py": {
+   "sha256": "86501411f2fe0d9acff6032c734d4d0a73cc25f36d1af3013d62e16da2ce4260",
+   "from": "landmark"
+  }
+ },
+ "reference": {
+  "model.npz": {
+   "bm": "a64e23104b9562b64f617c6b9206367757633ccc69a2eaab035c5eefff051652:bool:[200, 190]",
+   "code": "8dc9e720408be7eb4eeba889cb2215d9523d45d0776196776917691135a09ec7:int16:[204, 202, 191]",
+   "foot": "ad572158b4767d92a34f6cfeec374f9f115f607c49c5cb6a1a120a0ea80e375b:bool:[200, 190]",
+   "house": "5e9688f9c5acbfc877cd876aa8db8677c26989e6659bc3815e61cb108dee3139:bool:[200, 190]",
+   "kind": "5ccb6f2c340956b87ab8fa62ac24ecf2c371e30d00a20f89fb14c8164142b10d:uint8:[204, 202, 191]",
+   "mat": "79c986c735ba81af7f4933fcd912421d24df576fa8386e8b7c6b6d5fbeeb35f2:uint8:[204, 202, 191]",
+   "origin": "54524ab8ccdc4c5514117a239af218b87d2e7529ee0d57be4fe4d05ecbe8a8ef:int64:[3]",
+   "plinth": "23d7f42b1cdc1f0d492ebd756ed0fe8003995dda554d99418d47a81813650207:int64:[]",
+   "seg": "358e380c41b1367390459e5c35c73ed18f7a0da8be91c65d27a165f82b540784:int32:[200, 190]",
+   "tlab": "d9e94b2dcdc8d509bb0405d100e40b1c987ae392194dffeeee56185000222724:int32:[200, 190]",
+   "z_cut": "6ee42673cd9361e9a0c1719fe531e4d3e67b8f2ad1e55f4e37bd904051770a8b:float64:[]"
+  },
+  "output/oberes_schloss_siegen.ldr": "2538800b0fa90752bc50774bbbdf37e62fc28d7d1bc2db634091937fddbb96c5",
+  "output/parts_list.csv": "ffec8706f076d1b8dbc29220ec9f7ae05baeb4344d31b12189d18abff77c47c7"
+ },
+ "ldr": "oberes_schloss_siegen.ldr",
+ "renders": [
+  "hero",
+  "nord",
+  "ost",
+  "overview",
+  "schloss",
+  "top",
+  "turm",
+  "west"
+ ],
+ "note": "",
+ "environment": {
+  "name": "cluster",
+  "requirements": "env/cluster.txt",
+  "python": "3.11.2",
+  "blender": "4.3.2",
+  "numpy": "1.26.4",
+  "scipy": "1.10.1"
+ },
+ "verify": [
+  "stylize",
+  "bricks",
+  "connect"
+ ],
+ "verified": {
+  "date": "2026-11-28",
+  "stages": [
+   "stylize",
+   "bricks",
+   "connect"
+  ],
+  "result": "byte-identical: every model array, the LDraw file and the parts list"
+ },
+ "web": "https://hexascan.de/Oberes_Schloss_Siegen/"
+}

@@ -6,8 +6,8 @@
  "kind": "burg",
  "lat": 51.13752,
  "lon": 7.15219,
- "built": "2026-11-27",
- "parts": 118397,
+ "built": "2026-11-28",
+ "parts": 120596,
  "scale": "1:125",
  "size": "142 × 163 × 59 cm",
  "stud_m": 1.0,
@@ -43,7 +43,11 @@
  "stages": [
   {
    "name": "mesh",
-   "cmd": "$PY pipeline/fetch_mesh.py data/mesh 370560 5666610 370850 5666890 && $PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 370560 5666610 370850 5666890 40"
+   "cmd": "$PY pipeline/fetch_mesh.py data/mesh 370560 5666610 370850 5666890"
+  },
+  {
+   "name": "mesh2",
+   "cmd": "$PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 370560 5666610 370850 5666890 40"
   },
   {
    "name": "lidar_crop",
@@ -66,12 +70,16 @@
    "cmd": "$PY pipeline/bricks.py work/model.npz output"
   },
   {
+   "name": "connect",
+   "cmd": "$PY pipeline/fix_connectivity.py ."
+  },
+  {
    "name": "render",
    "cmd": "$BLENDER -b --python pipeline/render_blender.py -- output hero,overview,top,palas,keep,gate,village 192 2400 1350"
   },
   {
    "name": "guide",
-   "cmd": "$PY pipeline/layer_guide.py output output/renders/render_hero.png"
+   "cmd": "$PY pipeline/layer_guide.py output work/hero_cover.jpg"
   },
   {
    "name": "site",
@@ -156,7 +164,7 @@
    "from": "landmark"
   },
   "site_template.html": {
-   "sha256": "106a0037ab1afaf07244bbca254b74b876f6aa49a377c2e5246da7ac314b4c0d",
+   "sha256": "cded6543c2f550b395f99f3601c0206084716f9ecad7d1c4adfea475c9812500",
    "from": "landmark"
   },
   "stylize.py": {
@@ -170,6 +178,10 @@
   "web_template.html": {
    "sha256": "402f92d6e0a2279285039add557fe53dd435fb93b3f78e4a3101e49a2fde772a",
    "from": "core"
+  },
+  "fix_connectivity.py": {
+   "sha256": "2c941b5a7884c1d3c1a4db7d2928a7fe70f7cf87410bfac2468b25824bc9231e",
+   "from": "landmark"
   }
  },
  "reference": {
@@ -183,8 +195,8 @@
    "seg": "66e872d89a15940eac74615faf257a28e1336df02343121aa90c79d5ead226e3:int32:[166, 200]",
    "z_cut": "11366e5baddf198d16ffc1f00280c50562d059613e48c1890f6e58fa9b56706b:float64:[]"
   },
-  "output/schloss_burg_solingen.ldr": "f87dd29b36bbca7361e0aa5e2fdab8226af11626eaa30efeaaddcd9a56758a94",
-  "output/parts_list.csv": "5b2cb1fd577fc9766778726c0019398ab93720bfff1abef48768db4884aba007"
+  "output/schloss_burg_solingen.ldr": "806e880504394091976500c7190f0c57bed6a036b5f6e6a3d6d9a0b347e76b2b",
+  "output/parts_list.csv": "19336f0cee6bf84ce4dda249f3de75cc39ffbb1221db2bcd406339d01cf144b9"
  },
  "ldr": "schloss_burg_solingen.ldr",
  "renders": [
@@ -196,7 +208,7 @@
   "top",
   "village"
  ],
- "note": "The original layer guide used a cropped hero render (work/hero_cover.jpg) as its cover.",
+ "note": "",
  "environment": {
   "name": "laptop",
   "requirements": "env/laptop.txt",
@@ -205,11 +217,17 @@
   "numpy": "2.5.5",
   "scipy": "1.18.1"
  },
+ "verify": [
+  "stylize",
+  "bricks",
+  "connect"
+ ],
  "verified": {
   "date": "2026-11-28",
   "stages": [
    "stylize",
-   "bricks"
+   "bricks",
+   "connect"
   ],
   "result": "byte-identical: every model array, the LDraw file and the parts list"
  },

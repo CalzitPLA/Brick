@@ -28,14 +28,16 @@ P = os.path.expanduser("~/.claude/projects/")
 DEFAULT_SRC = [P + "-home-nemo-Documents-Me-Burg-Altena", P + "-home-nemo-Documents-Me-Wiesenkirche-Soest",
                P + "-home-nemo-Documents-Ing-B-NjH-Projekte-Acquise"]
 # Sessions about other things than models and CAD (business planning) are left out entirely.
-EXCLUDE_SESSIONS = {"58f557ac-5f9c-4b8b-82c8-579bd7316d49",   # business plan
-                    "3e516d8b-aff7-48f0-a42a-ba349f7ea7c0"}   # press presentation
+EXCLUDE_SESSIONS = {"58f557ac-5f9c-4b8b-82c8-579bd7316d49",   # not about modelling
+                    "3e516d8b-aff7-48f0-a42a-ba349f7ea7c0",   # not about modelling
+                    "241c9cc1-e6fe-4789-b2fe-fc5943dcf350"}   # not about modelling
 # Prompts and agents about distribution (emails, contacts, press, the website as a sales page) are left out.
 OFF_TOPIC = re.compile(r"e-?mails?\b|\bmails?\b|\bcc\b|recipient|sehr geehrte|newspaper|zeitung|anzeiger|"
                        r"nachrichten|startpunkt|bu(?:si|is)ness|konzept|concept|svenja|pitch|marketing|series page|"
                        r"overview site|website|upload|\bftp\b|results from acquise|contacts?\b|kontakte|"
                        r"evolution|\bpress\b|presse|\bcity\b|stadt|community|communitys|credit|\burls?\b|"
-                       r"link to|hexascan|https?://|journalist", re.I)
+                       r"link to|hexascan|https?://|journalist|touris|\bmarket\b|kosten|\bcosts?\b|preis|price|"
+                       r"beulerweg|adress|address|location|strato|advent|vision page", re.I)
 REDACT = [(re.compile(r"\s*and write emails with evolution", re.I), " […]"),
           (re.compile(r",\s*mail are already sent", re.I), " […]")]
 # Private words (addresses, names) are redacted from a local list that is never published: one regex per line.

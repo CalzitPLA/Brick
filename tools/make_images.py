@@ -12,15 +12,22 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "images")
 HOME = os.path.expanduser("~")
-SRC = {
-    "Burg_Altena": "Documents/Me/Burg_Altena",
-    "Wiesenkirche_Soest": "Documents/Me/Wiesenkirche_Soest",
-    "Burg_Schnellenberg_Attendorn": "Documents/Ing.B.NjH/Projekte/Acquise/Burg_Schnellenberg_Attendorn",
-    "Sparrenburg_Bielefeld": "Documents/Ing.B.NjH/Projekte/Acquise/Sparrenburg_Bielefeld",
-    "Schloss_Burg_Solingen": "Documents/Ing.B.NjH/Projekte/Acquise/Schloss_Burg_Solingen",
-    "ENC_Uni_Siegen": "Documents/Me/Uni_Siegen/ENC_Uni_Siegen",
-    "Unteres_Schloss_Siegen": "Documents/Me/Uni_Siegen/Unteres_Schloss_Siegen",
-}
+ROOTS = ["Documents/Ing.B.NjH/Projekte/Acquise", "Documents/Me/Uni_Siegen", "Documents/Me"]
+SRC_DIR = {"Wiesenkirche_Soest": "Documents/Me/Wiesenkirche_Soest"}
+
+
+def src_of(slug):
+    """The project folder of a landmark (output/renders is read from it)."""
+    if slug in SRC_DIR:
+        return SRC_DIR[slug]
+    for r in ROOTS:
+        if os.path.isdir(os.path.join(HOME, r, slug, "output", "renders")):
+            return f"{r}/{slug}"
+    raise FileNotFoundError(slug)
+
+
+SRC = {s: src_of(s) for s in sorted(os.listdir(os.path.join(ROOT, "landmarks")))
+       if os.path.exists(os.path.join(ROOT, "landmarks", s, "recipe.json"))}
 STATION = os.path.join(HOME, "Documents/Ing.B.NjH/Projekte/Acquise/Baustation")
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -54,19 +61,20 @@ def renders():
 
 
 def collage():
-    """Seven hero renders: one wide on top, then two rows of three."""
-    order = ["Unteres_Schloss_Siegen", "Sparrenburg_Bielefeld", "Schloss_Burg_Solingen", "Wiesenkirche_Soest",
-             "Burg_Altena", "Burg_Schnellenberg_Attendorn", "ENC_Uni_Siegen"]
-    W, gap = 1800, 8
-    top_h = 760
-    cw = (W - 2 * gap) // 3
+    """One wide hero on top, then two rows of four."""
+    order = ["Unteres_Schloss_Siegen", "Bonn_Markt_Beethoven", "Drachenfels_Koenigswinter", "Sparrenburg_Bielefeld",
+             "Hermannsdenkmal_Detmold", "Wiesenkirche_Soest", "Koeln_Hohenzollernbruecke", "Schanze_Winterberg",
+             "Schloss_Burg_Solingen"]
+    order = [o for o in order if o in SRC][:9]
+    W, gap, top_h = 1800, 8, 700
+    cw = (W - 3 * gap) // 4
     ch = round(cw * 9 / 16)
     H = top_h + 2 * (ch + gap)
     c = Image.new("RGB", (W, H), (255, 255, 255))
     hero = lambda s: Image.open(os.path.join(HOME, SRC[s], "output", "renders", "render_hero.png"))
     c.paste(cover(hero(order[0]), W, top_h), (0, 0))
     for i, s in enumerate(order[1:]):
-        r, k = divmod(i, 3)
+        r, k = divmod(i, 4)
         c.paste(cover(hero(s), cw, ch), (k * (cw + gap), top_h + gap + r * (ch + gap)))
     save(c, os.path.join(OUT, "collage.jpg"), q=82)
 

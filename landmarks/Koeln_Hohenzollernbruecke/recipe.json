@@ -1,0 +1,244 @@
+{
+ "slug": "Koeln_Hohenzollernbruecke",
+ "name": "Hohenzollernbrücke",
+ "place": "Köln",
+ "region": "Rheinland",
+ "kind": "bruecke",
+ "lat": 50.94143,
+ "lon": 6.96568,
+ "built": "2026-11-28",
+ "parts": 23216,
+ "scale": "1:250",
+ "size": "205 × 102 × 21 cm",
+ "stud_m": 2.0,
+ "grid": {
+  "frame": {
+   "x0": 357079.001,
+   "y0": 5645282.07,
+   "theta_deg": -2.0
+  },
+  "xa": -252.0,
+  "ya": -117.0,
+  "nx": 252,
+  "ny": 116,
+  "z0": 36.0,
+  "nz": 72
+ },
+ "data": {
+  "dgm1": [
+   "dgm1_32_356_5645_1_nw_2022.tif",
+   "dgm1_32_357_5645_1_nw_2022.tif"
+  ],
+  "lod2": [],
+  "lidar": [
+   "3dm_32_356_5645_1_nw.laz",
+   "3dm_32_357_5645_1_nw.laz"
+  ],
+  "osm": {
+   "area.json": "ae83fb26e3e81c935b8dbae2471f3bb5bbd408a2094ec90c8f154de11ddf2869"
+  }
+ },
+ "stages": [
+  {
+   "name": "lidar_crop",
+   "cmd": "$PY pipeline/crop_lidar.py data/lidar/3dm_32_356_5645_1_nw.laz,data/lidar/3dm_32_357_5645_1_nw.laz data/lidar_crop.npy 356790 5645120 357375 5645445"
+  },
+  {
+   "name": "mesh",
+   "cmd": "$PY pipeline/fetch_mesh.py data/mesh 356805 5645140 357360 5645425"
+  },
+  {
+   "name": "mesh2",
+   "cmd": "$PY pipeline/mesh_to_points.py data/mesh data/cloud.npz 356815 5645148 357350 5645418 16"
+  },
+  {
+   "name": "voxelize",
+   "cmd": "$PY pipeline/voxelize.py pipeline/config.json work/vox.npz"
+  },
+  {
+   "name": "stylize",
+   "cmd": "$PY pipeline/stylize.py pipeline/config.json work/vox.npz work/model.npz"
+  },
+  {
+   "name": "bricks",
+   "cmd": "$PY pipeline/bricks.py work/model.npz output"
+  },
+  {
+   "name": "connect",
+   "cmd": "$PY pipeline/fix_connectivity.py ."
+  },
+  {
+   "name": "render",
+   "cmd": "$BLENDER -b --python pipeline/render_blender.py -- output hero,overview,top,schloesser,reiter,bogen,deutz 128 2400 1350"
+  },
+  {
+   "name": "guide",
+   "cmd": "$PY pipeline/layer_guide.py output output/renders/render_hero.png"
+  },
+  {
+   "name": "site",
+   "cmd": "$PY pipeline/make_site.py output && mv output/website output/Koeln_Hohenzollernbruecke"
+  },
+  {
+   "name": "play",
+   "cmd": "$PY pipeline/add_buildup_play.py --apply ."
+  }
+ ],
+ "pipeline": {
+  "bricks.py": {
+   "sha256": "ddca73e201611a810ddb6fdff7a1356ee14366e722664996f5bdfc0bacbcc327",
+   "from": "landmark"
+  },
+  "config.json": {
+   "sha256": "497b542a00fc863ca26d2e7de993251d87919b4dc20dcff04016c8374bd19c5b",
+   "from": "landmark"
+  },
+  "crop_lidar.py": {
+   "sha256": "db878cc9b08ee0ffbdda15ea20466982b648928892283722a98ff45a6ed21a84",
+   "from": "core"
+  },
+  "fetch_mesh.py": {
+   "sha256": "a4c72d141122bfe0e3b87787e9346ee2021071c6820cb693734a6c98913a093d",
+   "from": "landmark"
+  },
+  "frame.py": {
+   "sha256": "80cd76afee239a621dc1d6ae0c706ce113fb669e0287aab7971370d53b8af484",
+   "from": "core"
+  },
+  "layer_guide.py": {
+   "sha256": "bda3c567b7bdbd10c518918f3165fe9eb317c30a9aad9d50a36a6d856ea0e511",
+   "from": "landmark"
+  },
+  "ldraw_lib.py": {
+   "sha256": "63da19490d2bc7f66a8927d2bdf86be94eec509dfa8947798b92f6a3e65f4873",
+   "from": "core"
+  },
+  "lod2.py": {
+   "sha256": "fa09233ca47ef78e90bc67911809b96c2b7469502dc959b3b42257737c45cc9a",
+   "from": "core"
+  },
+  "lod2_raster.py": {
+   "sha256": "d645dacac00190642222c8b79090d104f1fe1cc7ebcaca7f5bc5549ce66cc401",
+   "from": "core"
+  },
+  "make_site.py": {
+   "sha256": "f602b53012724902a6a0736bdc87a8b33c8d46fa0900c60e27ec8f327a848124",
+   "from": "landmark"
+  },
+  "make_web.py": {
+   "sha256": "b955cae495c3d2b26db2b14a1ab588e0acd26fdcf04121b043a3fca81cef072a",
+   "from": "core"
+  },
+  "mesh_to_points.py": {
+   "sha256": "7884b3823688b67c50233d73cc0ed7361dcbc6bef3ad237568b3f732ad87e29c",
+   "from": "core"
+  },
+  "names_de.py": {
+   "sha256": "6620bf2980f8d01701b308ede9a6087ecdcd551ce9ad8769e980ef718e5b5e9c",
+   "from": "landmark"
+  },
+  "overview.py": {
+   "sha256": "144c611a79840631994a51eb044bd2b22533e3859a02e26e14e52cc1c7ffa86d",
+   "from": "core"
+  },
+  "palette.py": {
+   "sha256": "7d44e9b412e4ed41ba78cd503e15fc3b215f3ca7732a34d7b1dbefef629a14cc",
+   "from": "landmark"
+  },
+  "peek_crop.py": {
+   "sha256": "67ab0f12ccc927c7a81a0979f45a08b25bf5d035aacd38815f157241eb84e7fd",
+   "from": "core"
+  },
+  "peek_model.py": {
+   "sha256": "388fc54e170b415626df0d0ec56c9826aa2407c4737f35009b89c3e542ab5321",
+   "from": "landmark"
+  },
+  "preview.py": {
+   "sha256": "e9a41b84401b807422deb5bd9fd071f3217b44a79be19462b516246526aa31c1",
+   "from": "core"
+  },
+  "render_blender.py": {
+   "sha256": "7da608e6e6babe0c9628f5288f3ed16b8b6e0d82f1dc7a146effbf1098d7c346",
+   "from": "landmark"
+  },
+  "site_config.json": {
+   "sha256": "d3b194df5d2e611ce8606166a2b2afa254f783fe1b4f59b2518749d59671d9ad",
+   "from": "landmark"
+  },
+  "site_template.html": {
+   "sha256": "35b1135d4ba2cc5b1999ad627852d238ff0b7fb004e838df9e3dcc94d715b49b",
+   "from": "landmark"
+  },
+  "stylize.py": {
+   "sha256": "6fe7613b7d0a6331ddc2b77f62df96e9e698a9eb9cd7ec4f114cbd0c9cbb5337",
+   "from": "landmark"
+  },
+  "voxelize.py": {
+   "sha256": "eb62bed6d6dbfbfe8f9cb66cac7848dda844425bbf8262fc75bb833d95f8586a",
+   "from": "core"
+  },
+  "web_template.html": {
+   "sha256": "402f92d6e0a2279285039add557fe53dd435fb93b3f78e4a3101e49a2fde772a",
+   "from": "core"
+  },
+  "fix_connectivity.py": {
+   "sha256": "2c941b5a7884c1d3c1a4db7d2928a7fe70f7cf87410bfac2468b25824bc9231e",
+   "from": "landmark"
+  },
+  "add_buildup_play.py": {
+   "sha256": "86501411f2fe0d9acff6032c734d4d0a73cc25f36d1af3013d62e16da2ce4260",
+   "from": "landmark"
+  }
+ },
+ "reference": {
+  "model.npz": {
+   "bm": "e01aa622399f44d77da51e2306cf56598c0d208b65fc84a942f8a7b1d8a22164:bool:[252, 116]",
+   "code": "f798da2040db873538e7612bd02579a7997c6471c105965b8592a4a63d30b7e1:int16:[256, 128, 76]",
+   "foot": "59a982bd28f513856968a90fdf0cc59691da2ec569e2f9d7632ffeade79c185b:bool:[252, 116]",
+   "kind": "d22f51bb32bc5398cca2a9b4f141900d727d91302cb19bc4c7fb4f0bf138555c:uint8:[256, 128, 76]",
+   "mat": "f2e704b1b9d5e711da249e9bcedbf567dc8c730f725a1e1bd31b035b9eb3d868:uint8:[256, 128, 76]",
+   "origin": "a8bb69a93e22a9be27c74a82a562b31036414befbeb316c03b01282e5706caa5:int64:[3]",
+   "plinth": "23d7f42b1cdc1f0d492ebd756ed0fe8003995dda554d99418d47a81813650207:int64:[]",
+   "seg": "c164dcc4478b91e5e0e295921cfd9e825267137f88d5530875d5b7058027fb84:int32:[252, 116]",
+   "sid": "c54512ab736d01cc07812cac41c15265a95c0ca14e1086a88d07346999ef4ca7:uint8:[256, 128, 76]",
+   "steel_rgb": "f762d6dac93a0b7bcc091d081cb0967e1c9c71a55c70de06b9ac183d8d54fd0b:float64:[3]",
+   "z_cut": "2fb88044550f932819503b1917b83a80c4c6ecb26fe6e0600353242b70c43ed7:float64:[]"
+  },
+  "output/koeln_hohenzollernbruecke.ldr": "6f8548873ce06c237c2d8c37c04870b2347e1f6546181f1c43f39de874aa5350",
+  "output/parts_list.csv": "54fcac1fea096cb916e9246bcea887081218ef6b51138b66bc444dcea84fc2e6"
+ },
+ "ldr": "koeln_hohenzollernbruecke.ldr",
+ "renders": [
+  "bogen",
+  "deutz",
+  "hero",
+  "overview",
+  "reiter",
+  "schloesser",
+  "top"
+ ],
+ "note": "",
+ "environment": {
+  "name": "cluster",
+  "requirements": "env/cluster.txt",
+  "python": "3.11.2",
+  "blender": "4.3.2",
+  "numpy": "1.26.4",
+  "scipy": "1.10.1"
+ },
+ "verify": [
+  "stylize",
+  "bricks",
+  "connect"
+ ],
+ "verified": {
+  "date": "2026-11-28",
+  "stages": [
+   "stylize",
+   "bricks",
+   "connect"
+  ],
+  "result": "byte-identical: every model array, the LDraw file and the parts list"
+ },
+ "web": "https://hexascan.de/Koeln_Hohenzollernbruecke/"
+}

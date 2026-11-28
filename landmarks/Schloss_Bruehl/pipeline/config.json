@@ -1,0 +1,98 @@
+{
+ "name": "Schloss Augustusburg Br\u00fchl",
+ "title": "SCHLOSS AUGUSTUSBURG",
+ "slug": "schloss_bruehl",
+ "frame": {
+  "x0": 352678.9,
+  "y0": 5632794.5,
+  "theta_deg": 14.2
+ },
+ "xa": -75.0,
+ "ya": -161.5,
+ "nx": 124,
+ "ny": 180,
+ "stud_m": 1.25,
+ "z0": 55.0,
+ "nz": 90,
+ "mesh_dir": "data/mesh",
+ "cloud": "data/cloud.npz",
+ "lidar": "data/lidar_crop.npy",
+ "dgm": [
+  "data/dgm1/dgm1_32_352_5632_1_nw_2022.tif"
+ ],
+ "dgm_origin": [
+  352000.0,
+  5633000.0
+ ],
+ "osm_castle": "data/osm/named.json",
+ "osm_paths": "data/osm/area.json",
+ "castle_osm_id": 25187730,
+ "lod2": [
+  "data/lod2/LoD2_32_352_5632_1_NW.gml"
+ ],
+ "lod2_raster": "work/lod2.npz",
+ "z_cut": 57.0,
+ "palace": {
+  "z_floor": 65.5,
+  "eave": 81.7,
+  "storeys": [
+   [
+    66.4,
+    69.9
+   ],
+   [
+    71.4,
+    75.4
+   ],
+   [
+    77.2,
+    80.2
+   ]
+  ],
+  "string_z": [
+   70.9,
+   76.5
+  ],
+  "orangery_win": [
+   [
+    66.0,
+    71.0
+   ]
+  ],
+  "pitch": 3,
+  "axis_u": 0.0,
+  "risalit_half_m": 5.5,
+  "orangery_ids": [
+   183824593,
+   779288285
+  ],
+  "garden_axis_u": 2.5,
+  "bed_axis_u": [
+   -15.6,
+   20.6
+  ],
+  "basin_ids": [
+   1250410827,
+   1250410829,
+   43395227,
+   43395228
+  ],
+  "pond_ids": [
+   25191870,
+   23632658,
+   223758024
+  ],
+  "terrace_box": [
+   -55.0,
+   58.0,
+   -50.0,
+   -1.5
+  ],
+  "garden_v_max": -45.0,
+  "hedge_chm": [
+   3.0,
+   9.5
+  ],
+  "tree_clear_m": 7.0
+ }
+}

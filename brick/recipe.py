@@ -147,10 +147,25 @@ def compare(slug: str, dest) -> list:
     return rows
 
 
-# the stages a verification reruns, and the inputs it needs from a finished project
+# the stages a verification reruns by default (a recipe can name its own, e.g. a stud-path repair after bricks),
+# and where a finished project keeps the intermediates those stages read
 VERIFY_STAGES = ("stylize", "bricks")
-VERIFY_INPUTS = ("work/vox.npz", "work/lod2.npz", "work/lidar_crop.npy", "work/cloud.npz",
-                 "work/lod2_parts.json", "data/dgm1", "data/lod2")
+INPUT_DIRS = ("work", "cache", "data")
+INPUT_EXT = (".npz", ".npy", ".json", ".txt", ".csv", ".tif")
+
+
+def copy_inputs(inputs: Path, dest: Path):
+    """Copy the intermediates (never the results: model*.npz and output/ are rebuilt) and the DGM/LoD2 tiles."""
+    for d in INPUT_DIRS:
+        for f in (inputs / d).glob("*") if (inputs / d).is_dir() else []:
+            if f.is_file() and f.suffix in INPUT_EXT and not f.name.startswith("model") and f.stat().st_size < 2e9:
+                (dest / d).mkdir(parents=True, exist_ok=True)
+                if not (dest / d / f.name).exists():
+                    shutil.copy2(f, dest / d / f.name)
+    for d in ("data/dgm1", "data/lod2"):
+        for f in (inputs / d).glob("*") if (inputs / d).is_dir() else []:
+            if f.is_file():
+                shutil.copy2(f, dest / d / f.name)
 
 
 def verify(slug: str, inputs, dest, py=None, ldraw=None) -> list:
@@ -164,15 +179,8 @@ def verify(slug: str, inputs, dest, py=None, ldraw=None) -> list:
         ldraw = (inputs / "data" / "ldraw").resolve()
     assemble(slug, dest, ldraw=ldraw)
     dest = Path(dest)
-    for rel in VERIFY_INPUTS:
-        src = inputs / rel
-        if src.is_dir():
-            for f in src.iterdir():
-                if f.is_file():
-                    shutil.copy2(f, dest / rel / f.name)
-        elif src.is_file():
-            shutil.copy2(src, dest / rel)
+    copy_inputs(inputs, dest)
     if not (dest / "data" / "ldraw" / "ldraw" / "parts").is_dir():
         raise RecipeError("the LDraw library is missing: run `python -m brick fetch-ldraw` or pass --ldraw")
-    run(slug, dest, stages=VERIFY_STAGES, py=py, quiet=True)
+    run(slug, dest, stages=load(slug).get("verify") or VERIFY_STAGES, py=py, quiet=True)
     return compare(slug, dest)

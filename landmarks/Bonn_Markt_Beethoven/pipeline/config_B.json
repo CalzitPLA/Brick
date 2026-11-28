@@ -1,0 +1,44 @@
+{
+ "stud_m": 0.8,
+ "mesh_dir": "data/mesh",
+ "cloud": "work/cloud.npz",
+ "lidar": "work/lidar_crop.npy",
+ "dgm": [
+  "data/dgm1/dgm1_32_365_5622_1_nw_2021.tif",
+  "data/dgm1/dgm1_32_366_5622_1_nw_2021.tif"
+ ],
+ "dgm_hstack": true,
+ "dgm_origin": [
+  365000.0,
+  5623000.0
+ ],
+ "osm_paths": "data/osm/area.json",
+ "lod2": [
+  "data/lod2/LoD2_32_365_5622_1_NW.gml",
+  "data/lod2/LoD2_32_366_5622_1_NW.gml"
+ ],
+ "part": "B",
+ "name": "Bonngasse mit Beethoven-Haus",
+ "frame": {
+  "x0": 366010.0,
+  "y0": 5622285.0,
+  "theta_deg": -1.5
+ },
+ "xa": -10.0,
+ "ya": -27.0,
+ "nx": 65,
+ "ny": 65,
+ "z0": 56.0,
+ "nz": 70,
+ "z_cut": 56.3,
+ "lod2_raster": "work/lod2_B.npz",
+ "features": {
+  "bh_id": 123651444,
+  "mohren_id": null,
+  "z_street": 56.8
+ },
+ "facade_override": {
+  "170939638": 19,
+  "170939632": 78
+ }
+}

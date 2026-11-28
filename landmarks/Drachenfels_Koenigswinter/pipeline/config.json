@@ -1,0 +1,64 @@
+{
+  "name": "Drachenfels",
+  "title": "DRACHENFELS",
+  "slug": "drachenfels_koenigswinter",
+  "frame": {
+    "x0": 373515.0,
+    "y0": 5614121.0,
+    "theta_deg": -65.0
+  },
+  "xa": -750.0,
+  "ya": -410.0,
+  "nx": 188,
+  "ny": 116,
+  "stud_m": 5.0,
+  "z0": 50.0,
+  "nz": 152,
+  "mesh_dir": "data/mesh",
+  "cloud": "data/cloud.npz",
+  "lidar": "data/lidar_crop.npy",
+  "lidar_tiles": [
+    "data/lidar/3dm_32_372_5614_1_nw.laz",
+    "data/lidar/3dm_32_373_5613_1_nw.laz",
+    "data/lidar/3dm_32_373_5614_1_nw.laz"
+  ],
+  "dgm": [
+    "data/dgm1/dgm1_32_372_5614_1_nw_2021.tif",
+    "data/dgm1/dgm1_32_373_5614_1_nw_2021.tif",
+    "data/dgm1/dgm1_32_372_5613_1_nw_2021.tif",
+    "data/dgm1/dgm1_32_373_5613_1_nw_2021.tif"
+  ],
+  "dgm_grid": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "dgm_origin": [
+    372000.0,
+    5615000.0
+  ],
+  "osm": "data/osm/area.json",
+  "osm_extra": "data/osm/drachen.json",
+  "lod2": [
+    "data/lod2/LoD2_32_372_5614_1_NW.gml",
+    "data/lod2/LoD2_32_373_5613_1_NW.gml",
+    "data/lod2/LoD2_32_373_5614_1_NW.gml"
+  ],
+  "lod2_raster": "work/lod2.npz",
+  "lidar_cols": "work/lidar_cols.npz",
+  "bbox_world": [
+    372800,
+    5613750,
+    373775,
+    5614890
+  ],
+  "lod2_ruin_ids": [
+    "DENW46AL1000YHwx",
+    "DENW46AL1000WnyU"
+  ]
+}

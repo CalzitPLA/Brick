@@ -1,0 +1,165 @@
+{
+ "name": "Externsteine",
+ "title": "EXTERNSTEINE",
+ "slug": "externsteine",
+ "site_dir": "Externsteine",
+ "frame": {
+  "x0": 494250.0,
+  "y0": 5746481.0,
+  "theta_deg": 10.0
+ },
+ "xa": -181.0,
+ "ya": -124.0,
+ "nx": 181,
+ "ny": 124,
+ "stud_m": 2.0,
+ "z0": 238.0,
+ "nz": 140,
+ "mesh_dir": "data/mesh",
+ "cloud": "cache/cloud.npz",
+ "lidar": "cache/lidar_crop.npy",
+ "dgm": [
+  "data/dgm1/dgm1_32_494_5746_1_nw_2022.tif"
+ ],
+ "dgm_origin": [
+  494000.0,
+  5747000.0
+ ],
+ "osm_paths": "data/osm/area.json",
+ "z_cut": 240.6,
+ "rocks": {
+  "Grottenfels": [
+   494283,
+   5746490
+  ],
+  "Turmfels": [
+   494302,
+   5746475
+  ],
+  "Treppenfels": [
+   494311,
+   5746466
+  ],
+  "Wackelsteinfels": [
+   494340,
+   5746445
+  ]
+ },
+ "relief": [
+  494294,
+  5746490
+ ],
+ "bridge_way": 319322443,
+ "pond_rel": 9161569,
+ "tree_clear_m": [
+  7.0,
+  4.0
+ ],
+ "chain": [
+  [
+   494275,
+   5746500
+  ],
+  [
+   494425,
+   5746385
+  ]
+ ],
+ "chain_m": 25.0,
+ "stairs": {
+  "Treppenfels": [
+   [
+    122,
+    54
+   ],
+   [
+    122,
+    53
+   ],
+   [
+    122,
+    52
+   ],
+   [
+    122,
+    51
+   ],
+   [
+    122,
+    50
+   ],
+   [
+    121,
+    50
+   ],
+   [
+    121,
+    49
+   ]
+  ],
+  "Grottenfels": [
+   [
+    114,
+    57
+   ],
+   [
+    113,
+    58
+   ],
+   [
+    113,
+    59
+   ],
+   [
+    113,
+    60
+   ],
+   [
+    112,
+    61
+   ],
+   [
+    111,
+    61
+   ]
+  ]
+ },
+ "bridge_cells": [
+  [
+   117,
+   50
+  ],
+  [
+   117,
+   51
+  ],
+  [
+   117,
+   52
+  ]
+ ],
+ "bridge_k": 54,
+ "cleft_cells": [
+  [
+   116,
+   51
+  ],
+  [
+   117,
+   51
+  ],
+  [
+   118,
+   51
+  ],
+  [
+   119,
+   51
+  ],
+  [
+   120,
+   51
+  ]
+ ],
+ "cleft_floor_k": 46
+}

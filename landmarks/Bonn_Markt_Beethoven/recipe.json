@@ -1,0 +1,263 @@
+{
+ "slug": "Bonn_Markt_Beethoven",
+ "name": "Markt und Beethoven-Haus",
+ "place": "Bonn",
+ "region": "Rheinland",
+ "kind": "stadt",
+ "lat": 50.73533,
+ "lon": 7.1023,
+ "built": "2026-11-28",
+ "parts": 70364,
+ "scale": "1:100",
+ "size": "190 × 154 × 38 cm",
+ "stud_m": 0.8,
+ "grid": {},
+ "data": {
+  "dgm1": [
+   "dgm1_32_365_5622_1_nw_2021.tif",
+   "dgm1_32_366_5622_1_nw_2021.tif"
+  ],
+  "lod2": [
+   "LoD2_32_365_5622_1_NW.gml",
+   "LoD2_32_366_5622_1_NW.gml"
+  ],
+  "lidar": [
+   "3dm_32_365_5622_1_nw.laz",
+   "3dm_32_366_5622_1_nw.laz"
+  ],
+  "osm": {
+   "area.json": "a99a8d1dec24b60e8c0f70ec9b6faff8a6a16ac3dab7a3430692ad1dd943a2a3",
+   "area_skel.json": "5f67135050215934fba2278d2ae2565cd68b09eb9e3ce0d180f1deb4086263c9",
+   "named.json": "6e8eb171b3e620207ce45449fbf3b392262f73f21658a83f3c05d54b15a761ad"
+  }
+ },
+ "stages": [
+  {
+   "name": "lidar_crop",
+   "cmd": "$PY pipeline/crop_lidar.py data/lidar/3dm_32_365_5622_1_nw.laz,data/lidar/3dm_32_366_5622_1_nw.laz work/lidar_crop.npy 365950 5622010 366210 5622340"
+  },
+  {
+   "name": "mesh",
+   "cmd": "$PY pipeline/fetch_mesh.py data/mesh 365950 5622010 366210 5622340"
+  },
+  {
+   "name": "mesh2",
+   "cmd": "$PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 365950 5622010 366210 5622340 40"
+  },
+  {
+   "name": "voxelize",
+   "cmd": "for P in A B; do $PY pipeline/voxelize.py pipeline/config_$P.json work/vox_$P.npz; $PY pipeline/lod2_raster.py pipeline/config_$P.json work/lod2_$P.npz; done"
+  },
+  {
+   "name": "stylize",
+   "cmd": "for P in A B; do $PY pipeline/stylize_bonn.py pipeline/config_$P.json work/vox_$P.npz work/model_$P.npz; done"
+  },
+  {
+   "name": "compose",
+   "cmd": "$PY pipeline/compose.py pipeline/config.json work/model_A.npz work/model_B.npz work/model.npz"
+  },
+  {
+   "name": "bricks",
+   "cmd": "$PY pipeline/bricks.py work/model.npz output"
+  },
+  {
+   "name": "render",
+   "cmd": "$BLENDER -b --python pipeline/render_blender.py -- output hero,rathaus,beethovenhaus,diorama,brunnen,overview,top 128 2400 1350"
+  },
+  {
+   "name": "guide",
+   "cmd": "$PY pipeline/layer_guide.py output output/renders/render_hero.png"
+  },
+  {
+   "name": "site",
+   "cmd": "$PY pipeline/make_site.py output && rm -rf output/Bonn_Markt_Beethoven && mv output/website output/Bonn_Markt_Beethoven"
+  },
+  {
+   "name": "play",
+   "cmd": "$PY pipeline/add_buildup_play.py --apply ."
+  }
+ ],
+ "pipeline": {
+  "bricks.py": {
+   "sha256": "a8331bd41bd881c59ebdc878bdbd9058d76043ec26010236211053ffe96b71a8",
+   "from": "landmark"
+  },
+  "compose.py": {
+   "sha256": "0956175027dcd6fe7cbaf877d97550fafe48a1afed25b36fb620e969bcae47b1",
+   "from": "landmark"
+  },
+  "config.json": {
+   "sha256": "7485c9b2bf6ac0d9535a397fd35497b45c63294a7b457fc7de6dfff88f81b4a0",
+   "from": "landmark"
+  },
+  "config_A.json": {
+   "sha256": "1ada91bc0df4c605556b4ab956e3bd2c7bdd4ac92840757902b5dfc276be69c5",
+   "from": "landmark"
+  },
+  "config_B.json": {
+   "sha256": "4cc8afafca3dd802fe30721d9cbd67b91b64b7e4d1b8167b2d19d37ad8f2bca3",
+   "from": "landmark"
+  },
+  "crop_lidar.py": {
+   "sha256": "db878cc9b08ee0ffbdda15ea20466982b648928892283722a98ff45a6ed21a84",
+   "from": "core"
+  },
+  "fetch_mesh.py": {
+   "sha256": "857e05e32456d1ae627af4a62376835d873c43dd6a47116fe18021497870b095",
+   "from": "core"
+  },
+  "frame.py": {
+   "sha256": "80cd76afee239a621dc1d6ae0c706ce113fb669e0287aab7971370d53b8af484",
+   "from": "core"
+  },
+  "frame_plot.py": {
+   "sha256": "9bb01297d1426b7d59674e84b16e5f5ac93d5af2484b2c00a01584e884d24b58",
+   "from": "landmark"
+  },
+  "islands.py": {
+   "sha256": "1cf85bbb3901846086e8bb69a6b3eef9836d5a13d4fe1a43f7221a95c17a09f5",
+   "from": "landmark"
+  },
+  "layer_guide.py": {
+   "sha256": "e180875fa9da7b758448091ba04074e9c35f2eb371045a4cff6ffcf652f15c03",
+   "from": "core"
+  },
+  "ldraw_lib.py": {
+   "sha256": "63da19490d2bc7f66a8927d2bdf86be94eec509dfa8947798b92f6a3e65f4873",
+   "from": "core"
+  },
+  "lod2.py": {
+   "sha256": "fa09233ca47ef78e90bc67911809b96c2b7469502dc959b3b42257737c45cc9a",
+   "from": "core"
+  },
+  "lod2_raster.py": {
+   "sha256": "bf27bbe59741774bec378759aa8c87363e9d9047ce477d232b3759341ed30221",
+   "from": "landmark"
+  },
+  "make_site.py": {
+   "sha256": "89ba75731e6a220e084b6ddd028222b836c90d6188a0941b98e96f09b40a72a0",
+   "from": "landmark"
+  },
+  "make_web.py": {
+   "sha256": "b955cae495c3d2b26db2b14a1ab588e0acd26fdcf04121b043a3fca81cef072a",
+   "from": "core"
+  },
+  "mesh_to_points.py": {
+   "sha256": "7884b3823688b67c50233d73cc0ed7361dcbc6bef3ad237568b3f732ad87e29c",
+   "from": "core"
+  },
+  "names_de.py": {
+   "sha256": "2a493778e72b5468cae3415f3fa975a6a23e866d6dc96c39cbc85ee7822788aa",
+   "from": "landmark"
+  },
+  "osm_overview.py": {
+   "sha256": "caeed0798833cdef8c8ff9cd3a9e0a58565a1663af29e182dbdfc4a5526c2586",
+   "from": "landmark"
+  },
+  "overview.py": {
+   "sha256": "144c611a79840631994a51eb044bd2b22533e3859a02e26e14e52cc1c7ffa86d",
+   "from": "core"
+  },
+  "palette.py": {
+   "sha256": "6996611c657e3b2a182445a9e76132db22c6e8d23e7efd3d4ae9c8658b661bb9",
+   "from": "landmark"
+  },
+  "peek_crop.py": {
+   "sha256": "67ab0f12ccc927c7a81a0979f45a08b25bf5d035aacd38815f157241eb84e7fd",
+   "from": "core"
+  },
+  "peek_model.py": {
+   "sha256": "2a4950188abe8aec6de9d20c1cf75d5323e2346b960cefa9b8fb5f45fc9d9653",
+   "from": "core"
+  },
+  "preview.py": {
+   "sha256": "e9a41b84401b807422deb5bd9fd071f3217b44a79be19462b516246526aa31c1",
+   "from": "core"
+  },
+  "probe.py": {
+   "sha256": "798f310ea6f0b38ddbc0d1108488f71f03eb708f9e47a993973fa434a6ab7bfc",
+   "from": "landmark"
+  },
+  "probe_lod2.py": {
+   "sha256": "e974e8485f05821bf0038cf61a1d9b7e57e04825dca069d2e6b1f26c1b19d76c",
+   "from": "landmark"
+  },
+  "render_blender.py": {
+   "sha256": "386aaa19e5c58caf8dd22e806caaf584e08b3c78ee1bf7b6e7075f273624e482",
+   "from": "landmark"
+  },
+  "site_config.json": {
+   "sha256": "452723540d5339a9b9e06ca369d52528357c7bfdf4f2730ef5c85c84ea4ac82c",
+   "from": "landmark"
+  },
+  "site_template.html": {
+   "sha256": "2b250c2f3dc9fcccce9bbbd1dfba3f795e4b450f166bf6ce83b827d40a432c32",
+   "from": "landmark"
+  },
+  "stylize.py": {
+   "sha256": "23d57ae63c5008e5bb5f1c6b0f29b3177eedc8b7ea49c25c0f98a6fc4a0f9727",
+   "from": "landmark"
+  },
+  "stylize_bonn.py": {
+   "sha256": "0df766553070c454bbdf8592156b9ba3a269880fa7cf3066837a21c92f771c12",
+   "from": "landmark"
+  },
+  "voxelize.py": {
+   "sha256": "eb62bed6d6dbfbfe8f9cb66cac7848dda844425bbf8262fc75bb833d95f8586a",
+   "from": "core"
+  },
+  "web_template.html": {
+   "sha256": "402f92d6e0a2279285039add557fe53dd435fb93b3f78e4a3101e49a2fde772a",
+   "from": "core"
+  },
+  "add_buildup_play.py": {
+   "sha256": "86501411f2fe0d9acff6032c734d4d0a73cc25f36d1af3013d62e16da2ce4260",
+   "from": "landmark"
+  }
+ },
+ "reference": {
+  "model.npz": {
+   "code": "a14b8da9581bb7160f17197ed206afc74a65a0ae83eb92ae57c5c8834bb9a1ca:int16:[237, 192, 117]",
+   "foot": "23e088f7cf9f51d2877ecf0e6c3c8ff507bfa5dd355cf544e520acc6ba80c39b:bool:[237, 192]",
+   "kind": "08e9b3b18e973c995b590fd1660a3a6a04f2c1d4c9a90352b529add405341b08:uint8:[237, 192, 117]",
+   "mat": "a4647ce3d142149adc55ff4518ae3f8b5eb7ebab43eedcdc09d38effb09aa224:uint8:[237, 192, 117]",
+   "plinth": "23d7f42b1cdc1f0d492ebd756ed0fe8003995dda554d99418d47a81813650207:int64:[]"
+  },
+  "output/bonn_markt_beethoven.ldr": "1ab8dfdc0b78737080eb6d54e90fafb3be7e8853c65b8aba50ef315ca7fc9f10",
+  "output/parts_list.csv": "7489b82312a0bb2b345650b2f8c7bffdb5e6b0d02756dc36cba4867ce50d75c1"
+ },
+ "ldr": "bonn_markt_beethoven.ldr",
+ "renders": [
+  "beethovenhaus",
+  "brunnen",
+  "diorama",
+  "hero",
+  "overview",
+  "rathaus",
+  "top"
+ ],
+ "note": "",
+ "environment": {
+  "name": "cluster",
+  "requirements": "env/cluster.txt",
+  "python": "3.11.2",
+  "blender": "4.3.2",
+  "numpy": "1.26.4",
+  "scipy": "1.10.1"
+ },
+ "verify": [
+  "stylize",
+  "compose",
+  "bricks"
+ ],
+ "verified": {
+  "date": "2026-11-28",
+  "stages": [
+   "stylize",
+   "compose",
+   "bricks"
+  ],
+  "result": "byte-identical: every model array, the LDraw file and the parts list"
+ },
+ "web": "https://hexascan.de/Bonn_Markt_Beethoven/"
+}

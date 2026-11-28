@@ -22,19 +22,33 @@ made the model. OpenStreetMap changes every day; the snapshot does not.
 ## The check
 
 `brick verify SLUG --inputs DIR` copies the recorded intermediates (`vox.npz`, `lod2.npz`, `lidar_crop.npy`,
-`cloud.npz`) from a finished project, re-runs `stylize` and `bricks` with the recipe's code and OSM snapshot, and
-compares. On 2026-11-28 all seven landmarks came out identical: every model array, the LDraw file and the parts
-list, byte for byte.
+`cloud.npz` and the like, from `work/`, `cache/` and `data/`) from a finished project, re-runs the modelling with the
+recipe's code and OSM snapshot, and compares. The stages it re-runs are the recipe's `verify` list: the modelling (`stylize`, for Bonn also `compose`),
+`bricks`, and for the models made buildable afterwards the stud-path repair `connect` (`fix_connectivity.py`).
 
-```text
-IDENTICAL  Burg_Altena                     8/8 arrays · LDraw · parts list      laptop
-IDENTICAL  Wiesenkirche_Soest              8/8 arrays · LDraw · parts list      laptop
-IDENTICAL  Burg_Schnellenberg_Attendorn   12/12 arrays · LDraw · parts list     laptop
-IDENTICAL  Sparrenburg_Bielefeld           9/9 arrays · LDraw · parts list      laptop
-IDENTICAL  Schloss_Burg_Solingen           8/8 arrays · LDraw · parts list      laptop
-IDENTICAL  ENC_Uni_Siegen                 11/11 arrays · LDraw · parts list     cluster
-IDENTICAL  Unteres_Schloss_Siegen         11/11 arrays · LDraw · parts list     cluster
-```
+<!-- verified -->
+| Landmark | Parts | Stages re-run | Model arrays | LDraw file | Parts list | Environment |
+|---|---:|---|---|---|---|---|
+| [Bruchhauser Steine, Olsberg](../landmarks/Bruchhauser_Steine_Olsberg) | 120,141 | stylize, bricks | identical | identical | identical | cluster |
+| [Burg Altena, Altena](../landmarks/Burg_Altena) | 79,298 | stylize, bricks | identical | identical | identical | laptop |
+| [Burg Schnellenberg, Attendorn](../landmarks/Burg_Schnellenberg_Attendorn) | 95,316 | stylize, bricks | identical | identical | identical | laptop |
+| [Drachenfels & Drachenfelsbahn, Königswinter](../landmarks/Drachenfels_Koenigswinter) | 67,138 | stylize, bricks | identical | identical | identical | cluster |
+| [Emmy-Noether-Campus, Siegen](../landmarks/ENC_Uni_Siegen) | 71,624 | stylize, bricks, connect, recolour | identical | identical | identical | cluster |
+| [Externsteine, Horn-Bad Meinberg](../landmarks/Externsteine) | 48,179 | stylize, bricks | identical | identical | identical | cluster |
+| [Hermannsdenkmal, Detmold](../landmarks/Hermannsdenkmal_Detmold) | 45,642 | stylize, bricks, connect | identical | identical | identical | cluster |
+| [Hohenzollernbrücke, Köln](../landmarks/Koeln_Hohenzollernbruecke) | 23,216 | stylize, bricks, connect | identical | identical | identical | cluster |
+| [Markt und Beethoven-Haus, Bonn](../landmarks/Bonn_Markt_Beethoven) | 70,364 | stylize, compose, bricks | identical | identical | identical | cluster |
+| [Müngstener Brücke, Solingen / Remscheid](../landmarks/Muengstener_Bruecke) | 75,610 | stylize, bricks | identical | identical | identical | cluster |
+| [Nikolaikirche mit Krönchen, Siegen](../landmarks/Nikolaikirche_Siegen) | 69,245 | stylize, bricks | identical | identical | identical | cluster |
+| [Oberes Schloss, Siegen](../landmarks/Oberes_Schloss_Siegen) | 95,258 | stylize, bricks, connect | identical | identical | identical | cluster |
+| [Rathaus am Markt, Aachen](../landmarks/Aachen_Rathaus) | 43,500 | stylize, bricks, connect | identical | identical | identical | cluster |
+| [Schloss Augustusburg, Brühl](../landmarks/Schloss_Bruehl) | 30,965 | bricks, connect | identical | identical | identical | cluster |
+| [Schloss Burg, Solingen](../landmarks/Schloss_Burg_Solingen) | 120,596 | stylize, bricks, connect | identical | identical | identical | laptop |
+| [Sparrenburg, Bielefeld](../landmarks/Sparrenburg_Bielefeld) | 113,561 | stylize, bricks | identical | identical | identical | laptop |
+| [St.-Georg-Schanze, Winterberg](../landmarks/Schanze_Winterberg) | 68,985 | stylize, bricks | identical | identical | identical | cluster |
+| [Unteres Schloss, Siegen](../landmarks/Unteres_Schloss_Siegen) | 104,493 | stylize, bricks | identical | identical | identical | cluster |
+| [Wiesenkirche, Soest](../landmarks/Wiesenkirche_Soest) | 56,945 | stylize, bricks | identical | identical | identical | laptop |
+<!-- /verified -->
 
 The array `cfg` in `model.npz` is a copy of `config.json` and is not compared: Schloss Burg's config gained a key for
 its web page after the model was built.
@@ -46,10 +60,12 @@ NumPy 1.26 / SciPy 1.10) on the laptop with NumPy 2.5 / SciPy 1.18 changes one c
 and with it 29 of 7 million voxels - the model looks the same, but it is not the same file. So each recipe names
 its environment, and `env/laptop.txt` and `env/cluster.txt` pin the packages:
 
+<!-- environments -->
 | Environment | Python | NumPy | SciPy | Landmarks |
 |---|---|---|---|---|
-| laptop | 3.13.5 | 2.5.5 | 1.18.1 | Burg Altena, Wiesenkirche Soest, Burg Schnellenberg, Sparrenburg, Schloss Burg |
-| cluster | 3.11.2 | 1.26.4 | 1.10.1 | Emmy-Noether-Campus, Unteres Schloss |
+| cluster | 3.11.2 | 1.26.4 | 1.10.1 | Bruchhauser Steine, Drachenfels & Drachenfelsbahn, Emmy-Noether-Campus, Externsteine, Hermannsdenkmal, Hohenzollernbrücke, Markt und Beethoven-Haus, Müngstener Brücke, Nikolaikirche mit Krönchen, Oberes Schloss, Rathaus am Markt, Schloss Augustusburg, St.-Georg-Schanze, Unteres Schloss |
+| laptop | 3.13.5 | 2.5.5 | 1.18.1 | Burg Altena, Burg Schnellenberg, Schloss Burg, Sparrenburg, Wiesenkirche |
+<!-- /environments -->
 
 ## From raw data
 

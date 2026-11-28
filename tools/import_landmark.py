@@ -12,6 +12,7 @@ A project folder has the layout pipeline/ data/ work/ output/. The importer
 The project folder is only read.
 """
 import argparse
+import glob
 import gzip
 import hashlib
 import json
@@ -19,6 +20,7 @@ import os
 import re
 import shutil
 import sys
+import time
 
 import numpy as np
 
@@ -79,23 +81,6 @@ LANDMARKS = {
                        "$PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 467377 5762666 467662 5762947 49")],
         views="hero,tower,overview,top,rondell,courtyard,west", samples=192,
         note="The original layer guide used a cropped hero render (work/hero_cover.jpg) as its cover."),
-    "Schloss_Burg_Solingen": dict(
-        src="Documents/Ing.B.NjH/Projekte/Acquise/Schloss_Burg_Solingen", built="2026-11-27", rename=False,
-        lidar=["3dm_32_370_5666_1_nw.laz"],
-        head=[("mesh", "$PY pipeline/fetch_mesh.py data/mesh 370560 5666610 370850 5666890 && "
-                       "$PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 370560 5666610 370850 5666890 40"),
-              ("lidar_crop", "$PY pipeline/lidar_crop.py work/lidar_crop.npy 370540 5666600 370860 5666900 "
-                             "data/lidar/3dm_32_370_5666_1_nw.laz")],
-        views="hero,overview,top,palas,keep,gate,village", samples=192,
-        note="The original layer guide used a cropped hero render (work/hero_cover.jpg) as its cover."),
-    "ENC_Uni_Siegen": dict(
-        src="Documents/Me/Uni_Siegen/ENC_Uni_Siegen", built="2026-11-27", env="cluster",
-        lidar=["3dm_32_429_5636_1_nw.laz", "3dm_32_430_5636_1_nw.laz"],
-        head=[("lidar_crop", "$PY pipeline/crop_lidar.py data/lidar/3dm_32_429_5636_1_nw.laz,"
-                             "data/lidar/3dm_32_430_5636_1_nw.laz work/lidar_crop.npy 429900 5636170 430270 5636370"),
-              ("mesh", "$PY pipeline/fetch_mesh.py data/mesh 429910 5636180 430260 5636360 && "
-                       "$PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 429910 5636180 430260 5636360 40")],
-        views="hero,ostpavillon,westpavillon,suedhang,nord,overview,top", samples=160),
     "Unteres_Schloss_Siegen": dict(
         src="Documents/Me/Uni_Siegen/Unteres_Schloss_Siegen", built="2026-11-27", env="cluster",
         lidar=["3dm_32_431_5636_1_nw.laz"],
@@ -113,12 +98,104 @@ ENVS = {
                 "numpy": "1.26.4", "scipy": "1.10.1"},
 }
 
+ACQ = os.path.join(HOME, "Documents/Ing.B.NjH/Projekte/Acquise")
+TOOLS = {"fix_connectivity.py": "connect", "add_buildup_play.py": "play"}
+# finished after the first seven (and the two made buildable later): imported from their README run order
+NEW = ["Schloss_Burg_Solingen", "ENC_Uni_Siegen", "Oberes_Schloss_Siegen", "Nikolaikirche_Siegen", "Schanze_Winterberg",
+       "Drachenfels_Koenigswinter", "Bruchhauser_Steine_Olsberg", "Bonn_Markt_Beethoven", "Externsteine",
+       "Hermannsdenkmal_Detmold", "Muengstener_Bruecke", "Aachen_Rathaus", "Koeln_Hohenzollernbruecke", "Schloss_Bruehl"]
+
+
+# ENC: after the stud-path repair, work/birch_trunks.py recoloured the new trunks under the birches white (README,
+# "Buildability"); it takes the repair's backup folder, whose name carries the time of the run
+AFTER = {"ENC_Uni_Siegen": [("connect", "recolour",
+                             "$PY pipeline/birch_trunks.py $(ls -d work/connectivity_backup_* | tail -1) --apply",
+                             "work/birch_trunks.py")]}
+
+
+def classify(cmd):
+    for key, name in (("fix_connectivity", "connect"), ("add_buildup_play", "play"), ("render_blender", "render"),
+                      ("layer_guide", "guide"), ("make_site", "site"), ("bricks.py", "bricks"), ("compose", "compose"),
+                      ("stylize", "stylize"), ("voxelize", "voxelize"), ("lod2_raster", "lod2"),
+                      ("mesh_to_points", "mesh"), ("fetch_mesh", "mesh"), ("crop", "lidar_crop")):
+        if key in cmd:
+            return name
+    return "step"
+
+
+def auto_spec(slug):
+    """A landmark built after the first seven: read src, run order, tiles and environment from its project."""
+    src = next(p for p in (os.path.join(ACQ, slug), os.path.join(HOME, "Documents/Me/Uni_Siegen", slug))
+               if os.path.isdir(os.path.join(p, "pipeline")))
+    text = open(os.path.join(src, "README.md"), encoding="utf-8").read()
+    block = re.search(r"(?ms)^## Run order[^\n]*\n(.*?)(?=^## |\Z)", text).group(1)
+    stages, lidar, extra, cluster, seen = [], [], {}, False, {}
+    lines = []
+    for raw in block.splitlines():
+        line = raw.strip()
+        m = re.match(r"(?:C ')?bash (pipeline/\S+\.sh)", line)
+        if m and "get_data" not in m.group(1) and os.path.exists(os.path.join(src, m.group(1))):
+            # a run script: its own lines become stages, with its VAR="..." values filled in
+            body = open(os.path.join(src, m.group(1)), encoding="utf-8").read()
+            cluster = cluster or "cluster" in body
+            env = dict(re.findall(r'^([A-Z]\w*)="([^"]*)"\s*$', body, re.M))
+            for bl in body.splitlines():
+                bl = bl.strip()
+                if not bl.startswith("$PY"):
+                    continue
+                bl = re.sub(r"\s*\|\s*(tail|grep|head)\b.*$", "", bl)
+                bl = re.sub(r"\s*>\s*\S+\s*2>&1.*$", "", bl)
+                for k, v in env.items():
+                    bl = bl.replace("$" + k, v)
+                lines.append(bl)
+            continue
+        lines.append(line)
+    for line in lines:
+        if not line or line.startswith(("```", "PY=", "#", "bash pipeline/get_data")) or "`" in line:
+            continue
+        cmd = line
+        if line.startswith("C '") or "cluster.sh run" in line:
+            cluster = True
+            m = re.search(r"'(.*)'", line)
+            if not m:
+                continue
+            cmd = m.group(1)
+        cmd = re.sub(r"\s+#.*$", "", cmd).strip()
+        cmd = re.sub(r"\s*2>&1\s*$", "", cmd)
+        if not cmd or "curl " in cmd or cmd.startswith("B="):
+            continue
+        for tool in TOOLS:
+            if tool in cmd:
+                extra[os.path.join(ACQ, "_tools", tool)] = "pipeline/" + tool
+                cmd = f"$PY pipeline/{tool}" + (" --apply ." if tool == "add_buildup_play.py" else " .")
+        cmd = re.sub(r"^\(local\)\s*\.venv python( -I)? ", "$PY ", cmd)
+        cmd = re.sub(r"\$PY -I ", "$PY ", cmd)
+        cmd = re.sub(r"(^|&& |; )python3? (-I )?", r"\1$PY ", cmd)
+        cmd = re.sub(r"(^|&& |; )blender ", r"\1$BLENDER ", cmd)
+        if not re.search(r"pipeline/|\$BLENDER", cmd):
+            continue
+        lidar += [x for x in re.findall(r"(3dm_32_\d+_\d+_1_nw\.laz)", cmd) if x not in lidar]
+        name = classify(cmd); seen[name] = seen.get(name, 0) + 1
+        stages.append((name if seen[name] == 1 else f"{name}{seen[name]}", cmd))
+    for after, name, cmd, script in AFTER.get(slug, []):          # steps that were run but are not in the run order
+        i = next(k for k, (n, _) in enumerate(stages) if n == after) + 1
+        stages.insert(i, (name, cmd)); extra[os.path.join(src, script)] = "pipeline/" + os.path.basename(script)
+    out = os.path.join(src, "output")
+    ldr = [f for f in os.listdir(out) if f.endswith(".ldr")]
+    built = time.strftime("%Y-%m-%d", time.localtime(os.path.getmtime(os.path.join(out, ldr[0]))))
+    verify = [n for n, _ in stages if re.match(r"(stylize|compose|bricks|connect|recolour)\d*$", n)]
+    return dict(src=os.path.relpath(src, HOME), built=built, lidar=lidar, stages=stages, extra=extra,
+                env="cluster" if cluster else "laptop", verify=verify, auto=True)
+
+
 # Files in a pipeline folder that do not take part in building the model.
 NOT_MODEL = {"make_praesentation.py", "praesentation_template.html"}
 
 # Lines of the project READMEs that are about distribution, not the model.
-SKIP = re.compile(r"e-?mail|verteilung|kontakt|recipient|stadtmarketing|newspaper|zeitung|pitch|README_UPLOAD|"
-                  r"nothing was sent|\bUB\b|upload|hexascan|press", re.I)
+SKIP = re.compile(r"e-?mail|\bmail\b|@|verteilung|kontakt|recipient|stadtmarketing|newspaper|zeitung|pitch|README_UPLOAD|"
+                  r"nothing was sent|\bUB\b|upload|hexascan|press|business|tourist-info|quota|/data/", re.I)
+# clauses that tie a modelling fact to the project's business side: the fact stays, the clause goes
+SUBS = [(re.compile(r"\s*–[^–\n]*business plan[^\n]*"), ""), (re.compile(r" *Site and mail [^\n]*"), "")]
 
 
 def sha(path):
@@ -146,13 +223,15 @@ def readme_sections(path):
         head, body = parts[i], parts[i + 1]
         if re.search(r"run order|output|upload|email|kontakt", head, re.I):
             continue
+        for rx, rep in SUBS:
+            body = rx.sub(rep, body)
         lines = [ln for ln in body.splitlines() if not SKIP.search(ln)]
         out.append(head + "\n" + "\n".join(lines).strip() + "\n")
     return "\n".join(out)
 
 
 def import_one(slug, meta_by_slug):
-    spec = LANDMARKS[slug]
+    spec = LANDMARKS.get(slug) or auto_spec(slug)
     src = os.path.join(HOME, spec["src"])
     dst = os.path.join(ROOT, "landmarks", slug)
     if os.path.exists(dst):
@@ -186,6 +265,7 @@ def import_one(slug, meta_by_slug):
             osm[f] = hashlib.sha256(raw).hexdigest()
 
     cfg = json.load(open(os.path.join(pdir, "config.json")))
+    cfgs = [json.load(open(c)) for c in sorted(glob.glob(os.path.join(pdir, "config*.json")))]
     out = os.path.join(src, "output")
     ldr = [f for f in os.listdir(out) if f.endswith(".ldr")][0]
     meta = json.load(open(os.path.join(out, "parts_meta.json")))
@@ -195,9 +275,12 @@ def import_one(slug, meta_by_slug):
         "output/parts_list.csv": sha(os.path.join(out, "parts_list.csv")),
     }
     site = meta_by_slug.get(slug, {})
-    stages = [{"name": n, "cmd": c} for n, c in spec["head"]] + [
-        {"name": n, "cmd": c} for n, c in tail(spec["views"], spec["samples"], spec.get("site_dir", slug),
-                                                spec.get("rename", True))]
+    if spec.get("auto"):
+        stages = [{"name": n, "cmd": c} for n, c in spec["stages"]]
+    else:
+        stages = [{"name": n, "cmd": c} for n, c in spec["head"]] + [
+            {"name": n, "cmd": c} for n, c in tail(spec["views"], spec["samples"], spec.get("site_dir", slug),
+                                                    spec.get("rename", True))]
     recipe = {
         "slug": slug,
         "name": site.get("name", cfg.get("name", slug)),
@@ -212,8 +295,8 @@ def import_one(slug, meta_by_slug):
         "stud_m": cfg.get("stud_m"),
         "grid": {k: cfg[k] for k in ("frame", "xa", "ya", "nx", "ny", "z0", "nz") if k in cfg},
         "data": {
-            "dgm1": [os.path.basename(p) for p in cfg.get("dgm", [])],
-            "lod2": [os.path.basename(p) for p in cfg.get("lod2", [])],
+            "dgm1": sorted({os.path.basename(p) for c in cfgs for p in c.get("dgm", [])}),
+            "lod2": sorted({os.path.basename(p) for c in cfgs for p in c.get("lod2", [])}),
             "lidar": spec["lidar"],
             "osm": osm,
         },
@@ -224,7 +307,8 @@ def import_one(slug, meta_by_slug):
         "renders": sorted(f[7:-4] for f in os.listdir(os.path.join(out, "renders")) if f.startswith("render_")),
         "note": spec.get("note", ""),
         "environment": ENVS[spec.get("env", "laptop")],
-        "verified": {"date": "2026-11-28", "stages": ["stylize", "bricks"],
+        "verify": spec.get("verify", ["stylize", "bricks"]),
+        "verified": None if spec.get("auto") else {"date": "2026-11-28", "stages": ["stylize", "bricks"],
                      "result": "byte-identical: every model array, the LDraw file and the parts list"},
         "web": f"https://hexascan.de/{spec.get('site_dir', slug)}/",
     }
@@ -240,7 +324,7 @@ def main():
     ap.add_argument("slugs", nargs="*")
     ap.add_argument("--all", action="store_true")
     a = ap.parse_args()
-    slugs = list(LANDMARKS) if a.all else a.slugs
+    slugs = (list(LANDMARKS) + NEW) if a.all else a.slugs
     if not slugs:
         sys.exit("name a landmark or --all: " + ", ".join(LANDMARKS))
     meta = {p["slug"]: p for p in json.load(open(SERIES))} if os.path.exists(SERIES) else {}

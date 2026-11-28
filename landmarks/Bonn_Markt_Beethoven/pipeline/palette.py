@@ -1,0 +1,37 @@
+"""LEGO colours used by the model: LDraw code -> (name, sRGB). Names follow BrickLink."""
+LEGO = {
+    0:   ("Black",               (0x1B, 0x2A, 0x34)),
+    2:   ("Green",               (0x23, 0x78, 0x41)),
+    10:  ("Bright Green",        (0x4B, 0x9F, 0x4A)),
+    14:  ("Yellow",              (0xF2, 0xCD, 0x37)),
+    15:  ("White",               (0xFF, 0xFF, 0xFF)),
+    19:  ("Tan",                 (0xE4, 0xCD, 0x9E)),
+    25:  ("Orange",              (0xFE, 0x8A, 0x18)),
+    27:  ("Lime",                (0xBB, 0xE9, 0x0B)),
+    28:  ("Dark Tan",            (0x95, 0x8A, 0x73)),
+    70:  ("Reddish Brown",       (0x58, 0x2A, 0x12)),
+    71:  ("Light Bluish Gray",   (0xA0, 0xA5, 0xA9)),
+    72:  ("Dark Bluish Gray",    (0x6C, 0x6E, 0x68)),
+    84:  ("Medium Nougat",       (0xAA, 0x7D, 0x55)),
+    115: ("Medium Lime",         (0xC7, 0xD2, 0x3C)),
+    151: ("Very Light Bluish Gray", (0xE6, 0xE3, 0xE0)),
+    191: ("Bright Light Orange", (0xF8, 0xBB, 0x3D)),
+    288: ("Dark Green",          (0x18, 0x46, 0x32)),
+    297: ("Pearl Gold",          (0xAA, 0x7F, 0x2E)),
+    308: ("Dark Brown",          (0x35, 0x21, 0x00)),
+    320: ("Dark Red",            (0x72, 0x0E, 0x0F)),
+    326: ("Yellowish Green",     (0xDF, 0xEE, 0xA5)),
+    330: ("Olive Green",         (0x9B, 0x9A, 0x5A)),
+    378: ("Sand Green",          (0xA0, 0xBC, 0xAC)),
+    484: ("Dark Orange",         (0xA9, 0x55, 0x00)),
+    4:   ("Red",                 (0xC9, 0x1A, 0x09)),
+    272: ("Dark Blue",           (0x0A, 0x34, 0x63)),
+    335: ("Sand Red",            (0xD6, 0x75, 0x72)),
+    18:  ("Light Yellow",        (0xFB, 0xE6, 0x96)),
+    78:  ("Light Nougat",        (0xF6, 0xD7, 0xB3)),
+    379: ("Sand Blue",           (0x60, 0x74, 0xA1)),
+    29:  ("Bright Pink",         (0xE4, 0xAD, 0xC8)),
+}
+
+def rgb(code):
+    return LEGO[code][1]

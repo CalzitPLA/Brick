@@ -1,5 +1,6 @@
 ## Result
-- **68,990 parts**, 60 part types in 17 colours (10,960 buildings, 26,843 terrain, 27,880 trees/bushes, 3,307 plinth)
+- **71,624 parts**, 62 part types in 17 colours (11,005 buildings, 28,198 terrain, 29,112 trees/bushes, 3,309 plinth);
+  68,990 before the buildability fix of 2026-11-28 (see below)
 - **Scale 1 stud = 1.5 m (approx. 1:190)**, plate = 0.6 m; grid not rotated (the central range B runs exactly E-W)
 - Footprint 214 × 109 studs = **171.2 × 87.2 cm**, height 101 plate layers = **32.3 cm** (incl. 6-layer plinth)
 - Model area 315 × 145.5 m, x 429926.5–430241.5, y 5636195–5636340.5 (EPSG:25832); centre 50.87386 N, 8.00630 E;
@@ -31,6 +32,17 @@
 - Trees: Soest/Altena crown segmentation from the LiDAR CHM; trees on the south meadow between road and range are
   birches (white trunks with black marks, slimmer and higher crowns).
 
+## Buildability (`_tools/fix_connectivity.py`, 2026-11-28)
+- bricks.py only checks local contact: 13,893 parts (20.1 %, largest building island 102 parts) had no stud path to
+  the base, mostly tree crowns lifted off their trunks and terrain carpets over the hollow hill.
+- The tool added trunks of round 1x1 bricks up into the crowns (1,967 visible vegetation parts), hidden bridging
+  plates and support columns in the hill and buildings, and dropped 735
+  parts of foliage crumbs: 0 floating, 68,990 -> 71,624 parts. Log `work/fix_connectivity.log`, originals in
+  `work/connectivity_backup_20261128_101604/`.
+- The new trunks are Reddish Brown; the 933 new trunk parts under the birch crowns of the south meadow (145 columns)
+  were then recoloured White by `work/birch_trunks.py` (colour only; before: `work/birch_trunks_backup/`), so the
+  birches now stand as clumps of several white stems. Renders, layer guide and site were rebuilt afterwards.
+
 ## Artistic additions (disclosed on the website)
 - Window grid, sills and cornices; lantern caps and tips; white birch trunks (after Commons photos); rock strata on
   the cut faces; houses around the campus replaced by lawn.
@@ -39,4 +51,3 @@
 - Roofs are stepped at 1.5 m; dormers, chimneys and the bell shape of the pavilion roofs are only hinted at.
 - The blue roof area is taken from the photo mesh colour; what it is (e.g. solar panels) was not verified.
 - The cut faces on the north and west sides are up to 41 m (≈ 68 plates) high because the terrain rises steeply.
-- The cluster home quota was full on 2026-11-27; this project's cluster data are under ~/acquise (→ /data/herrmann).

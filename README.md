@@ -5,16 +5,19 @@
 <p align="center"><b>Landmarks as brick models, computed from the Digitaler Zwilling NRW - and rebuilt byte for byte.</b></p>
 
 <p align="center">
-<img alt="7 landmarks" src="https://img.shields.io/badge/landmarks-7-2b6cb0">
-<img alt="637,000 parts" src="https://img.shields.io/badge/parts-637%2C000-2b6cb0">
-<img alt="reproducible: byte-identical" src="https://img.shields.io/badge/rebuild-byte--identical-2f855a">
+<!-- badges -->
+<img alt="19 landmarks" src="https://img.shields.io/badge/landmarks-19-2b6cb0">
+<img alt="1,400,076 parts" src="https://img.shields.io/badge/parts-1%2C400%2C076-2b6cb0">
+<img alt="rebuild: byte-identical" src="https://img.shields.io/badge/rebuild-19%2F19%20byte--identical-2f855a">
+<!-- /badges -->
 <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-444">
 <img alt="Blender 4.3" src="https://img.shields.io/badge/render-Blender%204.3-444">
 <img alt="Licence GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-444">
 </p>
 
 Brick turns open geodata of North Rhine-Westphalia - laser scans, 3D buildings, the photo mesh and the terrain -
-into stud-and-tube brick models of real landmarks: castles, a palace, a Gothic church, a university campus. Each model
+into stud-and-tube brick models of real landmarks: castles and palaces, churches, a town hall, bridges, rocks, a ski
+jump, a monument and a university campus. Each model
 comes out as an LDraw file, a parts list, photo-real renders, a building guide with one page per layer, and an
 interactive 3D web page.
 
@@ -26,10 +29,13 @@ model, down to the last brick.
 
 <!-- landmarks -->
 <table>
-<tr><td width="50%"><a href="landmarks/Unteres_Schloss_Siegen"><img src="docs/images/Unteres_Schloss_Siegen/hero.jpg" alt="Unteres Schloss, Siegen"></a><br><b>Unteres Schloss</b>, Siegen<br><sub>104,493 parts · 1:100 · 183 × 160 × 46 cm</sub></td><td width="50%"><a href="landmarks/ENC_Uni_Siegen"><img src="docs/images/ENC_Uni_Siegen/hero.jpg" alt="Emmy-Noether-Campus, Siegen"></a><br><b>Emmy-Noether-Campus</b>, Siegen<br><sub>68,990 parts · 1:190 · 171 × 87 × 32 cm</sub></td></tr>
-<tr><td width="50%"><a href="landmarks/Schloss_Burg_Solingen"><img src="docs/images/Schloss_Burg_Solingen/hero.jpg" alt="Schloss Burg, Solingen"></a><br><b>Schloss Burg</b>, Solingen<br><sub>118,397 parts · 1:125 · 142 × 163 × 59 cm</sub></td><td width="50%"><a href="landmarks/Sparrenburg_Bielefeld"><img src="docs/images/Sparrenburg_Bielefeld/hero.jpg" alt="Sparrenburg, Bielefeld"></a><br><b>Sparrenburg</b>, Bielefeld<br><sub>113,561 parts · 1:125 · 176 × 138 × 67 cm</sub></td></tr>
-<tr><td width="50%"><a href="landmarks/Burg_Schnellenberg_Attendorn"><img src="docs/images/Burg_Schnellenberg_Attendorn/hero.jpg" alt="Burg Schnellenberg, Attendorn"></a><br><b>Burg Schnellenberg</b>, Attendorn<br><sub>95,316 parts · 1:125 · 178 × 106 × 52 cm</sub></td><td width="50%"><a href="landmarks/Wiesenkirche_Soest"><img src="docs/images/Wiesenkirche_Soest/hero.jpg" alt="Wiesenkirche, Soest"></a><br><b>Wiesenkirche</b>, Soest<br><sub>56,945 parts · 1:63 · 123 × 93 × 123 cm</sub></td></tr>
-<tr><td width="50%"><a href="landmarks/Burg_Altena"><img src="docs/images/Burg_Altena/hero.jpg" alt="Burg Altena, Altena"></a><br><b>Burg Altena</b>, Altena<br><sub>79,298 parts · 1:125 · 86 × 182 × 60 cm</sub></td></tr>
+<tr><td width="33%"><a href="landmarks/Unteres_Schloss_Siegen"><img src="docs/images/Unteres_Schloss_Siegen/hero.jpg" alt="Unteres Schloss, Siegen"></a><br><b>Unteres Schloss</b>, Siegen<br><sub>104,493 parts · 1:100 · 183 × 160 × 46 cm</sub></td><td width="33%"><a href="landmarks/Bonn_Markt_Beethoven"><img src="docs/images/Bonn_Markt_Beethoven/hero.jpg" alt="Markt und Beethoven-Haus, Bonn"></a><br><b>Markt und Beethoven-Haus</b>, Bonn<br><sub>70,364 parts · 1:100 · 190 × 154 × 38 cm</sub></td><td width="33%"><a href="landmarks/Drachenfels_Koenigswinter"><img src="docs/images/Drachenfels_Koenigswinter/hero.jpg" alt="Drachenfels & Drachenfelsbahn, Königswinter"></a><br><b>Drachenfels & Drachenfelsbahn</b>, Königswinter<br><sub>67,138 parts · 1:625 · 154 × 102 × 48 cm</sub></td></tr>
+<tr><td width="33%"><a href="landmarks/Aachen_Rathaus"><img src="docs/images/Aachen_Rathaus/hero.jpg" alt="Rathaus am Markt, Aachen"></a><br><b>Rathaus am Markt</b>, Aachen<br><sub>43,500 parts · 1:75 · 154 × 102 × 85 cm</sub></td><td width="33%"><a href="landmarks/Bruchhauser_Steine_Olsberg"><img src="docs/images/Bruchhauser_Steine_Olsberg/hero.jpg" alt="Bruchhauser Steine, Olsberg"></a><br><b>Bruchhauser Steine</b>, Olsberg<br><sub>120,141 parts · 1:260 · 176 × 180 × 76 cm</sub></td><td width="33%"><a href="landmarks/Burg_Altena"><img src="docs/images/Burg_Altena/hero.jpg" alt="Burg Altena, Altena"></a><br><b>Burg Altena</b>, Altena<br><sub>79,298 parts · 1:125 · 86 × 182 × 60 cm</sub></td></tr>
+<tr><td width="33%"><a href="landmarks/Burg_Schnellenberg_Attendorn"><img src="docs/images/Burg_Schnellenberg_Attendorn/hero.jpg" alt="Burg Schnellenberg, Attendorn"></a><br><b>Burg Schnellenberg</b>, Attendorn<br><sub>95,316 parts · 1:125 · 178 × 106 × 52 cm</sub></td><td width="33%"><a href="landmarks/ENC_Uni_Siegen"><img src="docs/images/ENC_Uni_Siegen/hero.jpg" alt="Emmy-Noether-Campus, Siegen"></a><br><b>Emmy-Noether-Campus</b>, Siegen<br><sub>71,624 parts · 1:190 · 171 × 87 × 32 cm</sub></td><td width="33%"><a href="landmarks/Externsteine"><img src="docs/images/Externsteine/hero.jpg" alt="Externsteine, Horn-Bad Meinberg"></a><br><b>Externsteine</b>, Horn-Bad Meinberg<br><sub>48,179 parts · 1:250 · 154 × 102 × 35 cm</sub></td></tr>
+<tr><td width="33%"><a href="landmarks/Hermannsdenkmal_Detmold"><img src="docs/images/Hermannsdenkmal_Detmold/hero.jpg" alt="Hermannsdenkmal, Detmold"></a><br><b>Hermannsdenkmal</b>, Detmold<br><sub>45,642 parts · 1:63 · 154 × 102 × 109 cm</sub></td><td width="33%"><a href="landmarks/Koeln_Hohenzollernbruecke"><img src="docs/images/Koeln_Hohenzollernbruecke/hero.jpg" alt="Hohenzollernbrücke, Köln"></a><br><b>Hohenzollernbrücke</b>, Köln<br><sub>23,216 parts · 1:250 · 205 × 102 × 21 cm</sub></td><td width="33%"><a href="landmarks/Muengstener_Bruecke"><img src="docs/images/Muengstener_Bruecke/hero.jpg" alt="Müngstener Brücke, Solingen / Remscheid"></a><br><b>Müngstener Brücke</b>, Solingen / Remscheid<br><sub>75,610 parts · 1:150 · 154 × 102 × 78 cm</sub></td></tr>
+<tr><td width="33%"><a href="landmarks/Nikolaikirche_Siegen"><img src="docs/images/Nikolaikirche_Siegen/hero.jpg" alt="Nikolaikirche mit Krönchen, Siegen"></a><br><b>Nikolaikirche mit Krönchen</b>, Siegen<br><sub>69,245 parts · 1:50 · 154 × 102 × 119 cm</sub></td><td width="33%"><a href="landmarks/Oberes_Schloss_Siegen"><img src="docs/images/Oberes_Schloss_Siegen/hero.jpg" alt="Oberes Schloss, Siegen"></a><br><b>Oberes Schloss</b>, Siegen<br><sub>95,258 parts · 1:100 · 163 × 162 × 58 cm</sub></td><td width="33%"><a href="landmarks/Schanze_Winterberg"><img src="docs/images/Schanze_Winterberg/hero.jpg" alt="St.-Georg-Schanze, Winterberg"></a><br><b>St.-Georg-Schanze</b>, Winterberg<br><sub>68,985 parts · 1:125 · 179 × 99 × 81 cm</sub></td></tr>
+<tr><td width="33%"><a href="landmarks/Schloss_Bruehl"><img src="docs/images/Schloss_Bruehl/hero.jpg" alt="Schloss Augustusburg, Brühl"></a><br><b>Schloss Augustusburg</b>, Brühl<br><sub>30,965 parts · 1:156 · 154 × 102 × 25 cm</sub></td><td width="33%"><a href="landmarks/Schloss_Burg_Solingen"><img src="docs/images/Schloss_Burg_Solingen/hero.jpg" alt="Schloss Burg, Solingen"></a><br><b>Schloss Burg</b>, Solingen<br><sub>120,596 parts · 1:125 · 142 × 163 × 59 cm</sub></td><td width="33%"><a href="landmarks/Sparrenburg_Bielefeld"><img src="docs/images/Sparrenburg_Bielefeld/hero.jpg" alt="Sparrenburg, Bielefeld"></a><br><b>Sparrenburg</b>, Bielefeld<br><sub>113,561 parts · 1:125 · 176 × 138 × 67 cm</sub></td></tr>
+<tr><td width="33%"><a href="landmarks/Wiesenkirche_Soest"><img src="docs/images/Wiesenkirche_Soest/hero.jpg" alt="Wiesenkirche, Soest"></a><br><b>Wiesenkirche</b>, Soest<br><sub>56,945 parts · 1:63 · 123 × 93 × 123 cm</sub></td></tr>
 </table>
 <!-- /landmarks -->
 
@@ -54,17 +60,32 @@ More in [docs/PIPELINE.md](docs/PIPELINE.md).
 ## Exactly the same model, every time
 
 A rebuild is only worth something if it is the *same* model. For every landmark, Brick re-ran the modelling and brick
-stages from the recorded inputs and compared the results with the originals:
+stages (and, where the model has one, the stud-path repair that makes every part reachable from the base) from the
+recorded inputs and compared the results with the originals:
 
-| Landmark | Model arrays | LDraw file | Parts list | Environment |
-|---|---|---|---|---|
-| Burg Altena | identical | identical | identical | laptop |
-| Wiesenkirche Soest | identical | identical | identical | laptop |
-| Burg Schnellenberg | identical | identical | identical | laptop |
-| Sparrenburg | identical | identical | identical | laptop |
-| Schloss Burg | identical | identical | identical | laptop |
-| Emmy-Noether-Campus | identical | identical | identical | cluster |
-| Unteres Schloss | identical | identical | identical | cluster |
+<!-- verified -->
+| Landmark | Parts | Stages re-run | Model arrays | LDraw file | Parts list | Environment |
+|---|---:|---|---|---|---|---|
+| [Bruchhauser Steine, Olsberg](landmarks/Bruchhauser_Steine_Olsberg) | 120,141 | stylize, bricks | identical | identical | identical | cluster |
+| [Burg Altena, Altena](landmarks/Burg_Altena) | 79,298 | stylize, bricks | identical | identical | identical | laptop |
+| [Burg Schnellenberg, Attendorn](landmarks/Burg_Schnellenberg_Attendorn) | 95,316 | stylize, bricks | identical | identical | identical | laptop |
+| [Drachenfels & Drachenfelsbahn, Königswinter](landmarks/Drachenfels_Koenigswinter) | 67,138 | stylize, bricks | identical | identical | identical | cluster |
+| [Emmy-Noether-Campus, Siegen](landmarks/ENC_Uni_Siegen) | 71,624 | stylize, bricks, connect, recolour | identical | identical | identical | cluster |
+| [Externsteine, Horn-Bad Meinberg](landmarks/Externsteine) | 48,179 | stylize, bricks | identical | identical | identical | cluster |
+| [Hermannsdenkmal, Detmold](landmarks/Hermannsdenkmal_Detmold) | 45,642 | stylize, bricks, connect | identical | identical | identical | cluster |
+| [Hohenzollernbrücke, Köln](landmarks/Koeln_Hohenzollernbruecke) | 23,216 | stylize, bricks, connect | identical | identical | identical | cluster |
+| [Markt und Beethoven-Haus, Bonn](landmarks/Bonn_Markt_Beethoven) | 70,364 | stylize, compose, bricks | identical | identical | identical | cluster |
+| [Müngstener Brücke, Solingen / Remscheid](landmarks/Muengstener_Bruecke) | 75,610 | stylize, bricks | identical | identical | identical | cluster |
+| [Nikolaikirche mit Krönchen, Siegen](landmarks/Nikolaikirche_Siegen) | 69,245 | stylize, bricks | identical | identical | identical | cluster |
+| [Oberes Schloss, Siegen](landmarks/Oberes_Schloss_Siegen) | 95,258 | stylize, bricks, connect | identical | identical | identical | cluster |
+| [Rathaus am Markt, Aachen](landmarks/Aachen_Rathaus) | 43,500 | stylize, bricks, connect | identical | identical | identical | cluster |
+| [Schloss Augustusburg, Brühl](landmarks/Schloss_Bruehl) | 30,965 | bricks, connect | identical | identical | identical | cluster |
+| [Schloss Burg, Solingen](landmarks/Schloss_Burg_Solingen) | 120,596 | stylize, bricks, connect | identical | identical | identical | laptop |
+| [Sparrenburg, Bielefeld](landmarks/Sparrenburg_Bielefeld) | 113,561 | stylize, bricks | identical | identical | identical | laptop |
+| [St.-Georg-Schanze, Winterberg](landmarks/Schanze_Winterberg) | 68,985 | stylize, bricks | identical | identical | identical | cluster |
+| [Unteres Schloss, Siegen](landmarks/Unteres_Schloss_Siegen) | 104,493 | stylize, bricks | identical | identical | identical | cluster |
+| [Wiesenkirche, Soest](landmarks/Wiesenkirche_Soest) | 56,945 | stylize, bricks | identical | identical | identical | laptop |
+<!-- /verified -->
 
 How: each recipe lists every pipeline file with its SHA-256, so `brick` assembles exactly the code that made the
 model (shared modules from [`brick/core`](brick/core), landmark-specific ones from `landmarks/<slug>/pipeline/`). The
@@ -150,9 +171,11 @@ window axes and towers are modelled by hand in the landmark's `stylize.py`, chec
 
 ## Development
 
-Seven landmarks in four days, each one adding to the pipeline: Burg Altena brought the terrain and the trees,
+The landmarks came in four days, each one adding to the pipeline: Burg Altena brought the terrain and the trees,
 the Wiesenkirche the rotated grid and the tracery spires, Burg Schnellenberg the LiDAR-built walls, Schloss Burg the
-half-timbering, the Unteres Schloss the window axes and façade details. The story, with what each model added and
+half-timbering, the Unteres Schloss the window axes and façade details; then rocks as true 3D, bridges as steel truss,
+a statue from the photo mesh, two partial models composed into one, and a repair that gives every part a stud path
+to the base. The story, with what each model added and
 how it was built with Claude Code, is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Data and licences

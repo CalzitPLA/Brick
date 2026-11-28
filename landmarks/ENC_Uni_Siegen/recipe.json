@@ -6,8 +6,8 @@
  "kind": "campus",
  "lat": 50.87382,
  "lon": 8.00639,
- "built": "2026-11-27",
- "parts": 68990,
+ "built": "2026-11-28",
+ "parts": 71624,
  "scale": "1:190",
  "size": "171 × 87 × 32 cm",
  "stud_m": 1.5,
@@ -49,7 +49,11 @@
   },
   {
    "name": "mesh",
-   "cmd": "$PY pipeline/fetch_mesh.py data/mesh 429910 5636180 430260 5636360 && $PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 429910 5636180 430260 5636360 40"
+   "cmd": "$PY pipeline/fetch_mesh.py data/mesh 429910 5636180 430260 5636360"
+  },
+  {
+   "name": "mesh2",
+   "cmd": "$PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 429910 5636180 430260 5636360 40"
   },
   {
    "name": "voxelize",
@@ -66,6 +70,14 @@
   {
    "name": "bricks",
    "cmd": "$PY pipeline/bricks.py work/model.npz output"
+  },
+  {
+   "name": "connect",
+   "cmd": "$PY pipeline/fix_connectivity.py ."
+  },
+  {
+   "name": "recolour",
+   "cmd": "$PY pipeline/birch_trunks.py $(ls -d work/connectivity_backup_* | tail -1) --apply"
   },
   {
    "name": "render",
@@ -158,7 +170,7 @@
    "from": "landmark"
   },
   "site_template.html": {
-   "sha256": "84d1345b873280b48bc106b415c3edaf5a4bc311607a5f8c4df159606211fa37",
+   "sha256": "cebdfeaa45acff33be474e88901e92327267c195a54a3a05c585a223010ed495",
    "from": "landmark"
   },
   "stylize.py": {
@@ -172,6 +184,14 @@
   "web_template.html": {
    "sha256": "402f92d6e0a2279285039add557fe53dd435fb93b3f78e4a3101e49a2fde772a",
    "from": "core"
+  },
+  "fix_connectivity.py": {
+   "sha256": "2c941b5a7884c1d3c1a4db7d2928a7fe70f7cf87410bfac2468b25824bc9231e",
+   "from": "landmark"
+  },
+  "birch_trunks.py": {
+   "sha256": "a023454e0c0651a94174a65a264cb8bb104dcdc6e2a6fb589c5d3f9f896df64f",
+   "from": "landmark"
   }
  },
  "reference": {
@@ -188,8 +208,8 @@
    "tlab": "61ce5b0fe88a234a5c8fb6739be0bd9493262f7f6f56b7f6b93e3592f11c87a2:int32:[210, 97]",
    "z_cut": "96735c8473e2604d7ef6b8a1b8b4584b182924dfbae5ed176c93fcd41fba7146:float64:[]"
   },
-  "output/enc_uni_siegen.ldr": "b2db470e994a9e2ff02612d79b770f9872d12ee0b84fbfb13e6bd6b4c1537319",
-  "output/parts_list.csv": "181357f33fe65d7c2a717724677cc7171bcad034c44d3635374984b7d8b12ced"
+  "output/enc_uni_siegen.ldr": "96cfd33f29c0e358f8095f6c0171ad2ace9387c4fd4456f3d60335bf73248109",
+  "output/parts_list.csv": "5455089a9370e7baa034ac05a5aca392a861a512e18326f54fe227589d969a9a"
  },
  "ldr": "enc_uni_siegen.ldr",
  "renders": [
@@ -210,11 +230,19 @@
   "numpy": "1.26.4",
   "scipy": "1.10.1"
  },
+ "verify": [
+  "stylize",
+  "bricks",
+  "connect",
+  "recolour"
+ ],
  "verified": {
   "date": "2026-11-28",
   "stages": [
    "stylize",
-   "bricks"
+   "bricks",
+   "connect",
+   "recolour"
   ],
   "result": "byte-identical: every model array, the LDraw file and the parts list"
  },

@@ -1,0 +1,67 @@
+{
+ "name": "Bruchhauser Steine",
+ "title": "BRUCHHAUSER STEINE",
+ "slug": "bruchhauser_steine_olsberg",
+ "site_dir": "Bruchhauser_Steine_Olsberg",
+ "frame": {
+  "x0": 468242.0,
+  "y0": 5685785.0,
+  "theta_deg": 0.0
+ },
+ "xa": -226.8,
+ "ya": -224.7,
+ "nx": 216,
+ "ny": 214,
+ "stud_m": 2.1,
+ "z0": 566.0,
+ "nz": 238,
+ "mesh_dir": "data/mesh",
+ "cloud": "cache/cloud.npz",
+ "lidar": "cache/lidar_crop.npy",
+ "dgm": [
+  "data/dgm1/dgm1_32_468_5686_1_nw_2021.tif",
+  "data/dgm1/dgm1_32_468_5685_1_nw_2021.tif"
+ ],
+ "dgm_origin": [
+  468000.0,
+  5687000.0
+ ],
+ "osm_paths": "data/osm/area.json",
+ "z_cut": 569.2,
+ "rocks": {
+  "Feldstein": [
+   468170,
+   5685618
+  ],
+  "Ravenstein": [
+   468057,
+   5685798
+  ],
+  "Goldstein": [
+   468406,
+   5685837
+  ],
+  "Bornstein": [
+   468362,
+   5685955
+  ]
+ },
+ "rock_osm_ids": [
+  438461484,
+  438461485,
+  438461486,
+  438461487,
+  438462978,
+  438461473,
+  438461474,
+  1093653245,
+  438461472,
+  438462977
+ ],
+ "celtic_wall_id": 1198611357,
+ "summit_fence_id": 687228912,
+ "tree_clear_m": [
+  7.0,
+  4.0
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "slug": "Hermannsdenkmal_Detmold",
+ "name": "Hermannsdenkmal",
+ "place": "Detmold",
+ "region": "Lippe",
+ "kind": "denkmal",
+ "lat": 51.91156,
+ "lon": 8.83923,
+ "built": "2026-11-28",
+ "parts": 45642,
+ "scale": "1:63",
+ "size": "154 × 102 × 109 cm",
+ "stud_m": 0.5,
+ "grid": {
+  "frame": {
+   "x0": 488958.5,
+   "y0": 5751224.0,
+   "theta_deg": 0.0
+  },
+  "xa": -64.0,
+  "ya": -39.5,
+  "nx": 188,
+  "ny": 117,
+  "z0": 366.0,
+  "nz": 378
+ },
+ "data": {
+  "dgm1": [
+   "dgm1_32_488_5751_1_nw_2022.tif"
+  ],
+  "lod2": [],
+  "lidar": [
+   "3dm_32_488_5751_1_nw.laz",
+   "3dm_32_489_5751_1_nw.laz"
+  ],
+  "osm": {
+   "area.json": "d5d1b3f6bcd503a389bb907c64a75ae255efaf0519e1223595cb442aa93566de"
+  }
+ },
+ "stages": [
+  {
+   "name": "lidar_crop",
+   "cmd": "$PY pipeline/crop_lidar.py data/lidar/3dm_32_488_5751_1_nw.laz,data/lidar/3dm_32_489_5751_1_nw.laz cache/lidar_crop.npy 488850 5751130 489110 5751320"
+  },
+  {
+   "name": "mesh",
+   "cmd": "$PY pipeline/fetch_mesh.py data/mesh 488870 5751150 489090 5751300"
+  },
+  {
+   "name": "mesh2",
+   "cmd": "$PY pipeline/mesh_to_points.py data/mesh cache/cloud.npz 488870 5751150 489090 5751300 64"
+  },
+  {
+   "name": "voxelize",
+   "cmd": "$PY pipeline/voxelize.py pipeline/config.json cache/vox.npz"
+  },
+  {
+   "name": "stylize",
+   "cmd": "$PY pipeline/stylize.py pipeline/config.json cache/vox.npz work/model.npz"
+  },
+  {
+   "name": "bricks",
+   "cmd": "$PY pipeline/bricks.py work/model.npz output"
+  },
+  {
+   "name": "connect",
+   "cmd": "$PY pipeline/fix_connectivity.py ."
+  },
+  {
+   "name": "render",
+   "cmd": "$BLENDER -b --python pipeline/render_blender.py -- output hero,figur,sockel,ost,overview,top 128 2400 1350"
+  },
+  {
+   "name": "guide",
+   "cmd": "$PY pipeline/layer_guide.py output output/renders/render_hero.png"
+  },
+  {
+   "name": "site",
+   "cmd": "$PY pipeline/make_site.py output"
+  },
+  {
+   "name": "play",
+   "cmd": "$PY pipeline/add_buildup_play.py --apply ."
+  }
+ ],
+ "pipeline": {
+  "bricks.py": {
+   "sha256": "c8a5f5f879d577a6bf74adaac0a7cab9fbcdda089ecbe5000f09cf3b9f364960",
+   "from": "landmark"
+  },
+  "config.json": {
+   "sha256": "769579270da47f637cc43dbbcf0f2b7449b47dde56ec4e55768126c3b20c285a",
+   "from": "landmark"
+  },
+  "crop_lidar.py": {
+   "sha256": "db878cc9b08ee0ffbdda15ea20466982b648928892283722a98ff45a6ed21a84",
+   "from": "core"
+  },
+  "fetch_mesh.py": {
+   "sha256": "a4c72d141122bfe0e3b87787e9346ee2021071c6820cb693734a6c98913a093d",
+   "from": "landmark"
+  },
+  "frame.py": {
+   "sha256": "80cd76afee239a621dc1d6ae0c706ce113fb669e0287aab7971370d53b8af484",
+   "from": "core"
+  },
+  "layer_guide.py": {
+   "sha256": "9247895c38bb3a2780ba6465e3cf8ad2f0c72b1c1e962187ce75de7e4f891dfa",
+   "from": "landmark"
+  },
+  "ldraw_lib.py": {
+   "sha256": "63da19490d2bc7f66a8927d2bdf86be94eec509dfa8947798b92f6a3e65f4873",
+   "from": "core"
+  },
+  "lidar_crop.py": {
+   "sha256": "413fd9e6b2394caad9f6cdfdfef0627487d8e72974c184e9b02c4a9ac5439194",
+   "from": "landmark"
+  },
+  "lod2.py": {
+   "sha256": "fa09233ca47ef78e90bc67911809b96c2b7469502dc959b3b42257737c45cc9a",
+   "from": "core"
+  },
+  "lod2_raster.py": {
+   "sha256": "a30d8fc2ce7df011bc1c9055d57357f292387930d6afb28d6eeb1b6253a808ad",
+   "from": "landmark"
+  },
+  "make_site.py": {
+   "sha256": "a8e72f1b613fb6685f963669501ddc242044fb8da7b69c968c1dc0cb698dd3b7",
+   "from": "landmark"
+  },
+  "make_web.py": {
+   "sha256": "b955cae495c3d2b26db2b14a1ab588e0acd26fdcf04121b043a3fca81cef072a",
+   "from": "core"
+  },
+  "mesh_to_points.py": {
+   "sha256": "7884b3823688b67c50233d73cc0ed7361dcbc6bef3ad237568b3f732ad87e29c",
+   "from": "core"
+  },
+  "names_de.py": {
+   "sha256": "ff2b1e59a6690d238ef029af0652f08c613626a7ff5886cf28e183ff5e1ff430",
+   "from": "landmark"
+  },
+  "osm_list.py": {
+   "sha256": "56f5e929a87f765639dc71eaf66b3aadf2d0abf5a985866ff35c0615acc8512d",
+   "from": "landmark"
+  },
+  "osm_to_json.py": {
+   "sha256": "f6eefa5ae2603bbbb74f1aa010f1214446bd08a3fdf07d015a143e916f720afc",
+   "from": "landmark"
+  },
+  "overview.py": {
+   "sha256": "144c611a79840631994a51eb044bd2b22533e3859a02e26e14e52cc1c7ffa86d",
+   "from": "core"
+  },
+  "palette.py": {
+   "sha256": "234321b392a34bbb26d16e0c67b0c18c6b01744eb44b165240bbc1667744fb54",
+   "from": "landmark"
+  },
+  "peek_area.py": {
+   "sha256": "d43dfb154323e06371face4b9b26d289f9392e7a296cc252edc5b5dc1bf9f1c0",
+   "from": "landmark"
+  },
+  "peek_crop.py": {
+   "sha256": "67ab0f12ccc927c7a81a0979f45a08b25bf5d035aacd38815f157241eb84e7fd",
+   "from": "core"
+  },
+  "peek_fig.py": {
+   "sha256": "72df0da115fe976199af02eedeb450802112a5a59055ec3894e7bed6a7960d7c",
+   "from": "landmark"
+  },
+  "peek_model.py": {
+   "sha256": "2a4950188abe8aec6de9d20c1cf75d5323e2346b960cefa9b8fb5f45fc9d9653",
+   "from": "core"
+  },
+  "peek_statue.py": {
+   "sha256": "7ee0ec1e86525ab2ba642c628e24aaff27168cd1d8dbdf585f2b4002278955b1",
+   "from": "landmark"
+  },
+  "peek_vox.py": {
+   "sha256": "551a7f261b82fff885e28e7511bce4283554a2d7b329fb0895bad79a23df4ae8",
+   "from": "landmark"
+  },
+  "preview.py": {
+   "sha256": "e9a41b84401b807422deb5bd9fd071f3217b44a79be19462b516246526aa31c1",
+   "from": "core"
+  },
+  "render_blender.py": {
+   "sha256": "b30713e199fbc825f7a176e1aff0dfb28122885ce8e92f3fba0e7b845e48201a",
+   "from": "landmark"
+  },
+  "site_config.json": {
+   "sha256": "e95dd2615d3a5e0fa6dabf529342c5f09aa54e805c2be248bd844a16386c0171",
+   "from": "landmark"
+  },
+  "site_template.html": {
+   "sha256": "116482d8cee52bb6fbf293a0df28ac1eeb7b87ee7ffb3ab2e0388fd07c19c7a5",
+   "from": "landmark"
+  },
+  "stylize.py": {
+   "sha256": "49a2218bd8767843cf7ab129065553a4ef3931a963cf934cc1b0b0adf65ffbab",
+   "from": "landmark"
+  },
+  "voxelize.py": {
+   "sha256": "eb62bed6d6dbfbfe8f9cb66cac7848dda844425bbf8262fc75bb833d95f8586a",
+   "from": "core"
+  },
+  "web_template.html": {
+   "sha256": "402f92d6e0a2279285039add557fe53dd435fb93b3f78e4a3101e49a2fde772a",
+   "from": "core"
+  },
+  "fix_connectivity.py": {
+   "sha256": "2c941b5a7884c1d3c1a4db7d2928a7fe70f7cf87410bfac2468b25824bc9231e",
+   "from": "landmark"
+  },
+  "add_buildup_play.py": {
+   "sha256": "86501411f2fe0d9acff6032c734d4d0a73cc25f36d1af3013d62e16da2ce4260",
+   "from": "landmark"
+  }
+ },
+ "reference": {
+  "model.npz": {
+   "code": "753eddc34da9d1001538c480bb823cd2a14d99de9705fb564fe3be69e406adc3:int16:[192, 128, 353]",
+   "foot": "afd43f1a49e9a3becabd01bc75315d464eebce37102cb76d72f34a9aae605c09:bool:[188, 117]",
+   "kind": "db4cf333ea2a95181c3e780c364093254eafdcd18d0cc84e449a43e77d277937:uint8:[192, 128, 353]",
+   "mat": "de3cffc57f7e5974f14d68a3d460901291eb65877cf493d415cfd9ac267aedf9:uint8:[192, 128, 353]",
+   "meta": "2a3a44c5c228747894c90b2253701e344080b570954011b778fa7ea4e1f6f2f5:<U176:[]",
+   "origin": "1e3f859929a05c9fd10a4b06b97d81d867cffff6a55aab3e712a2a333f758d01:int64:[3]",
+   "plinth": "23d7f42b1cdc1f0d492ebd756ed0fe8003995dda554d99418d47a81813650207:int64:[]",
+   "seg": "4f420e629afbfe7325153c88778154eb7fe8acb40369c26887863009dbae926c:int32:[188, 117]",
+   "z_cut": "ebb6cd153de83905e81fcc7342d03fde86876f21aecbaf9b87188c299a13f7fe:float64:[]"
+  },
+  "output/hermannsdenkmal_detmold.ldr": "eec3bd45e667fab0ec0f66945bce647fc8983df19bb6490aef491d4caff53f63",
+  "output/parts_list.csv": "6e6f6284e62f04a88063b18473e381501fd9e203b32736d430ef1179b3226b9a"
+ },
+ "ldr": "hermannsdenkmal_detmold.ldr",
+ "renders": [
+  "figur",
+  "hero",
+  "ost",
+  "overview",
+  "sockel",
+  "top"
+ ],
+ "note": "",
+ "environment": {
+  "name": "cluster",
+  "requirements": "env/cluster.txt",
+  "python": "3.11.2",
+  "blender": "4.3.2",
+  "numpy": "1.26.4",
+  "scipy": "1.10.1"
+ },
+ "verify": [
+  "stylize",
+  "bricks",
+  "connect"
+ ],
+ "verified": {
+  "date": "2026-11-28",
+  "stages": [
+   "stylize",
+   "bricks",
+   "connect"
+  ],
+  "result": "byte-identical: every model array, the LDraw file and the parts list"
+ },
+ "web": "https://hexascan.de/Hermannsdenkmal_Detmold/"
+}

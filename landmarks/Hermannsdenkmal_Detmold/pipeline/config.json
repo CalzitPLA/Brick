@@ -1,0 +1,23 @@
+{
+ "name": "Hermannsdenkmal",
+ "title": "HERMANNSDENKMAL",
+ "slug": "hermannsdenkmal_detmold",
+ "site_dir": "Hermannsdenkmal_Detmold",
+ "frame": {"x0": 488958.5, "y0": 5751224.0, "theta_deg": 0.0},
+ "xa": -64.0,
+ "ya": -39.5,
+ "nx": 188,
+ "ny": 117,
+ "stud_m": 0.5,
+ "z0": 366.0,
+ "nz": 378,
+ "mesh_dir": "data/mesh",
+ "cloud": "cache/cloud.npz",
+ "lidar": "cache/lidar_crop.npy",
+ "dgm": ["data/dgm1/dgm1_32_488_5751_1_nw_2022.tif"],
+ "dgm_origin": [488000.0, 5752000.0],
+ "osm_paths": "data/osm/area.json",
+ "z_cut": 372.4,
+ "monument": [488958.5, 5751224.0],
+ "tree_clear_m": [7.0, 4.0]
+}

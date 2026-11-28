@@ -1,0 +1,10 @@
+{
+ "name": "Bonn \u2013 Markt, Altes Rathaus und Beethoven-Haus",
+ "title": "BONN",
+ "slug": "bonn_markt_beethoven",
+ "stud_m": 0.8,
+ "parts": [
+  "pipeline/config_A.json",
+  "pipeline/config_B.json"
+ ]
+}

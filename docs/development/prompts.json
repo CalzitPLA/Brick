@@ -83,15 +83,6 @@
   "prompt_index": 2
  },
  {
-  "timestamp": "2026-11-26T08:58:51.078Z",
-  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
-  "source": "typed",
-  "text": "add drachenfels and its popular zanhradbahn. add bruchhauser steine and schanze in winterberg. make it like a tourist attraction for NRW.",
-  "uuid": "d89e39ca-94f5-40a6-b610-283474b7ef87",
-  "prompt_index": 3
- },
- {
   "timestamp": "2026-11-27T07:46:23.600Z",
   "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
   "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
@@ -153,15 +144,6 @@
   "text": "ok work on further with unter schloss and oberes schloss",
   "uuid": "d9fe58c2-a044-44f5-ad32-2671719a186f",
   "prompt_index": 13
- },
- {
-  "timestamp": "2026-11-27T13:46:44.829Z",
-  "session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
-  "source": "typed",
-  "text": "i have to change location now, ensure it still runs, while this session is offline",
-  "uuid": "7b91732a-aa4b-48b0-bde3-0763427c6c1b",
-  "prompt_index": 14
  },
  {
   "timestamp": "2026-11-27T14:13:50.269Z",
@@ -302,7 +284,7 @@
  {
   "timestamp": "2026-11-28T07:16:56.281Z",
   "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
   "source": "typed",
   "text": "how is the state",
   "uuid": "8954714c-6487-4032-a90f-a8a15a8cc033",
@@ -320,7 +302,7 @@
  {
   "timestamp": "2026-11-28T07:25:46.372Z",
   "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
   "source": "queued",
   "text": "Skip the nikolai kirche",
   "uuid": "99e6e804-c8db-4722-bf52-b449e6dce35b",
@@ -329,7 +311,7 @@
  {
   "timestamp": "2026-11-28T07:25:46.373Z",
   "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
   "source": "queued",
   "text": "#",
   "uuid": "c3458c8a-82c9-44f2-9b3a-aaac08f1e1aa",
@@ -338,7 +320,7 @@
  {
   "timestamp": "2026-11-28T07:26:28.908Z",
   "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
   "source": "queued",
   "text": "save it for later",
   "uuid": "f0535191-0e10-43a2-ad42-952e4e803e1d",
@@ -347,7 +329,7 @@
  {
   "timestamp": "2026-11-28T07:26:43.814Z",
   "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
   "source": "queued",
   "text": "save it for later",
   "uuid": "f09038f7-d0bd-4142-b418-54747ff8c77c",
@@ -374,7 +356,7 @@
  {
   "timestamp": "2026-11-28T07:38:04.938Z",
   "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
   "source": "typed",
   "text": "move it up",
   "uuid": "4e6dd404-95bd-4cbd-9e72-636c8ddefa13",
@@ -383,7 +365,7 @@
  {
   "timestamp": "2026-11-28T07:39:04.402Z",
   "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
   "source": "answer",
   "question": "You also told me to move a Bonn build up. Which do you want?",
   "text": "build it after we hit our limit. i want to run it fully",
@@ -393,7 +375,7 @@
  {
   "timestamp": "2026-11-28T07:39:17.114Z",
   "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
   "source": "queued",
   "text": "after the reset",
   "uuid": "b9cc9f16-0f25-4a8a-b139-79f4c0920ecf",
@@ -420,7 +402,7 @@
  {
   "timestamp": "2026-11-28T07:59:04.216Z",
   "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
   "source": "slash-command",
   "text": "/upgrade",
   "uuid": "4e4f7640-1393-432f-9960-11f908b50bb3",
@@ -429,7 +411,7 @@
  {
   "timestamp": "2026-11-28T07:59:04.291Z",
   "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
   "source": "queued",
   "text": "run as many agents as needed",
   "uuid": "0f6344a7-479a-4882-95b1-bc8db9dd2d19",
@@ -438,7 +420,7 @@
  {
   "timestamp": "2026-11-28T07:59:08.595Z",
   "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
   "source": "queued",
   "text": "run as many agents as needed",
   "uuid": "0b7da6ee-679f-4440-8c24-4863c89983fe",
@@ -447,7 +429,7 @@
  {
   "timestamp": "2026-11-28T07:59:25.779Z",
   "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
   "source": "queued",
   "text": "ok",
   "uuid": "2bf69807-7454-48a4-aba8-228994d5342b",
@@ -465,7 +447,7 @@
  {
   "timestamp": "2026-11-28T08:00:06.648Z",
   "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
   "source": "queued",
   "text": "reconstruct on parallel",
   "uuid": "9c771c83-bc00-4300-8e2e-b1c8b8649287",
@@ -474,7 +456,7 @@
  {
   "timestamp": "2026-11-28T08:05:46.772Z",
   "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
-  "root_session": "2ab76508-ef9e-49db-9b96-00eceffdcd6e",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
   "source": "typed",
   "text": "run the nikolaikirche in parallel too. review with an agent what causes problems and create a troubleshooting and evolve the problem based onn that   knoiwledge",
   "uuid": "9e2bbec6-9fa2-4cb9-9ae2-f279e57fb71b",
@@ -497,5 +479,452 @@
   "text": "ok go on",
   "uuid": "c0f3d1cb-9eaa-43bc-919c-ba094430251c",
   "prompt_index": 12
+ },
+ {
+  "timestamp": "2026-11-28T08:51:45.159Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "typed",
+  "text": "yes. check the basdeplate building concecpt and include it maybe",
+  "uuid": "75f53542-d148-4dac-89d6-1f1fe90fe3c2",
+  "prompt_index": 38
+ },
+ {
+  "timestamp": "2026-11-28T08:53:06.228Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "präsentiere die baustation mit einer html präsentation.",
+  "uuid": "fed179e5-e45e-4967-b0ab-9603f6522329",
+  "prompt_index": 13
+ },
+ {
+  "timestamp": "2026-11-28T09:07:28.991Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "typed",
+  "text": "reconssssstr",
+  "uuid": "43335cd8-04c3-4e71-b8b6-3550aa4daa8d",
+  "prompt_index": 40
+ },
+ {
+  "timestamp": "2026-11-28T09:11:21.246Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "öffne das modell in freecad un zeige die BAuanleitung",
+  "uuid": "29e4d9de-eaf4-415a-b59d-5b6626d17bd0",
+  "prompt_index": 14
+ },
+ {
+  "timestamp": "2026-11-28T09:16:45.490Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "suggestion_accepted",
+  "text": "check the mesh bug centrally",
+  "uuid": "1b672c56-ffcd-4d89-bb73-cbb645ffe266",
+  "prompt_index": 41
+ },
+ {
+  "timestamp": "2026-11-28T09:19:46.814Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "queued",
+  "text": "richte alles für prusa ein.",
+  "uuid": "f2563c26-7b20-4e8f-9b3d-10cc9f04d0c8",
+  "prompt_index": 15
+ },
+ {
+  "timestamp": "2026-11-28T09:20:04.329Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "queued",
+  "text": "ich versuche die drucker des FabLAb in Siegen zu nutzen",
+  "uuid": "8c7ea74e-c291-4289-a956-ae1566b6ed40",
+  "prompt_index": 16
+ },
+ {
+  "timestamp": "2026-11-28T09:35:35.311Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "ist dies alles auf der webseite ?",
+  "uuid": "873d14f2-6ee0-486f-a87f-f4695f111964",
+  "prompt_index": 17
+ },
+ {
+  "timestamp": "2026-11-28T09:46:10.498Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "queued",
+  "text": "nehme es in den buisinessplan mit auf.",
+  "uuid": "8378fd7e-03bf-4074-865b-2e872e75c27c",
+  "prompt_index": 44
+ },
+ {
+  "timestamp": "2026-11-28T09:51:10.807Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "typed",
+  "text": "i cant find the file steinproduktion",
+  "uuid": "7d33251a-25d3-4e17-b418-2f00d823b249",
+  "prompt_index": 45
+ },
+ {
+  "timestamp": "2026-11-28T09:55:47.061Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "typed",
+  "text": "erstelle ein freecad-model einer basisform, nutze hasco und dann erstelle verschiedenste formnester, bereite auch dies alles als kontent für die webseite vor.",
+  "uuid": "6f32683a-5e61-4cc1-aa93-dc59fda3af9c",
+  "prompt_index": 46
+ },
+ {
+  "timestamp": "2026-11-28T09:57:34.445Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "präsentiere mir die ergebnisse",
+  "uuid": "ef18a148-db1d-4a06-bd99-10c5c490ac1a",
+  "prompt_index": 19
+ },
+ {
+  "timestamp": "2026-11-28T10:03:28.395Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "make the game 3d and make a snowboarding game on the winterberg postwiese",
+  "uuid": "e92c7aaa-60df-477c-b4c7-9a52b85f8c70",
+  "prompt_index": 20
+ },
+ {
+  "timestamp": "2026-11-28T10:04:19.809Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "queued",
+  "text": "check the other agents work",
+  "uuid": "d22f067a-116a-42a1-b53e-3923fcd34a49",
+  "prompt_index": 21
+ },
+ {
+  "timestamp": "2026-11-28T10:26:42.393Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "lets play the game",
+  "uuid": "b5437636-fb60-464e-91f7-ce8fa1b99888",
+  "prompt_index": 22
+ },
+ {
+  "timestamp": "2026-11-28T11:13:35.427Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "suggestion_accepted",
+  "text": "fix it yourself",
+  "uuid": "9c943b9f-02cc-4f9a-bc1d-a93a8594b91a",
+  "prompt_index": 47
+ },
+ {
+  "timestamp": "2026-11-28T11:37:01.807Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "answer",
+  "question": "The mould page \"Eigene Steine – vom Werkzeug zum Baustein\" (HASCO base mould, 13 inserts, 3D viewer, STEP downloads, 38 MB) is ready.",
+  "text": "Menu item on every page (Recommended)",
+  "uuid": "b6b42e8d-b643-425b-8aaf-242247178f92",
+  "prompt_index": null
+ },
+ {
+  "timestamp": "2026-11-28T11:37:01.807Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "answer",
+  "question": "What should the button do?",
+  "text": "Remove the button (Recommended)",
+  "uuid": "b6b42e8d-b643-425b-8aaf-242247178f92",
+  "prompt_index": null
+ },
+ {
+  "timestamp": "2026-11-28T11:51:10.530Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "queued",
+  "text": "fgdaztbd",
+  "uuid": "be90b489-444a-469a-a621-2f5eede1bb07",
+  "prompt_index": 24
+ },
+ {
+  "timestamp": "2026-11-28T11:51:25.933Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "queued",
+  "text": "lade alles mit schlüssel auf dem cluster hoch",
+  "uuid": "be2e7ae5-13ab-4507-98f6-7d976b60a2cd",
+  "prompt_index": 25
+ },
+ {
+  "timestamp": "2026-11-28T12:18:30.074Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "typed",
+  "text": "add the trainbridge in werdohl (stone version) too.",
+  "uuid": "023ae1b4-83e0-425d-8def-441677771edc",
+  "prompt_index": 51
+ },
+ {
+  "timestamp": "2026-11-28T17:46:42.463Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "typed",
+  "text": "go on",
+  "uuid": "46855565-b46e-4484-ac85-f3775e2d06a7",
+  "prompt_index": 52
+ },
+ {
+  "timestamp": "2026-11-28T17:46:54.783Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "go on",
+  "uuid": "c2b01a49-af65-4467-98c6-877ddb746ff0",
+  "prompt_index": 28
+ },
+ {
+  "timestamp": "2026-11-28T17:51:32.284Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "queued",
+  "text": "ok",
+  "uuid": "decf93d2-f0a8-4db4-bec8-43fe48184e68",
+  "prompt_index": 53
+ },
+ {
+  "timestamp": "2026-11-28T17:51:37.136Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "queued",
+  "text": "ok",
+  "uuid": "fd386ee0-f20c-4bbf-92b5-8c4535468553",
+  "prompt_index": 29
+ },
+ {
+  "timestamp": "2026-11-28T18:05:44.636Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "typed",
+  "text": "go on",
+  "uuid": "fd4b9031-78fa-4c69-83c3-45bed9a0ae40",
+  "prompt_index": 54
+ },
+ {
+  "timestamp": "2026-11-28T18:05:52.043Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "ok",
+  "uuid": "9ee6662d-6a59-49ca-b42f-5f7a492f0bc9",
+  "prompt_index": 30
+ },
+ {
+  "timestamp": "2026-11-28T18:08:24.710Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "queued",
+  "text": "add cam simulations to the production. embed a g-code runner for the milling.",
+  "uuid": "87e191a8-181d-4615-8641-55039fc553ac",
+  "prompt_index": 31
+ },
+ {
+  "timestamp": "2026-11-28T18:09:00.648Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "typed",
+  "text": "reconstruct the kamel rock at luerdisser klippen.",
+  "uuid": "0627562c-904d-472c-9bc2-871a081556d5",
+  "prompt_index": 55
+ },
+ {
+  "timestamp": "2026-11-28T18:12:56.319Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "typed",
+  "text": "yes ith kamel is fine. ensure every page has the same header the titlepage has for navigation",
+  "uuid": "524a49af-21e4-4dae-8dd0-4ce6b1417884",
+  "prompt_index": 56
+ },
+ {
+  "timestamp": "2026-11-28T18:15:59.962Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "structure optimize the 3d printed parts with z88 and use for the infiil an orthotropic exchange modell. model with a isotropic shell.",
+  "uuid": "655f9b2a-5f9b-4105-962c-597fd6667328",
+  "prompt_index": 32
+ },
+ {
+  "timestamp": "2026-11-28T18:32:27.454Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "nimm die v2 aus dem Papierkorb und packe sie auf github.",
+  "uuid": "e0bf52cd-f51c-4654-8828-43a5011e4ab7",
+  "prompt_index": 33
+ },
+ {
+  "timestamp": "2026-11-28T18:34:25.990Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "run simultanious. use more agents.",
+  "uuid": "c6b91280-9b3a-4ee6-949b-09979a3c5fd2",
+  "prompt_index": 34
+ },
+ {
+  "timestamp": "2026-11-28T18:35:59.295Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "queued",
+  "text": "lets create the james web telescope out of lego and create a lightning of ouf lego. rebuild the gravitational particel observatory",
+  "uuid": "c282562e-ca03-409c-a83a-f6ad012200de",
+  "prompt_index": 35
+ },
+ {
+  "timestamp": "2026-11-28T18:37:28.165Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "answer",
+  "question": "Du hast den Start des FEM-Agenten abgebrochen. Welche Pakete soll ich jetzt starten (je ein Agent)?",
+  "text": "Astronomie & Physik, FEM & Statik, Z88 Druckteile, Chemie & Biologie",
+  "uuid": "776f5d08-1764-43ef-9c27-b2f8fa2ffcde",
+  "prompt_index": null
+ },
+ {
+  "timestamp": "2026-11-28T18:37:28.165Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "answer",
+  "question": "„lightning of lego“ – was ist gemeint?",
+  "text": "Beleuchtung",
+  "uuid": "776f5d08-1764-43ef-9c27-b2f8fa2ffcde",
+  "prompt_index": null
+ },
+ {
+  "timestamp": "2026-11-28T18:37:28.165Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "answer",
+  "question": "Welches Gravitationswellen-Observatorium soll nachgebaut werden?",
+  "text": "Einstein-Teleskop",
+  "uuid": "776f5d08-1764-43ef-9c27-b2f8fa2ffcde",
+  "prompt_index": null
+ },
+ {
+  "timestamp": "2026-11-28T18:37:28.165Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "answer",
+  "question": "Wie viele Agenten gleichzeitig? Der Laptop hat 7 GB RAM (davon ca. 2 GB frei); rechenintensive Schritte laufen nacheinander über eine Sperre.",
+  "text": "Alle gleichzeitig",
+  "uuid": "776f5d08-1764-43ef-9c27-b2f8fa2ffcde",
+  "prompt_index": null
+ },
+ {
+  "timestamp": "2026-11-28T18:39:23.758Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "queued",
+  "text": "create the möhnetalsperre and a wind powerplant. for energie engineering.",
+  "uuid": "eeee3419-3d28-487e-8df8-5e0ac0fef9c8",
+  "prompt_index": 57
+ },
+ {
+  "timestamp": "2026-11-28T18:40:20.190Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "queued",
+  "text": "create a model of the wildwald vosswinkel",
+  "uuid": "f9059686-ff59-4277-8568-a9cbb52f4f25",
+  "prompt_index": 58
+ },
+ {
+  "timestamp": "2026-11-28T18:56:50.247Z",
+  "session": "32040e5b-e070-484d-8042-faf17fdfa27c",
+  "root_session": "5f5b849e-476e-4afe-af7e-6685916aaa30",
+  "source": "typed",
+  "text": "auch CT kann auf kalypso gerechnet werden",
+  "uuid": "680483da-e036-4353-94cc-458dcf2e8fbb",
+  "prompt_index": 36
+ },
+ {
+  "timestamp": "2026-11-28T19:04:12.852Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "suggestion_accepted",
+  "text": "put the navigation on one line",
+  "uuid": "d8a54d88-e470-47a7-bb6b-d1e16bd6d538",
+  "prompt_index": 59
+ },
+ {
+  "timestamp": "2026-11-28T19:15:05.312Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "queued",
+  "text": "lasse auch solaranlage (auf einem Gebäude) nicht zu kurz kommen, ober sie und die beleuchtrung gehen wir zu dioden und der Festkörperphysik",
+  "uuid": "31346f23-7691-4382-97f5-af1cc4d2d505",
+  "prompt_index": 60
+ },
+ {
+  "timestamp": "2026-11-28T19:16:37.128Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "queued",
+  "text": "füge auch eine Bücherei hinzu. nutze ein altehrwürdiges gebäude. rekonstruiere auch ein Buch und schlage damit den Weg zum Fach Deutsch und Literatur allgemein. Rekonstruiere auch ein Botschaft und mache es International.",
+  "uuid": "8869fc4f-5642-4041-a203-00ad62df3f11",
+  "prompt_index": 61
+ },
+ {
+  "timestamp": "2026-11-28T19:23:19.160Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "queued",
+  "text": "reconstruct the reichstags building and use it democracy. use a platon bust and go into philosophie and mathematics.",
+  "uuid": "19d973b4-a32e-4fef-a646-7046f8e35457",
+  "prompt_index": 62
+ },
+ {
+  "timestamp": "2026-11-28T19:23:19.162Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "queued",
+  "text": "reconstruct a solar system. and create a freecadmodel to make it moveable. make it mechatronic",
+  "uuid": "ba39c16c-94f9-44ee-83b0-e6d754cccb71",
+  "prompt_index": 62
+ },
+ {
+  "timestamp": "2026-11-28T19:24:41.794Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "queued",
+  "text": "add a little programming challenge and a rendering challenge for informatics.",
+  "uuid": "380f6aa4-21e4-4e1f-9993-c180218b5326",
+  "prompt_index": 63
+ },
+ {
+  "timestamp": "2026-11-28T19:27:17.273Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "queued",
+  "text": "create one model off the hönnetal maybe a cave feldhofhöhle etc, were we explain geology.",
+  "uuid": "74395959-74de-4460-9157-e94ff4d78d96",
+  "prompt_index": 64
+ },
+ {
+  "timestamp": "2026-11-28T19:31:42.448Z",
+  "session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "root_session": "8d87d2d1-95cd-49ab-8d1a-d614cdf36b29",
+  "source": "typed",
+  "text": "go on",
+  "uuid": "54728c38-1ff0-4894-b0f4-0eaa6529530b",
+  "prompt_index": 65
  }
 ]

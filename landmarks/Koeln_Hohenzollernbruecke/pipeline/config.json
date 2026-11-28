@@ -1,0 +1,141 @@
+{
+ "name": "Hohenzollernbrücke",
+ "title": "HOHENZOLLERNBRÜCKE",
+ "slug": "koeln_hohenzollernbruecke",
+ "frame": {
+  "x0": 357079.001,
+  "y0": 5645282.07,
+  "theta_deg": -2.0
+ },
+ "xa": -252.0,
+ "ya": -117.0,
+ "nx": 252,
+ "ny": 116,
+ "stud_m": 2.0,
+ "z0": 36.0,
+ "nz": 72,
+ "mesh_dir": "data/mesh",
+ "cloud": "data/cloud.npz",
+ "lidar": "data/lidar_crop.npy",
+ "dgm": [
+  "data/dgm1/dgm1_32_356_5645_1_nw_2022.tif",
+  "data/dgm1/dgm1_32_357_5645_1_nw_2022.tif"
+ ],
+ "dgm_hstack": true,
+ "dgm_origin": [
+  356000.0,
+  5646000.0
+ ],
+ "osm_paths": "data/osm/area.json",
+ "z_cut": 37.6,
+ "bridge": {
+  "deck_top": 54.2,
+  "deck_bottom": 52.0,
+  "walk_top": 54.6,
+  "water": 39.2,
+  "planes_v": [
+   -14.3,
+   -5.2,
+   -3.0,
+   6.0,
+   8.0,
+   17.6
+  ],
+  "bridges": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "tracks_v": [
+   [
+    -12.3,
+    -8.4
+   ],
+   [
+    -1.1,
+    2.6
+   ],
+   [
+    10.3,
+    13.7
+   ]
+  ],
+  "walk_s": [
+   -20.0,
+   -16.0
+  ],
+  "walk_n": [
+   17.3,
+   21.5
+  ],
+  "arches": [
+   {
+    "name": "W",
+    "u0": -206.5,
+    "u1": -85.0,
+    "top": [
+     74.78,
+     0.003492,
+     -145.1
+    ],
+    "low": [
+     69.9,
+     0.0042,
+     -145.75
+    ],
+    "panels": 12
+   },
+   {
+    "name": "M",
+    "u0": -85.0,
+    "u1": 84.7,
+    "top": [
+     84.09,
+     0.003065,
+     0.16
+    ],
+    "low": [
+     78.6,
+     0.00355,
+     0.16
+    ],
+    "panels": 16
+   },
+   {
+    "name": "E",
+    "u0": 84.7,
+    "u1": 210.5,
+    "top": [
+     74.77,
+     0.003269,
+     147.55
+    ],
+    "low": [
+     70.0,
+     0.004,
+     147.6
+    ],
+    "panels": 12
+   }
+  ],
+  "piers_u": [
+   -84.5,
+   84.8
+  ],
+  "pier_half_u": 4.5,
+  "pier_v": [
+   -24.0,
+   25.0
+  ],
+  "pier_top": 52.0
+ }
+}

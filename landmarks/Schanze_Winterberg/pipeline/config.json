@@ -1,0 +1,28 @@
+{
+ "name": "St.-Georg-Schanze Winterberg",
+ "title": "ST.-GEORG-SCHANZE WINTERBERG",
+ "slug": "schanze_winterberg",
+ "frame": {"x0": 466156.62, "y0": 5671494.45, "theta_deg": 14.7},
+ "xa": -125.0,
+ "ya": -50.5,
+ "nx": 220,
+ "ny": 112,
+ "stud_m": 1.0,
+ "z0": 650.0,
+ "nz": 262,
+ "mesh_dir": "data/mesh",
+ "cloud": "work/cloud.npz",
+ "lidar": "work/lidar_crop.npy",
+ "dgm": ["data/dgm1/dgm1_32_466_5671_1_nw_2021.tif"],
+ "dgm_origin": [466000.0, 5672000.0],
+ "osm_paths": "data/osm/area.json",
+ "osm_nodes": "data/osm/nodes.json",
+ "z_cut": 652.4,
+ "jump": {
+  "inrun_osm": 189582369,
+  "landing_osm": 274235198,
+  "chairlift_osm": 48598963,
+  "takeoff_u": 4.0,
+  "takeoff_z": 708.5
+ }
+}

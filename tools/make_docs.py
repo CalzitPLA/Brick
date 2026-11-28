@@ -7,8 +7,13 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LM = os.path.join(ROOT, "landmarks")
-ORDER = ["Unteres_Schloss_Siegen", "ENC_Uni_Siegen", "Schloss_Burg_Solingen", "Sparrenburg_Bielefeld",
-         "Burg_Schnellenberg_Attendorn", "Wiesenkirche_Soest", "Burg_Altena"]
+FIRST = ["Unteres_Schloss_Siegen", "Bonn_Markt_Beethoven", "Drachenfels_Koenigswinter"]
+
+
+def order():
+    """All recipes: three highlights first, then by name."""
+    names = sorted(d for d in os.listdir(LM) if os.path.exists(os.path.join(LM, d, "recipe.json")))
+    return [n for n in FIRST if n in names] + [n for n in names if n not in FIRST]
 VIEW_NAMES = {"hero": "Hero", "overview": "Overview", "top": "From above"}
 
 
@@ -26,9 +31,11 @@ def landmark_readme(slug, r):
          "| Parts | Scale | Size (W × D × H) | 1 stud | Region | Built |",
          "|---:|---|---|---|---|---|",
          f"| **{n(r['parts'])}** | {r['scale']} | {r['size']} | {r['stud_m']} m | {r['region']} | {r['built']} |", "",
-         f"**Reproducible:** rebuilding from the recorded inputs gives the same model, byte for byte - "
-         f"{r['verified']['result']} (verified {r['verified']['date']}, {env['name']} environment: Python "
-         f"{env['python']}, NumPy {env['numpy']}, SciPy {env['scipy']}; pins in [`{env['requirements']}`](../../{env['requirements']})).", "",
+         (f"**Reproducible:** rebuilding from the recorded inputs gives the same model, byte for byte - "
+          f"{r['verified']['result']} (verified {r['verified']['date']}, stages {', '.join(r.get('verify') or ['stylize', 'bricks'])}; "
+          f"{env['name']} environment: Python {env['python']}, NumPy {env['numpy']}, SciPy {env['scipy']}; pins in "
+          f"[`{env['requirements']}`](../../{env['requirements']})).") if r.get("verified") else
+         "**Not verified yet.**", "",
          "## Rebuild", "",
          "```sh",
          f"python -m brick show {slug}",
@@ -65,16 +72,52 @@ def landmark_readme(slug, r):
     return "\n".join(L) + "\n"
 
 
+def fill(path, marker, text):
+    if not os.path.exists(path):
+        return
+    t = open(path, encoding="utf-8").read()
+    t = re.sub(rf"<!-- {marker} -->.*?<!-- /{marker} -->", lambda _: f"<!-- {marker} -->\n{text}\n<!-- /{marker} -->", t, flags=re.S)
+    open(path, "w", encoding="utf-8").write(t)
+
+
+def fill_blocks(recipes):
+    """Numbers and tables that follow from the recipes: badges, the verification table, the environments."""
+    rs = list(recipes.values())
+    parts = sum(r["parts"] or 0 for r in rs)
+    ok = [r for r in rs if r.get("verified")]
+    badges = (f'<img alt="{len(rs)} landmarks" src="https://img.shields.io/badge/landmarks-{len(rs)}-2b6cb0">\n'
+              f'<img alt="{n(parts)} parts" src="https://img.shields.io/badge/parts-{n(parts).replace(",", "%2C")}-2b6cb0">\n'
+              f'<img alt="rebuild: byte-identical" src="https://img.shields.io/badge/rebuild-{len(ok)}%2F{len(rs)}%20byte--identical-2f855a">')
+    fill(os.path.join(ROOT, "README.md"), "badges", badges)
+    rows = ["| Landmark | Parts | Stages re-run | Model arrays | LDraw file | Parts list | Environment |",
+            "|---|---:|---|---|---|---|---|"]
+    for s, r in sorted(recipes.items(), key=lambda kv: kv[1]["name"]):
+        v = r.get("verified")
+        mark = "identical" if v else "not yet verified"
+        rows.append(f"| [{r['name']}, {r['place']}](landmarks/{s}) | {n(r['parts'] or 0)} | "
+                    f"{', '.join(r.get('verify') or ['stylize', 'bricks'])} | {mark} | {mark} | {mark} | {r['environment']['name']} |")
+    table = "\n".join(rows)
+    fill(os.path.join(ROOT, "README.md"), "verified", table)
+    fill(os.path.join(ROOT, "docs", "REPRODUCIBILITY.md"), "verified", table.replace("](landmarks/", "](../landmarks/"))
+    envs = {}
+    for s, r in recipes.items():
+        envs.setdefault(r["environment"]["name"], (r["environment"], []))[1].append(r["name"])
+    erows = ["| Environment | Python | NumPy | SciPy | Landmarks |", "|---|---|---|---|---|"]
+    for name, (e, names) in sorted(envs.items()):
+        erows.append(f"| {name} | {e['python']} | {e['numpy']} | {e['scipy']} | {', '.join(sorted(names))} |")
+    fill(os.path.join(ROOT, "docs", "REPRODUCIBILITY.md"), "environments", "\n".join(erows))
+
+
 def main():
-    recipes = {s: json.load(open(os.path.join(LM, s, "recipe.json"))) for s in ORDER}
+    recipes = {s: json.load(open(os.path.join(LM, s, "recipe.json"))) for s in order()}
     for s, r in recipes.items():
         open(os.path.join(LM, s, "README.md"), "w", encoding="utf-8").write(landmark_readme(s, r))
     rows = ["<table>"]
     items = list(recipes.items())
-    for i in range(0, len(items), 2):
+    for i in range(0, len(items), 3):
         cells = []
-        for s, r in items[i:i + 2]:
-            cells.append(f'<td width="50%"><a href="landmarks/{s}"><img src="docs/images/{s}/hero.jpg" '
+        for s, r in items[i:i + 3]:
+            cells.append(f'<td width="33%"><a href="landmarks/{s}"><img src="docs/images/{s}/hero.jpg" '
                          f'alt="{r["name"]}, {r["place"]}"></a><br><b>{r["name"]}</b>, {r["place"]}<br>'
                          f'<sub>{n(r["parts"])} parts · {r["scale"]} · {r["size"]}</sub></td>')
         rows.append("<tr>" + "".join(cells) + "</tr>")
@@ -85,6 +128,7 @@ def main():
         t = open(readme, encoding="utf-8").read()
         t = re.sub(r"<!-- landmarks -->.*?<!-- /landmarks -->", lambda _: block, t, flags=re.S)
         open(readme, "w", encoding="utf-8").write(t)
+    fill_blocks(recipes)
     print(f"{len(recipes)} landmark READMEs")
 
 

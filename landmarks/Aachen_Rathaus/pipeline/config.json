@@ -1,0 +1,194 @@
+{
+ "name": "Rathaus Aachen",
+ "title": "RATHAUS AACHEN",
+ "slug": "aachen_rathaus",
+ "frame": {
+  "x0": 294404.0,
+  "y0": 5628990.0,
+  "theta_deg": -3.5
+ },
+ "xa": -56.0,
+ "ya": -33.5,
+ "nx": 188,
+ "ny": 116,
+ "stud_m": 0.6,
+ "z0": 166.0,
+ "nz": 280,
+ "mesh_dir": "data/mesh",
+ "cloud": "work/cloud.npz",
+ "lidar": "work/lidar_crop.npy",
+ "dgm": [
+  "data/dgm1/dgm1_32_294_5629_1_nw_2022.tif",
+  "data/dgm1/dgm1_32_294_5628_1_nw_2022.tif"
+ ],
+ "dgm_origin": [
+  294000.0,
+  5630000.0
+ ],
+ "osm_church": "data/osm/area.json",
+ "osm_paths": "data/osm/area.json",
+ "church_osm_id": 8068434,
+ "lod2": [
+  "data/lod2/LoD2_32_294_5628_1_NW.gml"
+ ],
+ "church_raster": "work/church.npz",
+ "rathaus": {
+  "lod2_main": "DENW39AL100045O6",
+  "lod2_postwagen": "DENW39AL10005WDu",
+  "north_facade_v": 2.6,
+  "central_bay": [
+   -7.4,
+   8.1,
+   5.2
+  ],
+  "osm_granusturm": 179396823,
+  "markt_centre": [
+   -22.88,
+   -8.37
+  ],
+  "markt_r": 8.4,
+  "markt_east": 3.5,
+  "shaft_r": 3.1,
+  "cone_top": 207.6,
+  "turret_centre": [
+   -22.5,
+   -22.0
+  ],
+  "turret_r": 2.2,
+  "turret_wall": 199.0,
+  "granus_walk": 202.0,
+  "osm_postwagen": 58458695,
+  "osm_fountain": 214484174,
+  "piers_north": [
+   -21.9,
+   -12.9,
+   -3.9,
+   5.4,
+   14.4
+  ],
+  "ne_corner": [
+   23.4,
+   1.9
+  ],
+  "ne_corner_top": 200.5,
+  "ne_corner_tip": 207.0,
+  "pinnacle_top": 199.6,
+  "z_north": {
+   "gf": [
+    178.6,
+    181.8
+   ],
+   "statues_low": [
+    182.6,
+    184.5
+   ],
+   "hall": [
+    185.6,
+    192.6
+   ],
+   "hall_transom": 189.2,
+   "statues_high": [
+    193.3,
+    195.4
+   ]
+  },
+  "door_north_u": 0.7,
+  "z_south": {
+   "arcade": [
+    173.5,
+    182.5
+   ],
+   "gf": [
+    175.5,
+    178.5
+   ],
+   "hall": [
+    185.5,
+    193.0
+   ],
+   "hall_transom": 189.0,
+   "oriel": [
+    184.5,
+    191.5
+   ]
+  },
+  "arcades_south": [
+   -10.65,
+   11.7
+  ],
+  "piers_south": [
+   -17.4,
+   -12.9,
+   -8.4,
+   9.3,
+   14.1,
+   18.6
+  ],
+  "south_wing": [
+   -5.2,
+   6.0,
+   -24.0
+  ],
+  "south_wing_pinnacles": [
+   -4.3,
+   5.1
+  ],
+  "pinnacle_top_south": 199.8,
+  "wing_pinnacle_top": 203.0,
+  "ridge_v": -9.0,
+  "dormer_rows": [
+   199.2,
+   203.0
+  ],
+  "dormer_u": [
+   -17.0,
+   18.0
+  ],
+  "dormer_step": 4.2,
+  "top": {
+   "gallery_z": 211.3,
+   "gallery_r": 3.1,
+   "lantern_r": 2.0,
+   "lantern": [
+    211.55,
+    216.2
+   ],
+   "crown_r": 3.0,
+   "eave_r": 3.3,
+   "eave_top": 217.6,
+   "spire_r0": 2.5,
+   "spire_top": 227.5,
+   "lucarne_z": 219.4,
+   "finial": [
+    228.9,
+    231.3
+   ]
+  },
+  "shaft_from": 205.4,
+  "shaft_window_z": 208.6,
+  "granus_turret_r": 1.2,
+  "granus_turret": [
+   200.0,
+   203.8,
+   208.6
+  ],
+  "granus_roof_top": 209.6,
+  "turret_cone": [
+   203.0,
+   207.4
+  ],
+  "postwagen_eave": 183.8,
+  "fountain": {
+   "bowl": [
+    2.1,
+    2.8
+   ],
+   "bowl_r": 2.0,
+   "statue": [
+    3.6,
+    5.6
+   ]
+  }
+ },
+ "z_cut": 169.0
+}

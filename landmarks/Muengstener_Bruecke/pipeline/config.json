@@ -1,0 +1,71 @@
+{
+ "name": "Müngstener Brücke",
+ "title": "MÜNGSTENER BRÜCKE",
+ "slug": "muengstener_bruecke",
+ "frame": {
+  "x0": 369495.792,
+  "y0": 5669317.754,
+  "theta_deg": -35.67
+ },
+ "xa": -112.8,
+ "ya": -69.6,
+ "nx": 188,
+ "ny": 116,
+ "stud_m": 1.2,
+ "z0": 94.24,
+ "nz": 248,
+ "mesh_dir": "data/mesh",
+ "cloud": "work/cloud.npz",
+ "lidar": "data/lidar_crop.npy",
+ "dgm": [
+  "data/dgm1/dgm1_32_369_5669_1_nw_2020.tif"
+ ],
+ "dgm_origin": [
+  369000.0,
+  5670000.0
+ ],
+ "osm_paths": "data/osm/area.json",
+ "z_cut": 96.16,
+ "bridge": {
+  "deck_top": 205.6,
+  "girder_bottom": 198.5,
+  "girder_v": 4.3,
+  "panel": 7.5,
+  "arch_coef": [
+   192.761,
+   -0.011056,
+   -9.12e-08
+  ],
+  "arch_spring_u": 77.5,
+  "rib_depth": 4.6,
+  "rib_v_crown": 3.5,
+  "rib_v_slope": 0.128,
+  "rib_z_crown": 193.0,
+  "tower_u": [
+   74.5,
+   90.0
+  ],
+  "tower_leg_v": [
+   15.4,
+   127.0,
+   4.5,
+   187.0
+  ],
+  "tower_struts": [
+   141.25,
+   152.0,
+   162.25,
+   173.75,
+   185.75
+  ],
+  "posts_u": [
+   30.0,
+   45.0
+  ],
+  "tracks_v": [
+   -1.8,
+   1.8
+  ],
+  "train_u": -6.0
+ }
+}

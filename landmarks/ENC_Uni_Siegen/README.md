@@ -4,9 +4,9 @@
 
 | Parts | Scale | Size (W × D × H) | 1 stud | Region | Built |
 |---:|---|---|---|---|---|
-| **68,990** | 1:190 | 171 × 87 × 32 cm | 1.5 m | Siegerland | 2026-11-27 |
+| **71,624** | 1:190 | 171 × 87 × 32 cm | 1.5 m | Siegerland | 2026-11-28 |
 
-**Reproducible:** rebuilding from the recorded inputs gives the same model, byte for byte - byte-identical: every model array, the LDraw file and the parts list (verified 2026-11-28, cluster environment: Python 3.11.2, NumPy 1.26.4, SciPy 1.10.1; pins in [`env/cluster.txt`](../../env/cluster.txt)).
+**Reproducible:** rebuilding from the recorded inputs gives the same model, byte for byte - byte-identical: every model array, the LDraw file and the parts list (verified 2026-11-28, stages stylize, bricks, connect, recolour; cluster environment: Python 3.11.2, NumPy 1.26.4, SciPy 1.10.1; pins in [`env/cluster.txt`](../../env/cluster.txt)).
 
 ## Rebuild
 
@@ -37,17 +37,20 @@ Geobasis NRW data: Datenlizenz Deutschland – Zero – 2.0.
 
 ## Pipeline
 
-23 files. Shared with [`brick/core`](../../brick/core): `bricks.py`, `crop_lidar.py`, `fetch_mesh.py`, `frame.py`, `layer_guide.py`, `ldraw_lib.py`, `lod2.py`, `lod2_raster.py`, `make_web.py`, `mesh_to_points.py`, `overview.py`, `peek_model.py`, `preview.py`, `voxelize.py`, `web_template.html`.
-Its own, in [`pipeline/`](pipeline): `config.json`, `make_site.py`, `names_de.py`, `palette.py`, `render_blender.py`, `site_config.json`, `site_template.html`, `stylize.py`.
+25 files. Shared with [`brick/core`](../../brick/core): `bricks.py`, `crop_lidar.py`, `fetch_mesh.py`, `frame.py`, `layer_guide.py`, `ldraw_lib.py`, `lod2.py`, `lod2_raster.py`, `make_web.py`, `mesh_to_points.py`, `overview.py`, `peek_model.py`, `preview.py`, `voxelize.py`, `web_template.html`.
+Its own, in [`pipeline/`](pipeline): `config.json`, `make_site.py`, `names_de.py`, `palette.py`, `render_blender.py`, `site_config.json`, `site_template.html`, `stylize.py`, `fix_connectivity.py`, `birch_trunks.py`.
 
 | Stage | Command |
 |---|---|
 | lidar_crop | `$PY pipeline/crop_lidar.py data/lidar/3dm_32_429_5636_1_nw.laz,data/lidar/3dm_32_430_5636_1_nw.laz work/lidar_crop.npy 429900 5636170 430270 5636370` |
-| mesh | `$PY pipeline/fetch_mesh.py data/mesh 429910 5636180 430260 5636360 && $PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 429910 5636180 430260 5636360 40` |
+| mesh | `$PY pipeline/fetch_mesh.py data/mesh 429910 5636180 430260 5636360` |
+| mesh2 | `$PY pipeline/mesh_to_points.py data/mesh work/cloud.npz 429910 5636180 430260 5636360 40` |
 | voxelize | `$PY pipeline/voxelize.py pipeline/config.json work/vox.npz` |
 | lod2 | `$PY pipeline/lod2_raster.py pipeline/config.json work/lod2.npz` |
 | stylize | `$PY pipeline/stylize.py pipeline/config.json work/vox.npz work/model.npz` |
 | bricks | `$PY pipeline/bricks.py work/model.npz output` |
+| connect | `$PY pipeline/fix_connectivity.py .` |
+| recolour | `$PY pipeline/birch_trunks.py $(ls -d work/connectivity_backup_* | tail -1) --apply` |
 | render | `$BLENDER -b --python pipeline/render_blender.py -- output hero,ostpavillon,westpavillon,suedhang,nord,overview,top 160 2400 1350` |
 | guide | `$PY pipeline/layer_guide.py output output/renders/render_hero.png` |
 | site | `$PY pipeline/make_site.py output && rm -rf output/ENC_Uni_Siegen && mv output/website output/ENC_Uni_Siegen` |
@@ -55,7 +58,8 @@ Its own, in [`pipeline/`](pipeline): `config.json`, `make_site.py`, `names_de.py
 ## How it is modelled
 
 ### Result
-- **68,990 parts**, 60 part types in 17 colours (10,960 buildings, 26,843 terrain, 27,880 trees/bushes, 3,307 plinth)
+- **71,624 parts**, 62 part types in 17 colours (11,005 buildings, 28,198 terrain, 29,112 trees/bushes, 3,309 plinth);
+  68,990 before the buildability fix of 2026-11-28 (see below)
 - **Scale 1 stud = 1.5 m (approx. 1:190)**, plate = 0.6 m; grid not rotated (the central range B runs exactly E-W)
 - Footprint 214 × 109 studs = **171.2 × 87.2 cm**, height 101 plate layers = **32.3 cm** (incl. 6-layer plinth)
 - Model area 315 × 145.5 m, x 429926.5–430241.5, y 5636195–5636340.5 (EPSG:25832); centre 50.87386 N, 8.00630 E;
@@ -87,6 +91,17 @@ Its own, in [`pipeline/`](pipeline): `config.json`, `make_site.py`, `names_de.py
 - Trees: Soest/Altena crown segmentation from the LiDAR CHM; trees on the south meadow between road and range are
   birches (white trunks with black marks, slimmer and higher crowns).
 
+### Buildability (`_tools/fix_connectivity.py`, 2026-11-28)
+- bricks.py only checks local contact: 13,893 parts (20.1 %, largest building island 102 parts) had no stud path to
+  the base, mostly tree crowns lifted off their trunks and terrain carpets over the hollow hill.
+- The tool added trunks of round 1x1 bricks up into the crowns (1,967 visible vegetation parts), hidden bridging
+  plates and support columns in the hill and buildings, and dropped 735
+  parts of foliage crumbs: 0 floating, 68,990 -> 71,624 parts. Log `work/fix_connectivity.log`, originals in
+  `work/connectivity_backup_20261128_101604/`.
+- The new trunks are Reddish Brown; the 933 new trunk parts under the birch crowns of the south meadow (145 columns)
+  were then recoloured White by `work/birch_trunks.py` (colour only; before: `work/birch_trunks_backup/`), so the
+  birches now stand as clumps of several white stems. Renders, layer guide and site were rebuilt afterwards.
+
 ### Artistic additions (disclosed on the website)
 - Window grid, sills and cornices; lantern caps and tips; white birch trunks (after Commons photos); rock strata on
   the cut faces; houses around the campus replaced by lawn.
@@ -95,4 +110,3 @@ Its own, in [`pipeline/`](pipeline): `config.json`, `make_site.py`, `names_de.py
 - Roofs are stepped at 1.5 m; dormers, chimneys and the bell shape of the pavilion roofs are only hinted at.
 - The blue roof area is taken from the photo mesh colour; what it is (e.g. solar panels) was not verified.
 - The cut faces on the north and west sides are up to 41 m (≈ 68 plates) high because the terrain rises steeply.
-- The cluster home quota was full on 2026-11-27; this project's cluster data are under ~/acquise (→ /data/herrmann).

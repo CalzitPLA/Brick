@@ -1,0 +1,248 @@
+{
+ "slug": "Bruchhauser_Steine_Olsberg",
+ "name": "Bruchhauser Steine",
+ "place": "Olsberg",
+ "region": "Hochsauerland",
+ "kind": "natur",
+ "lat": 51.32248,
+ "lon": 8.54424,
+ "built": "2026-11-28",
+ "parts": 120141,
+ "scale": "1:260",
+ "size": "176 × 180 × 76 cm",
+ "stud_m": 2.1,
+ "grid": {
+  "frame": {
+   "x0": 468242.0,
+   "y0": 5685785.0,
+   "theta_deg": 0.0
+  },
+  "xa": -226.8,
+  "ya": -224.7,
+  "nx": 216,
+  "ny": 214,
+  "z0": 566.0,
+  "nz": 238
+ },
+ "data": {
+  "dgm1": [
+   "dgm1_32_468_5685_1_nw_2021.tif",
+   "dgm1_32_468_5686_1_nw_2021.tif"
+  ],
+  "lod2": [],
+  "lidar": [
+   "3dm_32_468_5685_1_nw.laz",
+   "3dm_32_468_5686_1_nw.laz"
+  ],
+  "osm": {
+   "area.json": "d51860ed137c476661837394cc0cd0924dd55f16c5b539f9e1f15a27357a446f"
+  }
+ },
+ "stages": [
+  {
+   "name": "lidar_crop",
+   "cmd": "$PY pipeline/crop_lidar.py data/lidar/3dm_32_468_5685_1_nw.laz,data/lidar/3dm_32_468_5686_1_nw.laz cache/lidar_crop.npy 468000 5685545 468485 5686025"
+  },
+  {
+   "name": "mesh",
+   "cmd": "$PY pipeline/fetch_mesh.py data/mesh 468000 5685545 468485 5686025"
+  },
+  {
+   "name": "mesh2",
+   "cmd": "$PY pipeline/mesh_to_points.py data/mesh cache/cloud.npz 468000 5685545 468485 5686025 40"
+  },
+  {
+   "name": "voxelize",
+   "cmd": "$PY pipeline/voxelize.py pipeline/config.json cache/vox.npz"
+  },
+  {
+   "name": "stylize",
+   "cmd": "$PY pipeline/stylize.py pipeline/config.json cache/vox.npz work/model.npz"
+  },
+  {
+   "name": "bricks",
+   "cmd": "$PY pipeline/bricks.py work/model.npz output"
+  },
+  {
+   "name": "render",
+   "cmd": "$BLENDER -b --python pipeline/render_blender.py -- output hero,overview,top,feldstein,bornstein,ravenstein,goldstein,sued 128 2400 1350"
+  },
+  {
+   "name": "guide",
+   "cmd": "$PY pipeline/layer_guide.py output output/renders/render_hero.png"
+  },
+  {
+   "name": "site",
+   "cmd": "$PY pipeline/make_site.py output"
+  },
+  {
+   "name": "play",
+   "cmd": "$PY pipeline/add_buildup_play.py --apply ."
+  }
+ ],
+ "pipeline": {
+  "bricks.py": {
+   "sha256": "7ab2eaa0a36644c923b77e392d8f70d84d47a83e8f9d248bf88555bfa1afdfd8",
+   "from": "landmark"
+  },
+  "config.json": {
+   "sha256": "16919accb0b1c931633ce01085664664a62e9f37e72ee1f156ed3bd26f93f46d",
+   "from": "landmark"
+  },
+  "crop_lidar.py": {
+   "sha256": "db878cc9b08ee0ffbdda15ea20466982b648928892283722a98ff45a6ed21a84",
+   "from": "core"
+  },
+  "fetch_mesh.py": {
+   "sha256": "a7a254327ecfca60d1c420aef194acf471d4b755c9ada6a3c3f20f26966c6416",
+   "from": "landmark"
+  },
+  "frame.py": {
+   "sha256": "80cd76afee239a621dc1d6ae0c706ce113fb669e0287aab7971370d53b8af484",
+   "from": "core"
+  },
+  "layer_guide.py": {
+   "sha256": "c5c18a558162d02cfe1ab421d761c21e71a572c844911443fedcb24ef0ef1a66",
+   "from": "landmark"
+  },
+  "ldraw_lib.py": {
+   "sha256": "63da19490d2bc7f66a8927d2bdf86be94eec509dfa8947798b92f6a3e65f4873",
+   "from": "core"
+  },
+  "lidar_crop.py": {
+   "sha256": "413fd9e6b2394caad9f6cdfdfef0627487d8e72974c184e9b02c4a9ac5439194",
+   "from": "landmark"
+  },
+  "lod2.py": {
+   "sha256": "fa09233ca47ef78e90bc67911809b96c2b7469502dc959b3b42257737c45cc9a",
+   "from": "core"
+  },
+  "lod2_raster.py": {
+   "sha256": "a30d8fc2ce7df011bc1c9055d57357f292387930d6afb28d6eeb1b6253a808ad",
+   "from": "landmark"
+  },
+  "make_site.py": {
+   "sha256": "4f92c9c179ec6d0b140609a7d85a1fab50119fae7a512e030378f163ff078bd7",
+   "from": "landmark"
+  },
+  "make_web.py": {
+   "sha256": "b955cae495c3d2b26db2b14a1ab588e0acd26fdcf04121b043a3fca81cef072a",
+   "from": "core"
+  },
+  "mesh_to_points.py": {
+   "sha256": "7884b3823688b67c50233d73cc0ed7361dcbc6bef3ad237568b3f732ad87e29c",
+   "from": "core"
+  },
+  "names_de.py": {
+   "sha256": "ff2b1e59a6690d238ef029af0652f08c613626a7ff5886cf28e183ff5e1ff430",
+   "from": "landmark"
+  },
+  "osm_to_json.py": {
+   "sha256": "f6eefa5ae2603bbbb74f1aa010f1214446bd08a3fdf07d015a143e916f720afc",
+   "from": "landmark"
+  },
+  "overview.py": {
+   "sha256": "144c611a79840631994a51eb044bd2b22533e3859a02e26e14e52cc1c7ffa86d",
+   "from": "core"
+  },
+  "palette.py": {
+   "sha256": "234321b392a34bbb26d16e0c67b0c18c6b01744eb44b165240bbc1667744fb54",
+   "from": "landmark"
+  },
+  "peek_crop.py": {
+   "sha256": "67ab0f12ccc927c7a81a0979f45a08b25bf5d035aacd38815f157241eb84e7fd",
+   "from": "core"
+  },
+  "peek_model.py": {
+   "sha256": "2a4950188abe8aec6de9d20c1cf75d5323e2346b960cefa9b8fb5f45fc9d9653",
+   "from": "core"
+  },
+  "peek_rocks.py": {
+   "sha256": "7065f3a9e9ec7a4805e9c2140723da288d73855a003da6a378468d1985a713c2",
+   "from": "landmark"
+  },
+  "peek_slices.py": {
+   "sha256": "c81055335539e618408f3e18da77f9b6e3b0546cd838bfe7a0104b3397a814d8",
+   "from": "landmark"
+  },
+  "preview.py": {
+   "sha256": "e9a41b84401b807422deb5bd9fd071f3217b44a79be19462b516246526aa31c1",
+   "from": "core"
+  },
+  "render_blender.py": {
+   "sha256": "b6fbe1cb0cda19a7104b98c1bf2787d1871aa91a9ec50aca902428fd298f8377",
+   "from": "landmark"
+  },
+  "site_config.json": {
+   "sha256": "5e363775215e70959da23e0cef0c1afe21af8c78a9db82971d36db90787a2d97",
+   "from": "landmark"
+  },
+  "site_template.html": {
+   "sha256": "7dcafd475dbb4382fbfb5a9fd46fcc0ccf7ca5cff5eafa4ff7c9e91cd0733b44",
+   "from": "landmark"
+  },
+  "stylize.py": {
+   "sha256": "ef91ca37483e0654a834697ff17ed7674c38e757929333ae9603ab1ca812cb39",
+   "from": "landmark"
+  },
+  "voxelize.py": {
+   "sha256": "544df6b6e5418fc5854c72f09b93d4f1bcaf1cd2e99c075aacdad7422d470f06",
+   "from": "landmark"
+  },
+  "web_template.html": {
+   "sha256": "402f92d6e0a2279285039add557fe53dd435fb93b3f78e4a3101e49a2fde772a",
+   "from": "core"
+  },
+  "add_buildup_play.py": {
+   "sha256": "86501411f2fe0d9acff6032c734d4d0a73cc25f36d1af3013d62e16da2ce4260",
+   "from": "landmark"
+  }
+ },
+ "reference": {
+  "model.npz": {
+   "code": "4c3bcbbe4faff664aa3408a6fb35676f26893ccaa3737cb31008d945d673f4f2:int16:[220, 225, 241]",
+   "foot": "0feee698c87facc5b07052a8ecb55a4300fab63ad9bf4db0293ea3b70d67ccb9:bool:[216, 214]",
+   "kind": "1b68cb55d3e6bf2ab212cee30a79405ad9c41605b730d87c1a8fbe8d40e4e330:uint8:[220, 225, 241]",
+   "mat": "a43beadc751262bc46c8741f2166a29a89156dd93e1ccaf75ecab05418d325e8:uint8:[220, 225, 241]",
+   "origin": "db321da3aa115d5ad1d427cd653a3823797714f4584df6ad7c8de3202c14e456:int64:[3]",
+   "plinth": "23d7f42b1cdc1f0d492ebd756ed0fe8003995dda554d99418d47a81813650207:int64:[]",
+   "seg": "663adf08f30dacec4c8d166df82707a30aa5cc598cee44b07bcc003c7b80079b:int32:[216, 214]",
+   "z_cut": "b6958163ba4d9970aaf463545c64932854a986b691cbe289d25cae5bd732b5c5:float64:[]"
+  },
+  "output/bruchhauser_steine_olsberg.ldr": "4aba461e8e95e212d3480ae9827a09af65d2166f095fcaed595f89006d111468",
+  "output/parts_list.csv": "9740d9c2d8699a7c5475cf5c94bb01312a839a7dc4c16afd49b6240afa0102e0"
+ },
+ "ldr": "bruchhauser_steine_olsberg.ldr",
+ "renders": [
+  "bornstein",
+  "feldstein",
+  "goldstein",
+  "hero",
+  "overview",
+  "ravenstein",
+  "sued",
+  "top"
+ ],
+ "note": "",
+ "environment": {
+  "name": "cluster",
+  "requirements": "env/cluster.txt",
+  "python": "3.11.2",
+  "blender": "4.3.2",
+  "numpy": "1.26.4",
+  "scipy": "1.10.1"
+ },
+ "verify": [
+  "stylize",
+  "bricks"
+ ],
+ "verified": {
+  "date": "2026-11-28",
+  "stages": [
+   "stylize",
+   "bricks"
+  ],
+  "result": "byte-identical: every model array, the LDraw file and the parts list"
+ },
+ "web": "https://hexascan.de/Bruchhauser_Steine_Olsberg/"
+}
